@@ -1,4 +1,4 @@
-import type { SteamNowPlayingInfo } from '@/types/steam'
+import type { SteamNowPlayingInfo } from './steam'
 
 /** Client POST body for /api/activity (device report). */
 export interface ActivityInput {

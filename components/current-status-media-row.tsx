@@ -126,7 +126,9 @@ function SteamArtwork({ steam, small = false }: { steam: SteamNowPlayingInfo; sm
       height={small ? 15 : 215}
       loading="eager"
       className={small ? 'h-4 w-10 shrink-0 rounded object-cover bg-muted' : 'w-full max-h-32 rounded-md object-cover bg-muted'}
-      onError={() => setFailed((previous) => [...previous, src])}
+      onError={() => {
+        setFailed((previous) => [...previous, src])
+      }}
     />
   )
 }
