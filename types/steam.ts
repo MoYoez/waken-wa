@@ -30,4 +30,5 @@ export interface SteamNowPlayingInfo {
   appId: string
   name: string
   imageUrl: string
+  capsuleUrl?: string
 }

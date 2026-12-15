@@ -112,6 +112,27 @@ function MarqueeIfNeeded({
   )
 }
 
+function SteamArtwork({ steam, small = false }: { steam: SteamNowPlayingInfo; small?: boolean }) {
+  const [failed, setFailed] = useState<string[]>([])
+  const sources = small ? [steam.capsuleUrl, steam.imageUrl] : [steam.imageUrl, steam.capsuleUrl]
+  const src = sources.find((url) => url && !failed.includes(url))
+  if (!src) return null
+
+  return (
+    <Image
+      src={src}
+      alt=""
+      width={small ? 40 : 460}
+      height={small ? 15 : 215}
+      loading="eager"
+      className={small ? 'h-4 w-10 shrink-0 rounded object-cover bg-muted' : 'w-full max-h-32 rounded-md object-cover bg-muted'}
+      onError={() => {
+        setFailed((previous) => [...previous, src])
+      }}
+    />
+  )
+}
+
 export function MediaAndSteamRow({
   media,
   steam,
@@ -127,7 +148,6 @@ export function MediaAndSteamRow({
 }) {
   const { t } = useT('common')
   const isMobile = useIsMobile()
-  const [steamImgFailed, setSteamImgFailed] = useState(false)
   const [mediaCoverImgFailed, setMediaCoverImgFailed] = useState(false)
   const [nowMs, setNowMs] = useState(() => Date.now())
 
@@ -318,6 +338,7 @@ export function MediaAndSteamRow({
 
       {steam ? (
         <div
+          key={steam.appId}
           className={cn(
             'flex min-w-0 overflow-hidden',
             pair
@@ -338,32 +359,12 @@ export function MediaAndSteamRow({
                   )}
                 >
                   <Gamepad2 className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                  {!steamImgFailed ? (
-                    <Image
-                      src={steam.imageUrl}
-                      alt=""
-                      width={40}
-                      height={15}
-                      loading="eager"
-                      className="h-4 w-10 shrink-0 rounded object-cover bg-muted"
-                      onError={() => setSteamImgFailed(true)}
-                    />
-                  ) : null}
+                  <SteamArtwork steam={steam} small />
                   <MarqueeIfNeeded text={steam.name} grow={!pair} />
                 </button>
               </PopoverTrigger>
               <PopoverContent className="w-[min(18rem,calc(100vw-2rem))] space-y-3 p-3" align="start">
-                {!steamImgFailed ? (
-                  <Image
-                    src={steam.imageUrl}
-                    alt=""
-                    width={460}
-                    height={215}
-                    loading="eager"
-                    className="w-full max-h-32 rounded-md object-cover bg-muted"
-                    onError={() => setSteamImgFailed(true)}
-                  />
-                ) : null}
+                <SteamArtwork steam={steam} />
                 <div className="space-y-1">
                   <p className="text-sm font-semibold leading-snug break-words">{steam.name}</p>
                   <p className="text-xs text-muted-foreground">{t('site.currentStatus.steamNowPlaying')}</p>
@@ -383,32 +384,12 @@ export function MediaAndSteamRow({
                   )}
                 >
                   <Gamepad2 className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-                  {!steamImgFailed ? (
-                    <Image
-                      src={steam.imageUrl}
-                      alt=""
-                      width={40}
-                      height={15}
-                      loading="eager"
-                      className="h-4 w-10 shrink-0 rounded object-cover bg-muted"
-                      onError={() => setSteamImgFailed(true)}
-                    />
-                  ) : null}
+                  <SteamArtwork steam={steam} small />
                   <MarqueeIfNeeded text={steam.name} grow={!pair} />
                 </button>
               </HoverCardTrigger>
               <HoverCardContent className="w-72 space-y-3" align="start">
-                {!steamImgFailed ? (
-                  <Image
-                    src={steam.imageUrl}
-                    alt=""
-                    width={460}
-                    height={215}
-                    loading="eager"
-                    className="w-full max-h-32 rounded-md object-cover bg-muted"
-                    onError={() => setSteamImgFailed(true)}
-                  />
-                ) : null}
+                <SteamArtwork steam={steam} />
                 <div className="space-y-1">
                   <p className="text-sm font-semibold leading-snug break-words">{steam.name}</p>
                   <p className="text-xs text-muted-foreground">{t('site.currentStatus.steamNowPlaying')}</p>

@@ -102,11 +102,7 @@ export function CurrentStatusCard({
   const sp = activity.steamNowPlaying
   const steam: SteamNowPlayingInfo | null =
     sp && typeof sp.name === 'string' && sp.name.trim()
-      ? {
-          appId: sp.appId,
-          name: sp.name,
-          imageUrl: sp.imageUrl,
-        }
+      ? sp
       : null
 
   const updateSignature = JSON.stringify({

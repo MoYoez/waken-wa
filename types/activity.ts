@@ -1,3 +1,5 @@
+import type { SteamNowPlayingInfo } from './steam'
+
 /** Client POST body for /api/activity (device report). */
 export interface ActivityInput {
   generatedHashKey: string
@@ -51,7 +53,7 @@ export interface ActivityFeedItem {
   pushMode?: 'realtime' | 'active'
   lastReportAt?: string
   updatedAt?: string
-  steamNowPlaying?: { appId: string; name: string; imageUrl: string } | null
+  steamNowPlaying?: SteamNowPlayingInfo | null
   isCustomOfflineStatus?: boolean
   isCustomLockStatus?: boolean
 }

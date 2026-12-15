@@ -9,6 +9,7 @@ import {
   type SteamPlayerStatus,
   steamPlayerToNowPlaying,
 } from '@/lib/steam'
+import { GetSteamStoreDetails } from '@/lib/steam-store'
 
 const BATCH_CACHE_TTL_MS = 60_000
 
@@ -70,8 +71,15 @@ export async function getSteamNowPlayingByDeviceHashes(
   const playing = player ? steamPlayerToNowPlaying(player) : null
   if (!playing) return out
 
+  const details = await GetSteamStoreDetails(playing.appId)
+  const localized = {
+    ...playing,
+    name: details?.name || playing.name,
+    imageUrl: details?.header || details?.capsule || playing.imageUrl,
+    capsuleUrl: details?.capsule,
+  }
   for (const d of rows) {
-    out.set(d.generatedHashKey, playing)
+    out.set(d.generatedHashKey, localized)
   }
 
   return out
