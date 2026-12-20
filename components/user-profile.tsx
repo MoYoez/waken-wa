@@ -101,7 +101,7 @@ export function UserProfile({
               onBlur={() => setTodayStatusOpen(false)}
               data-open={todayStatusOpen || undefined}
               className={cn(
-                'group/status absolute -bottom-0.5 left-[calc(100%-1.125rem)] z-20 flex h-5 w-max items-center rounded-full border border-border bg-background text-foreground shadow-sm',
+                'group/status absolute -bottom-2 left-[calc(100%-1.125rem)] z-20 flex h-5 w-max items-center rounded-full border border-border bg-card text-card-foreground shadow-md',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                 todayStatusBusy && 'ring-2 ring-amber-300/70',
               )}
