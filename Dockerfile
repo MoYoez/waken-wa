@@ -39,7 +39,7 @@ RUN apt-get update \
   && apt-get install -y --no-install-recommends python3 make g++ \
   && rm -rf /var/lib/apt/lists
 RUN printf '%s\n' '{"name":"drizzle-tools","private":true,"version":"1.0.0"}' > package.json \
-  && pnpm add drizzle-kit@0.31.10 drizzle-orm@0.44.7 better-sqlite3@12.8.0 pg@8.20.0 dotenv@16.6.1 \
+  && pnpm add drizzle-kit@0.31.11 drizzle-orm@0.45.4 better-sqlite3@12.8.0 pg@8.20.0 dotenv@16.6.1 \
   && pnpm rebuild better-sqlite3
 
 FROM node:22-bookworm-slim AS runner
