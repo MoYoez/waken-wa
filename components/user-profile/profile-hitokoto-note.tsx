@@ -56,6 +56,12 @@ export function ProfileHitokotoNote({
   const noteStyle = noteFontFamily ? ({ fontFamily: noteFontFamily } as CSSProperties) : undefined
 
   const categoriesKey = useMemo(() => JSON.stringify([...categories].sort()), [categories])
+  const requestKey = `${categoriesKey}|${encode}`
+  const [loadingRequestKey, setLoadingRequestKey] = useState(requestKey)
+  if (loadingRequestKey !== requestKey) {
+    setLoadingRequestKey(requestKey)
+    setPhase('loading')
+  }
   const loadingPlaceholder = (
     <p className={cn(noteClassName, 'animate-pulse')} style={noteStyle}>
       {t('site.note.loadingHitokoto')}
@@ -65,7 +71,6 @@ export function ProfileHitokotoNote({
   useEffect(() => {
     const ac = new AbortController()
     let cancelled = false
-    setPhase('loading')
     const cats = JSON.parse(categoriesKey) as string[]
     const url = buildHitokotoRequestUrl(cats, encode)
 

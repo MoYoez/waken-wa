@@ -26,12 +26,21 @@ import type {
   ThemeCustomSurfacePreviewAssetState,
 } from '@/types/web-settings'
 
+function getBackgroundImageInput(value: ThemeCustomSurfaceForm): string {
+  return GetThemeCustomSurfaceBackgroundInputValue({
+    backgroundImageMode: value.backgroundImageMode,
+    backgroundImageUrl: value.backgroundImageUrl,
+    backgroundImagePool: value.backgroundImagePool,
+    backgroundRandomApiUrl: value.backgroundRandomApiUrl,
+  })
+}
+
 export function WebSettingsCustomSurface() {
   const { t } = useT('admin')
   const [form, setForm] = useAtom(webSettingsFormAtom)
   const [migration] = useAtom(webSettingsMigrationAtom)
   const value = form.themeCustomSurface
-  const [backgroundImageInput, setBackgroundImageInput] = useState('')
+  const [backgroundImageInput, setBackgroundImageInput] = useState(() => getBackgroundImageInput(value))
   const [themePreviewImageUrl, setThemePreviewImageUrl] = useState('')
   const [themePreviewLoading, setThemePreviewLoading] = useState(false)
   const [themePaletteApplying, setThemePaletteApplying] = useState(false)
@@ -84,32 +93,27 @@ export function WebSettingsCustomSurface() {
     themePreviewAssetRef.current = CreateEmptyThemePreviewAsset()
   }
 
-  useEffect(() => {
-    clearThemePreviewAsset()
+  // A new image source drops the old preview and refills the input, during render.
+  const backgroundSourceKey = JSON.stringify([
+    value.backgroundImageMode,
+    value.backgroundImageUrl,
+    value.backgroundImagePool,
+    value.backgroundRandomApiUrl,
+  ])
+  const [syncedBackgroundSourceKey, setSyncedBackgroundSourceKey] = useState(backgroundSourceKey)
+  if (backgroundSourceKey !== syncedBackgroundSourceKey) {
+    setSyncedBackgroundSourceKey(backgroundSourceKey)
     setThemePreviewImageUrl('')
     setThemePreviewLoading(false)
-  }, [
-    value.backgroundImageMode,
-    value.backgroundImageUrl,
-    value.backgroundImagePool,
-    value.backgroundRandomApiUrl,
-  ])
+    setBackgroundImageInput(getBackgroundImageInput(value))
+  }
+
+  // The preview asset may hold an object URL; release it with the source it came from.
+  useEffect(() => {
+    clearThemePreviewAsset()
+  }, [backgroundSourceKey])
 
   useEffect(() => () => clearThemePreviewAsset(), [])
-
-  useEffect(() => {
-    setBackgroundImageInput(GetThemeCustomSurfaceBackgroundInputValue({
-      backgroundImageMode: value.backgroundImageMode,
-      backgroundImageUrl: value.backgroundImageUrl,
-      backgroundImagePool: value.backgroundImagePool,
-      backgroundRandomApiUrl: value.backgroundRandomApiUrl,
-    }))
-  }, [
-    value.backgroundImageMode,
-    value.backgroundImagePool,
-    value.backgroundImageUrl,
-    value.backgroundRandomApiUrl,
-  ])
 
   const resolveThemePreviewImage = async () => {
     setThemePreviewLoading(true)

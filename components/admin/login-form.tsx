@@ -35,13 +35,17 @@ export function LoginForm({ hcaptchaEnabled = false, hcaptchaSiteKey = null }: L
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
 
-  const captcha = useHCaptcha(hcaptchaSiteKey, hcaptchaEnabled)
+  const {
+    containerRef: captchaContainerRef,
+    token: captchaToken,
+    reset: resetCaptcha,
+  } = useHCaptcha(hcaptchaSiteKey, hcaptchaEnabled)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
 
-    if (hcaptchaEnabled && !captcha.token) {
+    if (hcaptchaEnabled && !captchaToken) {
       setError(t('login.captchaRequired'))
       return
     }
@@ -52,7 +56,7 @@ export function LoginForm({ hcaptchaEnabled = false, hcaptchaSiteKey = null }: L
       await loginAdminWithCaptcha({
         username,
         password,
-        hcaptchaToken: captcha.token || undefined,
+        hcaptchaToken: captchaToken || undefined,
         fallbackErrorMessage: t('login.failed'),
       })
       const next = safeNextPath(searchParams.get('next'))
@@ -60,7 +64,7 @@ export function LoginForm({ hcaptchaEnabled = false, hcaptchaSiteKey = null }: L
       router.refresh()
     } catch (err) {
       setError(err instanceof Error ? err.message : t('login.networkError'))
-      captcha.reset()
+      resetCaptcha()
     } finally {
       setLoading(false)
     }
@@ -109,7 +113,7 @@ export function LoginForm({ hcaptchaEnabled = false, hcaptchaSiteKey = null }: L
 
           {hcaptchaEnabled && (
             <div className="flex justify-center">
-              <div ref={captcha.containerRef} />
+              <div ref={captchaContainerRef} />
             </div>
           )}
 

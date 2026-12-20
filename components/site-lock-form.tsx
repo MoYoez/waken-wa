@@ -16,13 +16,17 @@ export function SiteLockForm({ hcaptchaEnabled = false, hcaptchaSiteKey = null }
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
-  const captcha = useHCaptcha(hcaptchaSiteKey, hcaptchaEnabled)
+  const {
+    containerRef: captchaContainerRef,
+    token: captchaToken,
+    reset: resetCaptcha,
+  } = useHCaptcha(hcaptchaSiteKey, hcaptchaEnabled)
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setError('')
 
-    if (hcaptchaEnabled && !captcha.token) {
+    if (hcaptchaEnabled && !captchaToken) {
       setError(t('siteLock.captchaRequired'))
       return
     }
@@ -34,19 +38,19 @@ export function SiteLockForm({ hcaptchaEnabled = false, hcaptchaSiteKey = null }
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           password,
-          hcaptchaToken: captcha.token || undefined,
+          hcaptchaToken: captchaToken || undefined,
         }),
       })
       const data = await res.json()
       if (!res.ok || !data.success) {
         setError(data.error || t('siteLock.verificationFailed'))
-        captcha.reset()
+        resetCaptcha()
         return
       }
       window.location.reload()
     } catch {
       setError(t('siteLock.networkError'))
-      captcha.reset()
+      resetCaptcha()
     } finally {
       setLoading(false)
     }
@@ -67,7 +71,7 @@ export function SiteLockForm({ hcaptchaEnabled = false, hcaptchaSiteKey = null }
         />
         {hcaptchaEnabled && (
           <div className="flex justify-center">
-            <div ref={captcha.containerRef} />
+            <div ref={captchaContainerRef} />
           </div>
         )}
         {error && <p className="text-sm text-destructive">{error}</p>}

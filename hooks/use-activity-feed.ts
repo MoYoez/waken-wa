@@ -84,12 +84,17 @@ export function useActivityFeed(options: UseActivityFeedOptions = {}) {
   const reconnectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   /** When false, SSE `error` events are ignored (tab hidden or effect teardown). */
   const allowSseReconnectRef = useRef(true)
+  /** Latest `connectSSE`, so a scheduled reconnect never calls a stale closure. */
+  const connectSSERef = useRef<() => void>(() => {})
 
   const [tabVisible, setTabVisible] = useState(true)
 
-  useEffect(() => {
+  // Adopt a new server snapshot (e.g. after a router refresh) during render.
+  const [syncedInitialFeed, setSyncedInitialFeed] = useState(initialFeed)
+  if (initialFeed !== syncedInitialFeed) {
+    setSyncedInitialFeed(initialFeed)
     setFeed(initialFeed)
-  }, [initialFeed])
+  }
 
   useEffect(() => {
     const sync = () => setTabVisible(document.visibilityState === 'visible')
@@ -179,7 +184,7 @@ export function useActivityFeed(options: UseActivityFeedOptions = {}) {
       } else {
         setError('Realtime connection error. Retrying...')
         reconnectTimerRef.current = setTimeout(() => {
-          connectSSE()
+          connectSSERef.current()
         }, SSE_RECONNECT_DELAY_MS)
       }
     }
@@ -193,6 +198,10 @@ export function useActivityFeed(options: UseActivityFeedOptions = {}) {
       source.close()
     }
   }, [cleanupAll, startPolling])
+
+  useEffect(() => {
+    connectSSERef.current = connectSSE
+  }, [connectSSE])
 
   // A: provider stays on home only (unmount disconnects). C: pause while tab is hidden.
   useEffect(() => {

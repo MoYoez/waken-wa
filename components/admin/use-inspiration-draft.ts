@@ -5,6 +5,7 @@ import {
   INSPIRATION_DRAFT_STORAGE_KEY,
   INSPIRATION_DRAFT_STORAGE_KEY_V1,
 } from '@/constants/inspiration-manager'
+import { useIsClient } from '@/hooks/use-is-client'
 import { lexicalTextContent } from '@/lib/inspiration-lexical'
 import type {
   ActivityFeedData,
@@ -13,6 +14,53 @@ import type {
   AdminInspirationEntry,
   InspirationDraft,
 } from '@/types'
+
+interface RestoredInspirationDraft {
+  title: string
+  content: string
+  contentLexical: string
+  imageDataUrl: string
+  attachCurrentStatus: boolean
+  attachStatusDeviceHash: string
+  attachStatusActivityKey: string
+  attachStatusIncludeDeviceInfo: boolean
+}
+
+/** Reads the saved draft (the v1 key is a fallback); `null` when absent or unreadable. */
+function readStoredInspirationDraft(): RestoredInspirationDraft | null {
+  try {
+    const raw =
+      localStorage.getItem(INSPIRATION_DRAFT_STORAGE_KEY) ||
+      localStorage.getItem(INSPIRATION_DRAFT_STORAGE_KEY_V1)
+    if (!raw) return null
+    const draft = JSON.parse(raw) as Partial<InspirationDraft> & { attachStatusDeviceHashes?: unknown }
+    const attachCurrentStatus = draft.attachCurrentStatus === true
+    const deviceHashRaw =
+      typeof draft.attachStatusDeviceHash === 'string'
+        ? draft.attachStatusDeviceHash
+        : Array.isArray(draft.attachStatusDeviceHashes)
+          ? String(draft.attachStatusDeviceHashes.find((v) => typeof v === 'string') ?? '')
+          : ''
+    const contentLexical =
+      typeof draft.contentLexical === 'string' && draft.contentLexical.trim()
+        ? draft.contentLexical
+        : createLexicalTextContent(typeof draft.content === 'string' ? draft.content : '')
+    return {
+      title: typeof draft.title === 'string' ? draft.title : '',
+      content: typeof draft.content === 'string' ? draft.content : lexicalTextContent(contentLexical),
+      contentLexical,
+      imageDataUrl: typeof draft.imageDataUrl === 'string' ? draft.imageDataUrl : '',
+      attachCurrentStatus,
+      attachStatusDeviceHash: attachCurrentStatus ? deviceHashRaw.trim() : '',
+      attachStatusActivityKey:
+        attachCurrentStatus && typeof draft.attachStatusActivityKey === 'string' ? draft.attachStatusActivityKey : '',
+      attachStatusIncludeDeviceInfo: attachCurrentStatus && draft.attachStatusIncludeDeviceInfo === true,
+    }
+  } catch {
+    // Ignore broken local draft payload.
+    return null
+  }
+}
 
 interface UseInspirationDraftParams {
   inspirationDevices: AdminDeviceSummary[]
@@ -45,58 +93,24 @@ export function useInspirationDraft({
   const [draftReady, setDraftReady] = useState(false)
   const [bodyImageBusy, setBodyImageBusy] = useState(false)
 
-  // Draft restore effect (localStorage v1/v2 migration)
-  useEffect(() => {
-    try {
-      const rawV2 = localStorage.getItem(INSPIRATION_DRAFT_STORAGE_KEY)
-      const rawV1 = rawV2 ? null : localStorage.getItem(INSPIRATION_DRAFT_STORAGE_KEY_V1)
-      const raw = rawV2 ?? rawV1
-      if (!raw) return
-      const draft = JSON.parse(raw) as Partial<InspirationDraft> & { attachStatusDeviceHashes?: unknown }
-      const nextTitle = typeof draft.title === 'string' ? draft.title : ''
-      const nextImage = typeof draft.imageDataUrl === 'string' ? draft.imageDataUrl : ''
-      const nextAttach = draft.attachCurrentStatus === true
-      const nextDeviceHashRaw =
-        typeof draft.attachStatusDeviceHash === 'string'
-          ? draft.attachStatusDeviceHash
-          : Array.isArray(draft.attachStatusDeviceHashes)
-            ? String(draft.attachStatusDeviceHashes.find((v) => typeof v === 'string') ?? '')
-            : ''
-      const nextDeviceHash = nextDeviceHashRaw.trim()
-      const nextContentLexical =
-        typeof draft.contentLexical === 'string' && draft.contentLexical.trim()
-          ? draft.contentLexical
-          : createLexicalTextContent(typeof draft.content === 'string' ? draft.content : '')
-      const nextContent =
-        typeof draft.content === 'string' ? draft.content : lexicalTextContent(nextContentLexical)
-
-      setTitle(nextTitle)
-      setImageDataUrl(nextImage)
-      setAttachCurrentStatus(nextAttach)
-      setAttachStatusDeviceHash(nextAttach ? nextDeviceHash : '')
-      setAttachStatusActivityKey(nextAttach && typeof draft.attachStatusActivityKey === 'string' ? draft.attachStatusActivityKey : '')
-      setAttachStatusIncludeDeviceInfo(nextAttach && draft.attachStatusIncludeDeviceInfo === true)
+  // Restore the saved draft once on the client; localStorage is unavailable during SSR.
+  // The auto-save effect below then rewrites it under the v2 key.
+  const isClient = useIsClient()
+  if (isClient && !draftReady) {
+    setDraftReady(true)
+    const restored = readStoredInspirationDraft()
+    if (restored) {
+      setTitle(restored.title)
+      setImageDataUrl(restored.imageDataUrl)
+      setAttachCurrentStatus(restored.attachCurrentStatus)
+      setAttachStatusDeviceHash(restored.attachStatusDeviceHash)
+      setAttachStatusActivityKey(restored.attachStatusActivityKey)
+      setAttachStatusIncludeDeviceInfo(restored.attachStatusIncludeDeviceInfo)
       setStatusSnapshotDraft('')
-      setContentLexical(nextContentLexical)
-      setContent(nextContent)
-
-      if (rawV1) {
-        const payload: InspirationDraft = {
-          title: nextTitle,
-          content: nextContent,
-          contentLexical: nextContentLexical,
-          imageDataUrl: nextImage,
-          attachCurrentStatus: nextAttach,
-          attachStatusDeviceHash: nextAttach ? nextDeviceHash : '',
-        }
-        localStorage.setItem(INSPIRATION_DRAFT_STORAGE_KEY, JSON.stringify(payload))
-      }
-    } catch {
-      // Ignore broken local draft payload.
-    } finally {
-      setDraftReady(true)
+      setContentLexical(restored.contentLexical)
+      setContent(restored.content)
     }
-  }, [setAttachCurrentStatus, setAttachStatusDeviceHash])
+  }
 
   // Draft persist effect (auto-save to localStorage)
   useEffect(() => {
@@ -206,14 +220,10 @@ export function useInspirationDraft({
   ])
 
   // Auto-pick a default candidate once data is loaded (still satisfies "must pick one"). Prefer active.
-  useEffect(() => {
-    if (!attachCurrentStatus) return
-    if (!attachStatusDeviceHash) return
-    if (attachStatusActivityKey) return
-    if (snapshotCandidates.length === 0) return
+  if (attachCurrentStatus && attachStatusDeviceHash && !attachStatusActivityKey && snapshotCandidates.length > 0) {
     const preferred = snapshotCandidates.find((c) => c.group === 'active') ?? snapshotCandidates[0]
     setAttachStatusActivityKey(preferred.key)
-  }, [attachCurrentStatus, attachStatusDeviceHash, attachStatusActivityKey, snapshotCandidates])
+  }
 
   const resetEditor = useCallback(() => {
     setTitle('')

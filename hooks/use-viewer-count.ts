@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 import {
   VIEWER_HEARTBEAT_INTERVAL_MS,
@@ -46,16 +46,34 @@ function ensureClientViewerPresenceCookie(): void {
     `Max-Age=${VIEWER_PRESENCE_COOKIE_MAX_AGE_SECONDS}; Path=/; SameSite=Lax${secure}`
 }
 
+/** Reads (or, in heartbeat mode, refreshes) the viewer count; `null` when the request fails. */
+async function readViewerCount(mode: ViewerCountMode): Promise<number | null> {
+  try {
+    if (mode === 'heartbeat') {
+      ensureClientViewerPresenceCookie()
+    }
+
+    const res = await fetch('/api/viewers', {
+      method: mode === 'heartbeat' ? 'POST' : 'GET',
+      cache: 'no-cache',
+    })
+    const json = (await res.json().catch(() => null)) as ViewerCountResponse | null
+    if (!res.ok || !json?.success || typeof json.data?.count !== 'number') return null
+    return Math.max(0, Math.round(json.data.count))
+  } catch {
+    return null
+  }
+}
+
 export function useViewerCount(options: UseViewerCountOptions = {}) {
   const { mode = 'readonly', enabled = true } = options
 
   const [count, setCount] = useState(0)
-  const [loading, setLoading] = useState(enabled)
+  const [hasLoaded, setHasLoaded] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [lastUpdatedAt, setLastUpdatedAt] = useState<string | null>(null)
   const [tabVisible, setTabVisible] = useState(true)
 
-  const hasLoadedRef = useRef(false)
   const inFlightRef = useRef(false)
 
   useEffect(() => {
@@ -65,56 +83,30 @@ export function useViewerCount(options: UseViewerCountOptions = {}) {
     return () => document.removeEventListener('visibilitychange', sync)
   }, [])
 
-  const fetchCount = useCallback(async () => {
-    if (!enabled || inFlightRef.current) return
-
-    inFlightRef.current = true
-    try {
-      if (mode === 'heartbeat') {
-        ensureClientViewerPresenceCookie()
-      }
-
-      const res = await fetch('/api/viewers', {
-        method: mode === 'heartbeat' ? 'POST' : 'GET',
-        cache: 'no-cache',
-      })
-      const json = (await res.json().catch(() => null)) as ViewerCountResponse | null
-      if (!res.ok || !json?.success || typeof json.data?.count !== 'number') {
-        throw new Error(typeof json?.error === 'string' ? json.error : 'fetch failed')
-      }
-
-      setCount(Math.max(0, Math.round(json.data.count)))
-      setError(null)
-      setLastUpdatedAt(new Date().toISOString())
-    } catch {
-      setError('Failed to read online viewer count')
-    } finally {
-      inFlightRef.current = false
-      if (!hasLoadedRef.current) {
-        hasLoadedRef.current = true
-        setLoading(false)
-      }
-    }
-  }, [enabled, mode])
-
   useEffect(() => {
-    if (!enabled) {
-      setLoading(false)
-      return
+    if (!enabled || !tabVisible) return
+
+    const poll = () => {
+      if (inFlightRef.current) return
+      inFlightRef.current = true
+      void readViewerCount(mode).then((nextCount) => {
+        inFlightRef.current = false
+        if (nextCount === null) {
+          setError('Failed to read online viewer count')
+        } else {
+          setCount(nextCount)
+          setError(null)
+          setLastUpdatedAt(new Date().toISOString())
+        }
+        setHasLoaded(true)
+      })
     }
-    if (!tabVisible) return
 
-    if (!hasLoadedRef.current) {
-      setLoading(true)
-    }
-
-    void fetchCount()
-    const timer = window.setInterval(() => {
-      void fetchCount()
-    }, VIEWER_HEARTBEAT_INTERVAL_MS)
-
+    poll()
+    const timer = window.setInterval(poll, VIEWER_HEARTBEAT_INTERVAL_MS)
     return () => window.clearInterval(timer)
-  }, [enabled, fetchCount, tabVisible])
+  }, [enabled, mode, tabVisible])
 
+  const loading = enabled && !hasLoaded
   return { count, loading, error, lastUpdatedAt }
 }

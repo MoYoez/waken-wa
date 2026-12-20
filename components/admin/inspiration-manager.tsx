@@ -129,11 +129,9 @@ export function InspirationManager() {
     [prefersReducedMotion],
   )
 
-  useEffect(() => {
-    if (loading || total <= 0) return
-    const maxPage = Math.max(0, Math.ceil(total / INSPIRATION_LIST_PAGE_SIZE) - 1)
-    if (page > maxPage) setPage(maxPage)
-  }, [loading, total, page])
+  // Step back when the current page no longer exists (e.g. after deleting its last entry).
+  const lastPage = Math.max(0, Math.ceil(total / INSPIRATION_LIST_PAGE_SIZE) - 1)
+  if (!loading && total > 0 && page > lastPage) setPage(lastPage)
 
   useEffect(() => {
     return () => {

@@ -96,7 +96,6 @@
       "brace-expansion@5": "5.0.13",
       "browserslist@4": "4.29.6",
       "cross-spawn@7": "7.1.2",
-      "eslint-plugin-react-hooks@7": "7.0.1",
       "js-yaml@4": "4.3.3",
       "nanoid@5": "5.1.16",
       "semver@6": "6.3.2",

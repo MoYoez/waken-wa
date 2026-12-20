@@ -12,7 +12,7 @@ import {
   Users,
 } from 'lucide-react'
 import { useT } from 'next-i18next/client'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { toast } from 'sonner'
 
 import { fetchAdminSettings } from '@/components/admin/admin-query-fetchers'
@@ -106,6 +106,9 @@ function buildTodayStatusForm(data: Record<string, unknown> | null | undefined):
   }
 }
 
+const subscribeToNothing = () => () => {}
+const getServerUserAgentPlatform = (): UserAgentPlatform => 'unknown'
+
 function getEmojiShortcutKeys(platform: UserAgentPlatform): string[] {
   switch (platform) {
     case 'windows':
@@ -147,15 +150,16 @@ export function DashboardOverviewPanel({
     [settingsQuery.data],
   )
   const [todayStatusForm, setTodayStatusForm] = useState<TodayStatusForm>(serverTodayStatus)
-  const [userAgentPlatform, setUserAgentPlatform] = useState<UserAgentPlatform>('unknown')
-
-  useEffect(() => {
+  const [syncedTodayStatus, setSyncedTodayStatus] = useState(serverTodayStatus)
+  if (serverTodayStatus !== syncedTodayStatus) {
+    setSyncedTodayStatus(serverTodayStatus)
     setTodayStatusForm(serverTodayStatus)
-  }, [serverTodayStatus])
-
-  useEffect(() => {
-    setUserAgentPlatform(detectBrowserUserAgentPlatform())
-  }, [])
+  }
+  const userAgentPlatform = useSyncExternalStore(
+    subscribeToNothing,
+    detectBrowserUserAgentPlatform,
+    getServerUserAgentPlatform,
+  )
 
   const saveTodayStatusMutation = useMutation({
     mutationFn: async (form: TodayStatusForm) =>

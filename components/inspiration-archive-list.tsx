@@ -48,8 +48,10 @@ export function InspirationArchiveList({ displayTimezone }: { displayTimezone: s
     scale: 0.996,
   })
 
-  itemsRef.current = items
-  totalRef.current = total
+  useEffect(() => {
+    itemsRef.current = items
+    totalRef.current = total
+  }, [items, total])
 
   const loadNext = useCallback(async () => {
     if (loadingLock.current) return
@@ -108,11 +110,9 @@ export function InspirationArchiveList({ displayTimezone }: { displayTimezone: s
     void loadNext()
   }, [loadNext])
 
-  useEffect(() => {
-    if (!initialDone || loading) return
-    if (items.length === 0 || total <= 0) return
-    if (items.length >= total) setReachedEnd(true)
-  }, [initialDone, loading, items.length, total])
+  if (!reachedEnd && initialDone && !loading && items.length > 0 && total > 0 && items.length >= total) {
+    setReachedEnd(true)
+  }
 
   const sentinelRef = useRef<HTMLDivElement | null>(null)
 
