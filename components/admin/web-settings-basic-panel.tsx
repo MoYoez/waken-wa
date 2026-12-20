@@ -81,7 +81,7 @@ export function WebSettingsBasicPanel() {
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/10 px-4 py-3">
+      <div className="flex items-center justify-between gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-4 py-3">
         <div className="min-w-0 space-y-0.5">
           <Label className="font-normal">
             {tCommon('admin.language.title')}
@@ -90,10 +90,10 @@ export function WebSettingsBasicPanel() {
             {tCommon('admin.language.description')}
           </p>
         </div>
-        <AdminLanguageToggle />
+        <AdminLanguageToggle className="border-transparent bg-background/70 shadow-none" />
       </div>
 
-      <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/10 px-4 py-3">
+      <div className="flex items-center justify-between gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-4 py-3">
         <div className="min-w-0 space-y-0.5">
           <Label className="font-normal">
             {t('webSettings.adminThemeModeLabel')}
@@ -102,10 +102,10 @@ export function WebSettingsBasicPanel() {
             {t('webSettings.adminThemeModeHint')}
           </p>
         </div>
-        <ThemeModeToggle className="shrink-0" />
+        <ThemeModeToggle className="shrink-0 border-transparent bg-background/70 shadow-none" />
       </div>
 
-      <div className="rounded-lg border border-border bg-muted/10 p-4 space-y-3">
+      <div className="settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-4 space-y-3">
         <div className="space-y-1">
           <Label className="font-normal">
             {t('webSettings.adminAppearanceTitle')}
@@ -153,7 +153,7 @@ export function WebSettingsBasicPanel() {
         <AnimatePresence initial={false}>
           {siteIconPreviewUrl ? (
             <motion.div
-              className="flex items-center gap-3 rounded-md border border-border bg-background/60 p-3"
+              className="flex items-center gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-3"
               variants={sectionVariants}
               initial="initial"
               animate="animate"
@@ -167,7 +167,7 @@ export function WebSettingsBasicPanel() {
                 width={40}
                 height={40}
                 unoptimized
-                className="h-10 w-10 rounded-lg border border-border object-cover"
+                className="h-10 w-10 rounded-lg object-cover"
               />
               <span className="text-xs text-muted-foreground">
                 {t('webSettingsBasic.siteIconPreview')}
@@ -193,7 +193,7 @@ export function WebSettingsBasicPanel() {
         <Input value={form.userNote} onChange={(event) => patch('userNote', event.target.value)} />
       </div>
 
-      <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/10 px-4 py-3">
+      <div className="flex items-center justify-between gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-4 py-3">
         <div className="space-y-0.5 min-w-0">
           <Label htmlFor="hitokoto-home-note-basic" className="font-normal cursor-pointer">
             {t('webSettingsBasic.hitokotoTitle')}
@@ -264,7 +264,7 @@ export function WebSettingsBasicPanel() {
               <button
                 type="button"
                 onClick={() => setCropDialogOpen(true)}
-                className="px-3 py-1.5 border border-border rounded-md text-xs font-medium hover:bg-muted transition-colors"
+                className="px-3 py-1.5 rounded-md bg-muted/60 text-xs font-medium hover:bg-muted transition-colors"
               >
                 {t('webSettingsBasic.reopenCrop')}
               </button>
@@ -274,7 +274,7 @@ export function WebSettingsBasicPanel() {
         <AnimatePresence initial={false}>
           {avatarPreviewUrl ? (
             <motion.div
-              className="flex items-center gap-3 rounded-md border border-border bg-background/60 p-3"
+              className="flex items-center gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-3"
               variants={sectionVariants}
               initial="initial"
               animate="animate"
@@ -288,7 +288,7 @@ export function WebSettingsBasicPanel() {
                 width={40}
                 height={40}
                 loading="eager"
-                className="w-10 h-10 rounded-full border border-border object-cover"
+                className="w-10 h-10 rounded-full object-cover"
               />
               <span className="text-xs text-muted-foreground">
                 {t('webSettingsBasic.avatarPreview')}
@@ -317,15 +317,18 @@ export function WebSettingsBasicPanel() {
         <Input value={form.adminText} onChange={(event) => patch('adminText', event.target.value)} />
       </div>
 
-      <div className="space-y-2">
-        <Label className="flex items-center gap-2">
-          <input
-            type="checkbox"
+      <div className="space-y-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-4 py-3">
+        <div className="flex items-center justify-between gap-3">
+          <Label htmlFor="page-lock-enabled" className="font-normal cursor-pointer">
+            {t('webSettingsBasic.pageLockEnabledLabel')}
+          </Label>
+          <Switch
+            id="page-lock-enabled"
             checked={form.pageLockEnabled}
-            onChange={(event) => patch('pageLockEnabled', event.target.checked)}
+            onCheckedChange={(value) => patch('pageLockEnabled', value)}
+            className="shrink-0"
           />
-          {t('webSettingsBasic.pageLockEnabledLabel')}
-        </Label>
+        </div>
         <Input
           type="password"
           placeholder={t('webSettingsBasic.pageLockPasswordPlaceholder')}

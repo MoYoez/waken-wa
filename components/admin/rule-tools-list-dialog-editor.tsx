@@ -125,11 +125,11 @@ export function ListDialogEditor({
 
       <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
         {loading ? (
-          <div className="flex min-h-0 flex-1 items-center justify-center rounded-lg border border-dashed border-border bg-background/30 px-6 py-8 text-center">
+          <div className="flex min-h-0 flex-1 items-center justify-center rounded-xl bg-muted/30 px-6 py-8 text-center">
             <p className="text-xs text-muted-foreground">{t('webSettings.loading')}</p>
           </div>
         ) : total === 0 ? (
-          <div className="flex min-h-0 flex-1 items-center justify-center rounded-lg border border-dashed border-border bg-background/30 px-6 py-8 text-center">
+          <div className="flex min-h-0 flex-1 items-center justify-center rounded-xl bg-muted/30 px-6 py-8 text-center">
             <p className="text-xs leading-relaxed text-muted-foreground">
               {hasSavedSearch
                 ? t('webSettingsRuleTools.appNameListEditor.noSavedResults')
@@ -141,7 +141,7 @@ export function ListDialogEditor({
             <p className="shrink-0 text-xs text-muted-foreground">
               {t('webSettingsRuleTools.appNameListEditor.savedItemsPaged')}
             </p>
-            <div className="min-h-0 flex-1 overflow-y-auto rounded-lg border border-border bg-background/20 p-3">
+            <div className="min-h-0 flex-1 overflow-y-auto settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-3">
               <motion.ul className="space-y-3" layout>
                 <AnimatePresence initial={false}>
                   {items.map((item) => {
@@ -150,7 +150,7 @@ export function ListDialogEditor({
                     return (
                       <motion.li
                         key={item.value.toLowerCase()}
-                        className="rounded-md border bg-background/50 px-3 py-2.5"
+                        className="settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2.5"
                         variants={sectionVariants}
                         initial="initial"
                         animate="animate"

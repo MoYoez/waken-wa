@@ -606,7 +606,7 @@
       "addRule": "添加规则",
       "example": "示例：进程名填 `Code.exe`，默认文案填 `正在编码`，再添加标题子规则如 `\\.tsx$` -> `正在写前端`。",
       "groupSummaryWithDefault": "{{process}} -> {{text}}",
-      "groupSummaryWithTitleRules": "{{process}} · {{count}} 条标题规则",
+      "groupSummaryWithTitleRules": "{{process}}，{{count}} 条标题规则",
       "groupListTitle": "应用分组",
       "groupListDescription": "先选应用，再配置该应用下的标题规则。",
       "selectorDescription": "先搜索并选择要编辑的应用分组，选中后会进入下一个弹窗编辑详情。",
@@ -647,7 +647,7 @@
     },
     "appFilter": {
       "title": "应用显示筛选",
-      "summary": "{{mode}} · 黑 {{blacklist}} / 白 {{whitelist}} 条",
+      "summary": "{{mode}}，黑名单 {{blacklist}} 条，白名单 {{whitelist}} 条",
       "blacklistMode": "黑名单模式",
       "whitelistMode": "白名单模式",
       "dialogDescription": "选择黑名单或白名单，并维护应用名列表（不区分大小写）。",

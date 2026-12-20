@@ -60,7 +60,7 @@ export function RuleToolsAppRulesDialogs({
           className="flex h-[calc(100vh-1rem)] max-h-[calc(100vh-1rem)] w-[calc(100vw-1rem)] max-w-5xl flex-col gap-0 overflow-hidden p-0 sm:h-[min(90vh,56rem)] sm:max-h-[min(90vh,56rem)] sm:w-[calc(100vw-1.5rem)] sm:max-w-5xl"
           showCloseButton
         >
-          <DialogHeader className="shrink-0 space-y-1 border-b px-4 py-4 pr-12 text-left sm:px-6">
+          <DialogHeader className="shrink-0 space-y-1 px-4 py-4 pr-12 text-left sm:px-6">
             <DialogTitle>{t('webSettingsRuleTools.appRules.title')}</DialogTitle>
             <DialogDescription>
               <span className="md:hidden">
@@ -93,7 +93,7 @@ export function RuleToolsAppRulesDialogs({
             />
           </div>
           <div className="hidden min-h-0 flex-1 overflow-hidden md:grid md:grid-cols-[minmax(18rem,22rem)_minmax(0,1fr)]">
-            <div className="min-h-0 border-r px-6 py-4">
+            <div className="min-h-0 px-6 py-4">
               <RuleToolsGroupList
                 mobile={false}
                 isLoading={ruleToolsQuery.isLoading}
@@ -126,7 +126,7 @@ export function RuleToolsAppRulesDialogs({
           className="flex max-h-[calc(100vh-1rem)] w-[calc(100vw-1rem)] max-w-4xl flex-col gap-0 overflow-hidden p-0 md:hidden"
           showCloseButton
         >
-          <DialogHeader className="shrink-0 space-y-1 border-b px-4 py-4 pr-12 text-left sm:px-6">
+          <DialogHeader className="shrink-0 space-y-1 px-4 py-4 pr-12 text-left sm:px-6">
             <DialogTitle>{t('webSettingsRuleTools.appRules.groupEditorTitle')}</DialogTitle>
             <DialogDescription>
               {t('webSettingsRuleTools.appRules.groupEditorDescription')}

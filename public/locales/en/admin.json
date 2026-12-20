@@ -606,7 +606,7 @@
       "addRule": "Add rule",
       "example": "Example: set the process to `Code.exe`, the default text to `Coding`, then add a title rule like `\\.tsx$` -> `Writing frontend`.",
       "groupSummaryWithDefault": "{{process}} -> {{text}}",
-      "groupSummaryWithTitleRules": "{{process}} · {{count}} title rules",
+      "groupSummaryWithTitleRules": "{{process}}, {{count}} title rules",
       "groupListTitle": "App groups",
       "groupListDescription": "Pick an app first, then edit that app's title rules.",
       "selectorDescription": "Search and choose the app group you want to edit first. Selecting one opens the next dialog for details.",
@@ -647,7 +647,7 @@
     },
     "appFilter": {
       "title": "App visibility filter",
-      "summary": "{{mode}} · Blacklist {{blacklist}} / Whitelist {{whitelist}}",
+      "summary": "{{mode}}, blacklist {{blacklist}}, whitelist {{whitelist}}",
       "blacklistMode": "Blacklist mode",
       "whitelistMode": "Whitelist mode",
       "dialogDescription": "Choose blacklist or whitelist mode and maintain the app-name list case-insensitively.",

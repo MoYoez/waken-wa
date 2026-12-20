@@ -165,7 +165,7 @@ export function WebSettingsCustomSurfaceStylePanel({
           value={value.bodyBackground}
           onChange={(e) => onPatchThemeSurface('bodyBackground', e.target.value)}
           placeholder='e.g. url("https://…") center/cover no-repeat, linear-gradient(168deg, oklch(0.98 0.01 82), oklch(0.94 0.02 78))'
-          className="w-full rounded-md border bg-background px-2.5 py-2 text-xs font-mono leading-relaxed sm:px-3"
+          className="w-full rounded-lg bg-[var(--field,color-mix(in_oklab,var(--muted)_55%,transparent))] outline-none focus-visible:ring-2 focus-visible:ring-ring/40 px-2.5 py-2 text-xs font-mono leading-relaxed sm:px-3"
         />
       </div>
 
@@ -188,7 +188,7 @@ export function WebSettingsCustomSurfaceStylePanel({
           onChange={(e) => onPatchThemeSurface('animatedBg', e.target.value)}
           placeholder={THEME_CUSTOM_SURFACE_DEFAULTS.animatedBg}
           disabled={value.transparentAnimatedBg}
-          className="w-full rounded-md border bg-background px-2.5 py-2 text-xs font-mono leading-relaxed disabled:cursor-not-allowed disabled:opacity-50 sm:px-3"
+          className="w-full rounded-lg bg-[var(--field,color-mix(in_oklab,var(--muted)_55%,transparent))] outline-none focus-visible:ring-2 focus-visible:ring-ring/40 px-2.5 py-2 text-xs font-mono leading-relaxed disabled:cursor-not-allowed disabled:opacity-50 sm:px-3"
         />
       </div>
 

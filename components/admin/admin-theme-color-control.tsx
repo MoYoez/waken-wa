@@ -38,13 +38,13 @@ export function AdminThemeColorControl({
             <input
               id="admin-theme-color"
               type="color"
-              className="h-10 w-16 cursor-pointer rounded-lg border border-input bg-background p-1 shadow-xs"
+              className="h-10 w-16 cursor-pointer rounded-lg bg-background/70 p-1"
               value={previewColor}
               onChange={(event) => onThemeColorChange(event.target.value.toUpperCase())}
               aria-label={t('webSettings.adminThemeColorAriaLabel')}
             />
             <div className="min-w-0 space-y-1">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-2.5 py-1 text-[11px] text-muted-foreground">
+              <div className="inline-flex items-center gap-2 rounded-full bg-background/70 px-2.5 py-1 text-[11px] text-muted-foreground">
                 <span
                   className="h-2.5 w-2.5 rounded-full border border-black/10"
                   style={{ backgroundColor: previewColor }}
@@ -81,13 +81,13 @@ export function AdminThemeColorControl({
             <input
               id="admin-background-color"
               type="color"
-              className="h-10 w-16 cursor-pointer rounded-lg border border-input bg-background p-1 shadow-xs"
+              className="h-10 w-16 cursor-pointer rounded-lg bg-background/70 p-1"
               value={previewBackgroundColor}
               onChange={(event) => onBackgroundColorChange(event.target.value.toUpperCase())}
               aria-label={t('webSettings.adminBackgroundColorAriaLabel')}
             />
             <div className="min-w-0 space-y-1">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-2.5 py-1 text-[11px] text-muted-foreground">
+              <div className="inline-flex items-center gap-2 rounded-full bg-background/70 px-2.5 py-1 text-[11px] text-muted-foreground">
                 <span
                   className="h-2.5 w-2.5 rounded-full border border-black/10"
                   style={{ backgroundColor: previewBackgroundColor }}

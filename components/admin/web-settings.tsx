@@ -104,7 +104,7 @@ function WebSettingsContent() {
 
   return (
     <>
-      <div className="space-y-4 sm:space-y-5 sm:rounded-xl sm:border sm:bg-card sm:p-6 [&_label[data-slot=label]]:leading-5">
+      <div className="space-y-4 sm:space-y-5 [&_.settings-group_.settings-group]:bg-transparent [--field:color-mix(in_oklab,var(--muted)_55%,transparent)] [&_label[data-slot=label]]:leading-5 [&_:is([data-slot=input],[data-slot=textarea],[data-slot=select-trigger])]:border-transparent [&_:is([data-slot=input],[data-slot=textarea],[data-slot=select-trigger])]:bg-[var(--field)] [&_:is([data-slot=input],[data-slot=textarea],[data-slot=select-trigger])]:shadow-none [&_[data-slot=button][data-variant=outline]]:border-transparent [&_[data-slot=button][data-variant=outline]]:bg-[var(--field)] [&_[data-slot=button][data-variant=outline]]:shadow-none">
         <SiteSettingsMigrationCard
           migration={migration}
           pending={migrationActionPending}
@@ -199,7 +199,7 @@ function WebSettingsContent() {
                   onChange={(event) =>
                     setForm((prev) => ({ ...prev, customCss: event.target.value }))
                   }
-                  className="w-full rounded-md border bg-background px-2.5 py-2 text-sm font-mono disabled:cursor-not-allowed disabled:opacity-60 sm:px-3"
+                  className="w-full rounded-lg bg-[var(--field,color-mix(in_oklab,var(--muted)_55%,transparent))] outline-none focus-visible:ring-2 focus-visible:ring-ring/40 px-2.5 py-2 text-sm font-mono disabled:cursor-not-allowed disabled:opacity-60 sm:px-3"
                   placeholder={t('webSettings.customCss.placeholder')}
                 />
                 <p className="text-xs text-muted-foreground">
@@ -219,7 +219,7 @@ function WebSettingsContent() {
             <WebSettingsSection
               title={t('webSettings.sections.importExport.title')}
               description={t('webSettings.sections.importExport.description')}
-              bodyClassName="space-y-4 sm:border-dashed sm:bg-background/40"
+              bodyClassName="space-y-4"
             >
               <div className="flex flex-wrap gap-3">
                 <Button type="button" variant="outline" onClick={() => void copyExportConfig()}>

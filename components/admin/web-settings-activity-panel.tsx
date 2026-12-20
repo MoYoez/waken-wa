@@ -152,7 +152,7 @@ export function WebSettingsActivityPanel() {
           onCheckedChange={(value) => patch('hideActivityMedia', value)}
         />
 
-        <div className="space-y-2">
+        <div className="space-y-2 px-3 py-4 sm:px-4">
           <Label htmlFor="public-metadata-keys">{t('webSettingsActivity.publicMetadataKeysLabel')}</Label>
           <Textarea
             id="public-metadata-keys"
@@ -225,7 +225,7 @@ export function WebSettingsActivityPanel() {
                 <p className="text-xs text-muted-foreground">
                   {t('webSettingsActivity.mediaCoverMaxCountHint')}
                 </p>
-                <div className="rounded-md border border-amber-500/20 bg-amber-500/10 px-3 py-2">
+                <div className="rounded-lg bg-amber-500/10 px-3 py-2">
                   <p className="text-xs leading-relaxed text-amber-700 dark:text-amber-400">
                     {t('webSettingsActivity.mediaCoverServerlessWarning')}
                   </p>
@@ -280,7 +280,7 @@ export function WebSettingsActivityPanel() {
             <input
               id="profile-online-accent"
               type="color"
-              className="h-9 w-14 cursor-pointer rounded-md border border-input bg-background p-1 shadow-xs"
+              className="h-9 w-14 cursor-pointer rounded-md bg-muted/50 p-1"
               value={form.profileOnlineAccentColor || '#22C55E'}
               onChange={(event) =>
                 patch('profileOnlineAccentColor', event.target.value.toUpperCase())
@@ -341,7 +341,7 @@ export function WebSettingsActivityPanel() {
                   {t(`webSettingsActivity.updateModes.${option.value}.description`)}
                 </p>
                 {option.warning ? (
-                  <div className="mt-2 rounded-md border border-amber-500/20 bg-amber-500/10 px-3 py-2">
+                  <div className="mt-2 rounded-lg bg-amber-500/10 px-3 py-2">
                     <p className="text-xs text-amber-600 dark:text-amber-400">
                       <span className="font-semibold">{t('webSettingsActivity.warningLabel')}</span>
                       {t(`webSettingsActivity.updateModes.${option.value}.warning`)}
@@ -369,7 +369,7 @@ export function WebSettingsActivityPanel() {
           <AnimatePresence initial={false}>
             {redisCacheServerlessForced ? (
               <motion.div
-                className="rounded-md border border-amber-500/20 bg-amber-500/10 px-3 py-2"
+                className="rounded-lg bg-amber-500/10 px-3 py-2"
                 variants={sectionVariants}
                 initial="initial"
                 animate="animate"
@@ -419,7 +419,7 @@ export function WebSettingsActivityPanel() {
         <AnimatePresence initial={false}>
           {form.steamEnabled ? (
             <motion.div
-              className="space-y-3 border-t border-border pt-3"
+              className="space-y-3 pt-1"
               variants={sectionVariants}
               initial="initial"
               animate="animate"
@@ -545,7 +545,7 @@ export function WebSettingsActivityPanel() {
         <AnimatePresence initial={false}>
           {form.inspirationDeviceRestrictionEnabled ? (
             <motion.div
-              className="max-h-52 space-y-2 overflow-y-auto rounded-lg border border-border bg-background/60 p-3"
+              className="max-h-52 space-y-2 overflow-y-auto settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-3"
               variants={sectionVariants}
               initial="initial"
               animate="animate"

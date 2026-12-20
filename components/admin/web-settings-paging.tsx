@@ -31,9 +31,10 @@ export function ListPaginationBar({
   const end = Math.min((safePage + 1) * pageSize, total)
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
-      <span>
-        {t('common.countSummary', { total })} · {t('common.pageSummary', { start, end })}
+    <div className="flex flex-wrap items-center justify-between gap-2 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2 text-xs text-muted-foreground">
+      <span className="flex gap-3">
+        <span>{t('common.countSummary', { total })}</span>
+        <span>{t('common.pageSummary', { start, end })}</span>
       </span>
       <div className="flex items-center gap-2">
         <Button

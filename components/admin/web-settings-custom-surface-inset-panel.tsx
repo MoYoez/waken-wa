@@ -189,14 +189,14 @@ export function WebSettingsCustomSurfaceInsetPanel({
             />
             {value.backgroundImagePool.length > 0 ? (
               <motion.div
-                className="max-h-44 space-y-2 overflow-y-auto rounded-md border border-border bg-background/60 p-2.5 sm:p-3"
+                className="max-h-44 space-y-2 overflow-y-auto settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-2.5 sm:p-3"
                 layout
               >
                 <AnimatePresence initial={false}>
                   {value.backgroundImagePool.map((item, index) => (
                     <motion.div
                       key={`${item.slice(0, 32)}-${index}`}
-                      className="flex items-center justify-between gap-3 rounded-md border border-border bg-background/70 px-2.5 py-2 sm:px-3"
+                      className="flex items-center justify-between gap-3 rounded-lg bg-background/80 px-2.5 py-2 sm:px-3"
                       variants={sectionVariants}
                       initial="initial"
                       animate="animate"
@@ -390,7 +390,7 @@ export function WebSettingsCustomSurfaceInsetPanel({
                 t('webSettingsCustomSurface.toasts.noPreviewImage')}
             </p>
           </div>
-          <div className="overflow-hidden rounded-xl border border-border bg-muted/20">
+          <div className="overflow-hidden settings-group rounded-xl bg-muted/40 [--field:var(--card)]">
             <AnimatePresence initial={false} mode="wait">
               {themePreviewImageUrl ? (
                 <motion.div
@@ -432,7 +432,7 @@ export function WebSettingsCustomSurfaceInsetPanel({
             ].map(([label, color]) => (
               <div key={label} className="space-y-1">
                 <div
-                  className="h-10 rounded-md border border-border"
+                  className="h-10 rounded-md ring-1 ring-inset ring-foreground/10"
                   style={{ background: String(color || 'transparent') }}
                 />
                 <p className="truncate text-[11px] text-muted-foreground">{label}</p>

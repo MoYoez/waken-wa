@@ -229,9 +229,8 @@ export function WebSettingsHitokotoPanel() {
                           patch('userNoteHitokotoCategories', next)
                         }}
                       />
-                      <span>
-                        {option.id} · {t(`webSettingsHitokoto.categories.${option.id}`)}
-                      </span>
+                      <span>{t(`webSettingsHitokoto.categories.${option.id}`)}</span>
+                      <span className="text-muted-foreground">{option.id}</span>
                     </label>
                   ))}
                 </div>

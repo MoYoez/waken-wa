@@ -356,7 +356,7 @@ export function StatusCardPreviewPanel() {
               ].map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-border bg-background/60 px-3 py-2 text-sm"
+                  className="flex items-center justify-between gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2 text-sm"
                 >
                   <span>{label}</span>
                   <Switch
@@ -531,7 +531,7 @@ export function StatusCardPreviewPanel() {
           </div>
 
           {draft.deviceMode === 'deviceKey' ? (
-            <p className="rounded-md border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-700 dark:text-amber-400">
+            <p className="rounded-lg bg-amber-500/10 px-3 py-2 text-xs leading-relaxed text-amber-700 dark:text-amber-400">
               {t('webSettingsActivity.statusCard.deviceKeyWarning')}
             </p>
           ) : null}

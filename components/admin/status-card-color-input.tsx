@@ -22,7 +22,7 @@ export function StatusCardColorInput({
         <input
           id={id}
           type="color"
-          className="h-9 w-12 shrink-0 cursor-pointer rounded-md border border-input bg-background p-1 shadow-xs"
+          className="h-9 w-12 shrink-0 cursor-pointer rounded-md bg-muted/50 p-1"
           value={value}
           onChange={(event) => onChange(event.target.value.toUpperCase())}
         />

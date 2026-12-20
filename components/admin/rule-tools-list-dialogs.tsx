@@ -79,7 +79,7 @@ export function RuleToolsListDialogs({
         }}
       >
         <DialogContent className="flex h-[calc(100vh-1rem)] max-h-[calc(100vh-1rem)] w-[calc(100vw-1rem)] max-w-2xl flex-col gap-0 overflow-hidden p-0 sm:h-[min(90vh,56rem)] sm:max-h-[min(90vh,56rem)] sm:w-[calc(100vw-1.5rem)]">
-          <DialogHeader className="shrink-0 space-y-1 border-b px-4 py-4 pr-12 text-left sm:px-6">
+          <DialogHeader className="shrink-0 space-y-1 px-4 py-4 pr-12 text-left sm:px-6">
             <DialogTitle>{t('webSettingsRuleTools.appFilter.title')}</DialogTitle>
             <DialogDescription>
               {t('webSettingsRuleTools.appFilter.dialogDescription')}
@@ -100,7 +100,7 @@ export function RuleToolsListDialogs({
                 }}
                 className="grid gap-3 sm:grid-cols-2"
               >
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-background/70 px-4 py-4">
+                <label className="flex cursor-pointer items-start gap-3 rounded-lg bg-background/80 px-4 py-4">
                   <RadioGroupItem value="blacklist" id="rule-tools-filter-blacklist" />
                   <div className="space-y-1">
                     <p className="text-sm font-medium text-foreground">
@@ -111,7 +111,7 @@ export function RuleToolsListDialogs({
                     </p>
                   </div>
                 </label>
-                <label className="flex cursor-pointer items-start gap-3 rounded-xl border border-border bg-background/70 px-4 py-4">
+                <label className="flex cursor-pointer items-start gap-3 rounded-lg bg-background/80 px-4 py-4">
                   <RadioGroupItem value="whitelist" id="rule-tools-filter-whitelist" />
                   <div className="space-y-1">
                     <p className="text-sm font-medium text-foreground">
@@ -183,7 +183,7 @@ export function RuleToolsListDialogs({
               />
             </div>
           </div>
-          <DialogFooter className="shrink-0 border-t px-4 py-4 sm:px-6">
+          <DialogFooter className="shrink-0 px-4 py-4 sm:px-6">
             <Button type="button" variant="outline" onClick={() => setDialogAppFilterOpen(false)}>
               {t('common.cancel')}
             </Button>
@@ -199,7 +199,7 @@ export function RuleToolsListDialogs({
         }}
       >
         <DialogContent className="flex h-[calc(100vh-1rem)] max-h-[calc(100vh-1rem)] w-[calc(100vw-1rem)] max-w-2xl flex-col gap-0 overflow-hidden p-0 sm:h-[min(90vh,56rem)] sm:max-h-[min(90vh,56rem)] sm:w-[calc(100vw-1.5rem)]">
-          <DialogHeader className="shrink-0 space-y-1 border-b px-4 py-4 pr-12 text-left sm:px-6">
+          <DialogHeader className="shrink-0 space-y-1 px-4 py-4 pr-12 text-left sm:px-6">
             <DialogTitle>{t('webSettingsRuleTools.nameOnly.title')}</DialogTitle>
             <DialogDescription>
               {t('webSettingsRuleTools.nameOnly.dialogDescription')}
@@ -248,7 +248,7 @@ export function RuleToolsListDialogs({
               inputClassName="font-mono"
             />
           </div>
-          <DialogFooter className="shrink-0 border-t px-4 py-4 sm:px-6">
+          <DialogFooter className="shrink-0 px-4 py-4 sm:px-6">
             <Button type="button" variant="outline" onClick={() => setDialogNameOnlyOpen(false)}>
               {t('common.cancel')}
             </Button>

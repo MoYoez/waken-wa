@@ -63,7 +63,7 @@ export function WebSettingsSecurityPanel() {
       <AnimatePresence initial={false}>
         {form.hcaptchaEnabled ? (
           <motion.div
-            className="space-y-3 border-t border-border pt-3"
+            className="space-y-3 pt-1"
             variants={sectionVariants}
             initial="initial"
             animate="animate"
