@@ -5,8 +5,6 @@ import { useT } from 'next-i18next/client'
 import { useState } from 'react'
 
 import { loginAdminWithCaptcha } from '@/components/admin/admin-query-mutations'
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
 import { useHCaptcha } from '@/hooks/use-hcaptcha'
 
 function safeNextPath(raw: string | null): string {
@@ -75,25 +73,26 @@ export function LoginForm({ hcaptchaEnabled = false, hcaptchaSiteKey = null }: L
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <form onSubmit={handleSubmit} className="w-full max-w-xs space-y-3">
-        <h1 className="mb-6 text-center text-lg font-medium text-foreground">{t('login.title')}</h1>
+        <h1 className="mb-8 text-center text-2xl font-light tracking-widest text-foreground">{t('login.title')}</h1>
 
         <label htmlFor="username" className="sr-only">
           {t('login.usernameLabel')}
         </label>
-        <Input
+        <input
           id="username"
+          type="text"
           value={username}
           onChange={(e) => setUsername(e.target.value)}
           placeholder={t('login.usernameLabel')}
           required
           autoComplete="username"
-          className="h-10"
+          className="w-full rounded-sm border border-border bg-background px-4 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
         />
 
         <label htmlFor="password" className="sr-only">
           {t('login.passwordLabel')}
         </label>
-        <Input
+        <input
           id="password"
           type="password"
           value={password}
@@ -101,7 +100,7 @@ export function LoginForm({ hcaptchaEnabled = false, hcaptchaSiteKey = null }: L
           placeholder={t('login.passwordLabel')}
           required
           autoComplete="current-password"
-          className="h-10"
+          className="w-full rounded-sm border border-border bg-background px-4 py-2 text-sm text-foreground transition-colors placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none"
         />
 
         {hcaptchaEnabled && (
@@ -112,9 +111,13 @@ export function LoginForm({ hcaptchaEnabled = false, hcaptchaSiteKey = null }: L
 
         {error && <p className="text-sm text-destructive">{error}</p>}
 
-        <Button type="submit" disabled={loading} className="h-10 w-full">
+        <button
+          type="submit"
+          disabled={loading}
+          className="w-full rounded-sm border border-primary/15 bg-primary px-4 py-2 text-sm font-light text-primary-foreground transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+        >
           {loading ? t('login.signingIn') : t('login.signIn')}
-        </Button>
+        </button>
       </form>
     </div>
   )
