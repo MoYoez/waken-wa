@@ -11,6 +11,7 @@
     "lint": "eslint .",
     "i18n:check": "node scripts/check-i18n-locales.mjs",
     "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.mjs",
     "postinstall": "node scripts/init-db.mjs",
     "db:push": "node scripts/drizzle-push-by-env.mjs",
     "db:push:postgres": "node scripts/drizzle-push-by-env.mjs --postgres",
