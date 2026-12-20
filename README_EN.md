@@ -147,9 +147,12 @@ docker compose up -d --build
 
 ### 3. Vercel
 
-> Vercel requires PostgreSQL (Supabase / Neon) and Redis, and the cost can be relatively high because of SSE long connections and frequent realtime POST updates.
+Vercel needs **PostgreSQL** (Neon, Supabase, …) and **Redis** (Upstash, …):
 
-> If you deploy on Vercel, consider using non-realtime activity uploads and enabling Polling in the admin panel.
+- **Database**: Vercel does not keep files, so SQLite cannot be used.
+- **Redis**: Vercel runs several function instances at once, and their memory is not shared. The site forces the Redis cache when it detects Vercel; without Redis, rate limits are counted per instance, and settings changed in the admin panel reach other instances only after their caches expire.
+- **Realtime updates (SSE)**: each connection lasts at most until the function's duration limit; the browser reconnects after 3 seconds and switches to polling after repeated failures. Every visitor with the homepage open uses function time, so on busy sites set **Public activity update mode** to **HTTP polling** in the admin panel.
+- **Reporting**: every report is one function call. If reports are frequent, raise the reporter's heartbeat interval or pick a lighter performance mode.
 
 [![Deploy with Vercel](https://vercel.com/button)](
 https://vercel.com/new/clone?repository-url=https://github.com/MoYoez/waken-wa

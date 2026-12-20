@@ -149,9 +149,12 @@ docker compose up -d --build
 
 ### 3. Vercel
 
-> 需要使用 PostgresSQL (SupaBase / Neon) + Redis ，且开销较高 (SSE 长连接 / Realtime POST 多)
+需要 **PostgreSQL**（Neon、Supabase 等）和 **Redis**（Upstash 等）：
 
-> 如需使用请考虑 非 Realtime 模式上传活动，并且在后台启用 Polling （轮询）
+- **数据库**：Vercel 的文件系统不保留数据，不能用 SQLite。
+- **Redis**：Vercel 会同时运行多个函数实例，每个实例的内存互不相通。检测到 Vercel 时站点强制走 Redis 缓存；没有 Redis 时，限流按实例各算各的，后台改的设置也要等其他实例的缓存过期才生效。
+- **实时推送（SSE）**：每个连接最长只能持续到函数的时长上限，断开后浏览器 3 秒后重连，连续失败会自动改为轮询。每个打开首页的访客都会占用函数时长，访问量大时建议在后台把「前台活动更新方式」改为「HTTP 轮询」。
+- **上报**：每次上报都是一次函数调用。上报频繁时可调大 reporter 的心跳间隔，或换用更省的性能模式。
 
 [![Deploy with Vercel](https://vercel.com/button)](
 https://vercel.com/new/clone?repository-url=https://github.com/MoYoez/waken-wa
