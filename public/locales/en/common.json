@@ -36,7 +36,28 @@
       "mediaPaused": "Paused",
       "mediaStopped": "Stopped",
       "mediaPlayback": "Playback",
-      "viewMusic": "Open song"
+      "viewMusic": "Open song",
+      "aiAgent": {
+        "tokens": "{{value}} tokens today",
+        "turns": "Turns: {{count}}",
+        "characters": {
+          "auto": "AI agent",
+          "whale": "Chubby Whale",
+          "claude": "Claude",
+          "gpt": "GPT",
+          "gemini": "Gemini",
+          "kimi": "Kimi",
+          "qwen": "Qwen",
+          "grok": "Grok",
+          "glm": "GLM"
+        },
+        "moods": {
+          "working": "Working",
+          "idle": "Napping",
+          "feasting": "Feasting",
+          "exhausted": "Low quota"
+        }
+      }
     },
     "note": {
       "loadingHitokoto": "Loading quote…",

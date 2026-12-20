@@ -176,6 +176,7 @@ export async function GET(request: Request) {
         mediaDisplayShowCover: cfg.mediaDisplayShowCover === true,
         mediaDisplayShowAppIcon: cfg.mediaDisplayShowAppIcon === true,
         mediaDisplayShowNcmLink: cfg.mediaDisplayShowNcmLink === true,
+        publicMetadataKeys: cfg.publicMetadataKeys ?? null,
         mediaCoverMaxCount: Number.isFinite(Number(cfg.mediaCoverMaxCount))
           ? Math.min(Math.max(Math.round(Number(cfg.mediaCoverMaxCount)), 0), 500)
           : 50,

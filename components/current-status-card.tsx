@@ -15,9 +15,11 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useT } from 'next-i18next/client'
 import { useEffect, useRef, useState } from 'react'
 
+import { AiAgentRow } from '@/components/current-status-ai-agent-row'
 import { MediaAndSteamRow } from '@/components/current-status-media-row'
 import { getSiteSectionTransition, getSiteSectionVariants } from '@/components/site-motion'
 import { useSiteTimeFormat } from '@/components/site-timezone-provider'
+import { readAiAgentStatus } from '@/lib/activity-ai-agent'
 import { isDeviceBatteryCharging } from '@/lib/activity-battery-metadata'
 import { getMediaDisplay } from '@/lib/activity-media'
 import { getReportedScreenState } from '@/lib/lockapp-reporter'
@@ -99,6 +101,7 @@ export function CurrentStatusCard({
       ? t(`site.currentStatus.screenState.${screenState}`)
       : '')
   const media = hideActivityMedia ? null : getMediaDisplay(activity.metadata)
+  const aiAgent = readAiAgentStatus(activity.metadata)
   const sp = activity.steamNowPlaying
   const steam: SteamNowPlayingInfo | null =
     sp && typeof sp.name === 'string' && sp.name.trim()
@@ -229,6 +232,8 @@ export function CurrentStatusCard({
             showMediaNcmLink={showMediaNcmLink}
           />
         ) : null}
+
+        {aiAgent ? <AiAgentRow status={aiAgent} /> : null}
 
         <div className="pt-3 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">

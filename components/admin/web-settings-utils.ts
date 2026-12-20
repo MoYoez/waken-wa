@@ -627,6 +627,9 @@ export function webPayloadToFormPatch(web: Record<string, unknown>): Partial<Sit
       case 'useNoSqlAsCacheRedis':
         setBooleanPatchField(patch, key, value)
         break
+      case 'publicMetadataKeys':
+        if (typeof value === 'string') patch.publicMetadataKeys = value
+        break
       default:
         break
     }

@@ -1019,6 +1019,9 @@
     "pageLockPasswordPlaceholder": "Enter the access password"
   },
   "webSettingsActivity": {
+    "publicMetadataKeysLabel": "Extra public report fields",
+    "publicMetadataKeysPlaceholder": "One field name per line, e.g. weather",
+    "publicMetadataKeysHint": "Report metadata is public only for the fields the site uses: media, device type, battery, screen state, and AI agent status. Fields added by plugins or other clients are visible to admins only; fields listed here are public too.",
     "globalMouseTiltTitle": "Enable global mouse tilt",
     "globalMouseTiltDescription": "Adds a subtle tilt response on supported public cards.",
     "globalMouseTiltGyroTitle": "Enable mobile gyro tilt",

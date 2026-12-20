@@ -109,6 +109,7 @@ export function buildAdminSettingsPatchBody(
     globalMouseTiltGyroEnabled: Boolean((data as Record<string, unknown>).globalMouseTiltGyroEnabled),
     smoothScrollEnabled: Boolean((data as Record<string, unknown>).smoothScrollEnabled),
     hideActivityMedia: Boolean(data.hideActivityMedia),
+    publicMetadataKeys: String((data as Record<string, unknown>).publicMetadataKeys ?? ''),
     mediaDisplayShowSource: Boolean((data as Record<string, unknown>).mediaDisplayShowSource),
     mediaDisplayShowCover: Boolean((data as Record<string, unknown>).mediaDisplayShowCover),
     mediaDisplayShowAppIcon: Boolean((data as Record<string, unknown>).mediaDisplayShowAppIcon),

@@ -165,6 +165,8 @@ export interface SiteConfig {
   steamEnabled: boolean
   /** Steam 64-bit ID */
   steamId: string
+  /** Extra metadata keys shown to visitors, one per line. */
+  publicMetadataKeys: string
   /** Steam Web API key (submit non-empty to replace stored key) */
   steamApiKey: string
   /** Enables the standalone public SVG status-card endpoint. */

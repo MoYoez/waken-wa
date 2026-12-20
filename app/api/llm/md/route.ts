@@ -475,6 +475,7 @@ function buildMarkdown(origin: string, preferredToolMode: ToolMode, endpoints: L
   pushBullets(lines, [
     '`steamEnabled`: Enables Steam presence integration',
     '`steamId`: Public Steam ID used for integration',
+    '`publicMetadataKeys`: Extra activity metadata keys shown to visitors, one per line',
     '`steamApiKey`: Restricted. Do not modify through Skills HTTP',
   ])
 

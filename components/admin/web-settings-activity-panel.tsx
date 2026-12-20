@@ -37,6 +37,7 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
+import { Textarea } from '@/components/ui/textarea'
 import {
   REDIS_ACTIVITY_FEED_CACHE_TTL_DEFAULT_SECONDS,
   REDIS_ACTIVITY_FEED_CACHE_TTL_MAX_SECONDS,
@@ -150,6 +151,19 @@ export function WebSettingsActivityPanel() {
           checked={form.hideActivityMedia}
           onCheckedChange={(value) => patch('hideActivityMedia', value)}
         />
+
+        <div className="space-y-2">
+          <Label htmlFor="public-metadata-keys">{t('webSettingsActivity.publicMetadataKeysLabel')}</Label>
+          <Textarea
+            id="public-metadata-keys"
+            value={form.publicMetadataKeys}
+            onChange={(event) => patch('publicMetadataKeys', event.target.value)}
+            placeholder={t('webSettingsActivity.publicMetadataKeysPlaceholder')}
+            rows={3}
+            disabled={coreHeavyLocked}
+          />
+          <p className="text-xs text-muted-foreground">{t('webSettingsActivity.publicMetadataKeysHint')}</p>
+        </div>
 
         <ToggleRow
           id="media-display-show-source"

@@ -105,6 +105,7 @@ export const WEB_SETTINGS_INITIAL_FORM: SiteConfig = {
   redisCacheTtlSeconds: REDIS_ACTIVITY_FEED_CACHE_TTL_DEFAULT_SECONDS,
   steamEnabled: false,
   steamId: '',
+  publicMetadataKeys: '',
   steamApiKey: '',
   statusCardEnabled: false,
   statusCardVariant: 'aurora',

@@ -6,6 +6,7 @@ import {
   ACTIVITY_FEED_RECENT_TOP_APPS_MAX,
 } from '@/constants/activity-api'
 import { clearCachedActivityFeedData, getCachedActivityFeedData, setCachedActivityFeedData } from '@/lib/activity-feed-cache'
+import { getPublicMetadataKeySet, pickPublicMetadata } from '@/lib/activity-metadata-visibility'
 import { redactGeneratedHashKeyForClient } from '@/lib/activity-store'
 import {
   type AppMessageRuleGroup,
@@ -90,21 +91,25 @@ function normalizeMetadata(value: unknown): Record<string, unknown> | null {
   return asObject(value)
 }
 
-/** Drop `metadata.media` on feed items for public responses when site hides media (store unchanged). */
-function stripMediaFromFeedItem(item: ActivityFeedItem): ActivityFeedItem {
-  const meta = item.metadata
-  if (!meta || typeof meta !== 'object' || Array.isArray(meta)) return item
-  if (!Object.prototype.hasOwnProperty.call(meta, 'media')) return item
-  const { media: _omit, ...rest } = meta as Record<string, unknown>
-  return { ...item, metadata: rest }
-}
-
-function omitActivityMediaFromFeed(feed: ActivityFeedData): ActivityFeedData {
+/**
+ * Visitors only see the public metadata keys; `hideActivityMedia` also removes `media`.
+ * The cache keeps full metadata, so this runs on every public read.
+ */
+function toPublicFeed(
+  feed: ActivityFeedData,
+  config: { hideActivityMedia?: unknown; publicMetadataKeys?: unknown } | null | undefined,
+): ActivityFeedData {
+  const allowed = getPublicMetadataKeySet(config?.publicMetadataKeys)
+  if (config?.hideActivityMedia === true) allowed.delete('media')
+  const publicItem = (item: ActivityFeedItem): ActivityFeedItem => ({
+    ...item,
+    metadata: pickPublicMetadata(item.metadata, allowed),
+  })
   return {
     ...feed,
-    activeStatuses: feed.activeStatuses.map(stripMediaFromFeedItem),
-    recentActivities: feed.recentActivities.map(stripMediaFromFeedItem),
-    recentTopApps: feed.recentTopApps.map(stripMediaFromFeedItem),
+    activeStatuses: feed.activeStatuses.map(publicItem),
+    recentActivities: feed.recentActivities.map(publicItem),
+    recentTopApps: feed.recentTopApps.map(publicItem),
   }
 }
 
@@ -121,7 +126,7 @@ function stripMediaByPlaySource(
 
 export type GetActivityFeedOptions = {
   /**
-   * When true and site `hideActivityMedia` is enabled, strip `metadata.media` from all items.
+   * When true, items keep only the public metadata keys (see `toPublicFeed`).
    * Public home (REST `?public=1`, SSE) should set this; admin session feed should omit it.
    */
   forPublicFeed?: boolean
@@ -228,11 +233,7 @@ export async function getActivityFeedData(
   const shouldUseCache = options?.includeGeneratedHashKey !== true
   const cached = shouldUseCache ? await getCachedActivityFeedData() : null
   if (cached) {
-    const hideActivityMedia = config?.hideActivityMedia === true
-    if (options?.forPublicFeed && hideActivityMedia) {
-      return omitActivityMediaFromFeed(cached)
-    }
-    return cached
+    return options?.forPublicFeed ? toPublicFeed(cached, config) : cached
   }
 
   const historyWindowMinutes = parseHistoryWindowMinutes(config?.historyWindowMinutes)
@@ -632,9 +633,8 @@ export async function getActivityFeedData(
     await setCachedActivityFeedData(data)
   }
 
-  const hideActivityMedia = config?.hideActivityMedia === true
-  if (options?.forPublicFeed && hideActivityMedia) {
-    return omitActivityMediaFromFeed(data)
+  if (options?.forPublicFeed) {
+    return toPublicFeed(data, config)
   }
   return data
 }

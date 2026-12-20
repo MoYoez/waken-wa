@@ -1019,6 +1019,9 @@
     "pageLockPasswordPlaceholder": "输入访问密码"
   },
   "webSettingsActivity": {
+    "publicMetadataKeysLabel": "额外公开的上报字段",
+    "publicMetadataKeysPlaceholder": "每行一个字段名，例如 weather",
+    "publicMetadataKeysHint": "上报的 metadata 默认只公开站点用到的字段：播放内容、设备类型、电量、锁屏状态和 AI Agent 状态。插件或其他客户端加的字段只有管理员能看到，填在这里的字段也会公开。",
     "globalMouseTiltTitle": "启用全局鼠标倾斜",
     "globalMouseTiltDescription": "为支持的前台卡片增加轻微的鼠标倾斜反馈。",
     "globalMouseTiltGyroTitle": "启用移动端陀螺仪倾斜",

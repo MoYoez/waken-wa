@@ -84,6 +84,7 @@ export const SITE_SETTINGS_MIGRATED_CORE_KEYS = [
   'mediaDisplayShowAppIcon',
   'mediaDisplayShowNcmLink',
   'mediaCoverMaxCount',
+  'publicMetadataKeys',
   'statusCardEnabled',
   'statusCardVariant',
   'statusCardTag',

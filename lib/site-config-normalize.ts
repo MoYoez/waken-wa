@@ -1,3 +1,4 @@
+import { normalizePublicMetadataKeys } from '@/lib/activity-metadata-visibility'
 import { normalizeAdminThemeColor } from '@/lib/admin-theme-color'
 import { normalizeAppMessageRules } from '@/lib/app-message-rules'
 import { parseJsonString } from '@/lib/json-parse'
@@ -42,6 +43,7 @@ export function normalizeSiteConfigShape(config: Record<string, any>): Record<st
     mediaDisplayShowCover: config.mediaDisplayShowCover === true,
     mediaDisplayShowAppIcon: config.mediaDisplayShowAppIcon === true,
     mediaDisplayShowNcmLink: config.mediaDisplayShowNcmLink === true,
+    publicMetadataKeys: normalizePublicMetadataKeys(config.publicMetadataKeys),
     ...statusCard,
     mediaCoverMaxCount: Number.isFinite(mediaCoverMaxCount)
       ? Math.min(Math.max(Math.round(mediaCoverMaxCount), 0), 500)

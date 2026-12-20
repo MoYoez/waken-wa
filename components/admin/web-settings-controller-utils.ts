@@ -267,6 +267,7 @@ export function buildWebSettingsForm(
     ),
     steamEnabled: Boolean(data.steamEnabled),
     steamId: String(data.steamId ?? ''),
+    publicMetadataKeys: String(data.publicMetadataKeys ?? ''),
     steamApiKey: '',
     ...statusCard,
   }

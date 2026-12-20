@@ -36,7 +36,28 @@
       "mediaPaused": "已暂停",
       "mediaStopped": "已停止",
       "mediaPlayback": "播放进度",
-      "viewMusic": "查看音乐"
+      "viewMusic": "查看音乐",
+      "aiAgent": {
+        "tokens": "今日 {{value}} tokens",
+        "turns": "{{count}} 轮",
+        "characters": {
+          "auto": "AI Agent",
+          "whale": "肥鱼",
+          "claude": "Claude娘",
+          "gpt": "GPT酱",
+          "gemini": "双子酱",
+          "kimi": "Kimi喵",
+          "qwen": "千问酱",
+          "grok": "Grok君",
+          "glm": "智谱酱"
+        },
+        "moods": {
+          "working": "工作中",
+          "idle": "打盹中",
+          "feasting": "狂炫中",
+          "exhausted": "配额告急"
+        }
+      }
     },
     "note": {
       "loadingHitokoto": "加载一言…",

@@ -40,6 +40,12 @@ Optional fields:
 - `push_mode`: push mode, one of `realtime` / `active`
 - `metadata`: extended JSON object
 
+#### Metadata Limits and Visibility
+
+- `metadata` may have at most 50 top-level keys and 10,240 characters as JSON (after the media cover is extracted). Larger objects reject the whole report with `400`, so reporter plugins that add fields must stay within these limits.
+- Visitors only see the keys the site uses: `media`, `play_source`, `play_source_name`, `screen_locked`, `screen_interactive`, `deviceType`, `deviceBatteryPercent`, `deviceBatteryCharging`, `pushMode`, `aiAgent` (the reporter's AI agent status plugin), and `dc_source` (Discord presence in reporters before 1.0). This applies to the public feed, the realtime stream, the homepage, and the status card and badge.
+- Other keys are stored and visible to admins only. To make them public, list them under **Web settings → Advanced → Runtime behavior → Extra public report fields**, one per line.
+
 #### Explicit Screen State
 
 Android reporters send `metadata.screen_locked` and `metadata.screen_interactive` together as booleans on every report. If either field is present, both are required; missing fields, `null`, and non-boolean values return `400`. Omitting both preserves the existing process-name protocol, including desktop lock-screen detection.
