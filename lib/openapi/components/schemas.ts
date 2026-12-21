@@ -249,6 +249,12 @@ export function buildSchemas(baseUrl: string) {
         is_charging: { type: 'boolean' },
         isCharging: { type: 'boolean' },
         push_mode: { type: 'string', enum: ['realtime', 'active'] },
+        persist_minutes: {
+          type: 'integer',
+          minimum: 1,
+          maximum: 1440,
+          description: 'Active report expiry in minutes. Omit it to keep the active report until it is ended.',
+        },
         metadata: { $ref: '#/components/schemas/ActivityMetadata' },
       },
     },

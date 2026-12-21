@@ -42,7 +42,7 @@ export function buildDevicePaths(baseUrl: string) {
             },
           },
           '403': {
-            description: 'Site lock is enabled and the visitor has not unlocked it. The response body is still a placeholder SVG.',
+            description: 'Site lock is enabled and the visitor has not unlocked it. The response body is a rendered SVG explaining the locked state.',
             content: {
               'image/svg+xml': {
                 schema: { type: 'string' },
@@ -50,7 +50,7 @@ export function buildDevicePaths(baseUrl: string) {
             },
           },
           '404': {
-            description: 'The status-card endpoint is disabled. The response body is still a placeholder SVG.',
+            description: 'The status-card endpoint is disabled. The response body is a rendered SVG explaining that status cards are disabled.',
             content: {
               'image/svg+xml': {
                 schema: { type: 'string' },
@@ -130,6 +130,7 @@ export function buildDevicePaths(baseUrl: string) {
                   process_name: 'Chrome',
                   process_title: 'Dashboard',
                   push_mode: 'active',
+                  persist_minutes: 1440,
                   metadata: { play_source: 'system_media', play_source_name: 'System Media' },
                 },
               },

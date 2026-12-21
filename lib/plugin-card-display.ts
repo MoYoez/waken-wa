@@ -1,4 +1,5 @@
 import {
+  PLUGIN_CARD_CSS_MAX_LENGTH,
   PLUGIN_CARD_DEFAULT_NAME,
   PLUGIN_CARD_NAME_PATTERN,
   PLUGIN_DISPLAY_DETAIL_MAX_LENGTH,
@@ -56,6 +57,14 @@ export function readPluginDisplay(raw: unknown): PluginDisplay | null {
   return { card, rows }
 }
 
+/** Reads a package-provided default CSS without making it part of the display row type. */
+export function readPluginDisplayCss(raw: unknown): string | null {
+  const display = asRecord(raw)
+  if (!display || typeof display.css !== 'string') return null
+  const css = display.css.trim().slice(0, PLUGIN_CARD_CSS_MAX_LENGTH)
+  return css || null
+}
+
 /** The plugin namespace of a metadata object, keeping only valid plugin ids. */
 export function readPluginNamespace(metadata: unknown): Record<string, Record<string, unknown>> {
   const plugins = asRecord(asRecord(metadata)?.[PLUGIN_METADATA_NAMESPACE])
@@ -68,19 +77,70 @@ export function readPluginNamespace(metadata: unknown): Record<string, Record<st
   )
 }
 
-/** Cards to render from already-public metadata, in plugin id order. */
+/** Cards to render from already-public metadata, preserving the server's priority order. */
 export function readPublicPluginCards(metadata: unknown): PublicPluginCard[] {
   return Object.entries(readPluginNamespace(metadata))
     .map(([pluginId, data]) => ({ pluginId, display: readPluginDisplay(data.display) }))
     .filter((card): card is PublicPluginCard => card.display !== null)
-    .sort((a, b) => a.pluginId.localeCompare(b.pluginId))
+}
+
+function findClosingBrace(css: string, openingBrace: number): number {
+  let depth = 1
+  let quote: '"' | "'" | null = null
+  for (let index = openingBrace + 1; index < css.length; index += 1) {
+    const char = css[index]
+    if (quote) {
+      if (char === quote && css[index - 1] !== '\\') quote = null
+      continue
+    }
+    if (char === '"' || char === "'") {
+      quote = char
+      continue
+    }
+    if (char === '{') depth += 1
+    if (char === '}') {
+      depth -= 1
+      if (depth === 0) return index
+    }
+  }
+  return -1
+}
+
+/** Pulls top-level `:host { ... }` rules out so they can style the whole device card. */
+function splitHostCss(pluginId: string, css: string, deviceId?: number): { cardCss: string; hostCss: string } {
+  const deviceSelector = deviceId == null ? '' : `[data-plugin-device="${deviceId}"]`
+  const hostSelector = `[data-plugin-card-host~="${pluginId}"]${deviceSelector}`
+  let cardCss = css
+  let hostCss = ''
+
+  while (true) {
+    const position = cardCss.indexOf(':host')
+    if (position < 0) break
+    const before = cardCss.slice(0, position)
+    const boundary = Math.max(before.lastIndexOf('}'), before.lastIndexOf(';'))
+    const ruleStart = boundary + 1
+    const openingBrace = cardCss.indexOf('{', position)
+    if (openingBrace < 0) break
+    const prelude = cardCss.slice(ruleStart, openingBrace).trim()
+    const selectors = prelude.split(',').map((selector) => selector.trim()).filter(Boolean)
+    if (selectors.length === 0 || selectors.some((selector) => !selector.startsWith(':host'))) break
+    const closingBrace = findClosingBrace(cardCss, openingBrace)
+    if (closingBrace < 0) break
+    const scopedPrelude = selectors
+      .map((selector) => selector.replace(/:host\b/g, hostSelector))
+      .join(', ')
+    hostCss += `${scopedPrelude}{${cardCss.slice(openingBrace + 1, closingBrace)}}\n`
+    cardCss = `${cardCss.slice(0, ruleStart)}${cardCss.slice(closingBrace + 1)}`
+  }
+
+  return { cardCss, hostCss }
 }
 
 /**
  * A card's CSS nested under its own selector, so it only styles that card. Returns `null` when the
  * braces do not balance (the CSS could otherwise close the nesting and reach the rest of the page).
  */
-export function scopePluginCardCss(pluginId: string, css: string): string | null {
+export function scopePluginCardCss(pluginId: string, css: string, deviceId?: number): string | null {
   if (!css.trim()) return null
   let depth = 0
   for (const char of css) {
@@ -88,5 +148,8 @@ export function scopePluginCardCss(pluginId: string, css: string): string | null
     if (char === '}') depth -= 1
     if (depth < 0) return null
   }
-  return depth === 0 ? `[data-plugin-card="${pluginId}"]{${css.replace(/</g, '')}}` : null
+  if (depth !== 0) return null
+  const { cardCss, hostCss } = splitHostCss(pluginId, css, deviceId)
+  const deviceSelector = deviceId == null ? '' : `[data-plugin-device="${deviceId}"]`
+  return `${hostCss.replace(/</g, '')}[data-plugin-card="${pluginId}"]${deviceSelector}{${cardCss.replace(/</g, '')}}`
 }

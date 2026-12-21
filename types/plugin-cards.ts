@@ -19,12 +19,22 @@ export type PublicPluginCard = {
   display: PluginDisplay
 }
 
+export type PluginCardStyleRegistration = {
+  id: string
+  name: string
+  css: string
+  deviceIds: number[]
+  source?: 'plugin' | 'site'
+}
+
 /** How the site owner registered a plugin: whether its card is public, which fields, and its CSS. */
 export type PluginCardRegistration = {
   pluginId: string
+  priority: number
   displayEnabled: boolean
   publicFields: string[]
   css: string
+  styles: PluginCardStyleRegistration[]
   updatedAt: string | null
 }
 
@@ -33,6 +43,7 @@ export type DiscoveredPlugin = {
   pluginId: string
   fields: string[]
   cards: string[]
+  devices: Array<{ id: number; displayName: string }>
   lastSeenAt: string | null
   sample: PluginDisplay | null
 }

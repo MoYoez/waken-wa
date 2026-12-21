@@ -5,7 +5,6 @@ import { renderClassicStatusCardSvg } from '@/lib/status-card-render-classic'
 import { renderCoverStatusCardSvg } from '@/lib/status-card-render-cover'
 import {
   renderCapsuleStatusCardSvg,
-  renderMinimalStatusCardSvg,
   renderUnibodyStatusCardSvg,
 } from '@/lib/status-card-render-modern'
 import { resolveStatusCardAutoDimensions } from '@/lib/status-card-render-shared'
@@ -59,8 +58,6 @@ export function renderStatusCardSvg({
       return renderUnibodyStatusCardSvg(base)
     case 'capsule':
       return renderCapsuleStatusCardSvg(base)
-    case 'minimal':
-      return renderMinimalStatusCardSvg(base)
     case 'signature':
       return renderSignatureStatusCardSvg({
         options: resolvedOptions,

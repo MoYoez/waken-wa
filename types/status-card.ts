@@ -1,7 +1,7 @@
 import type { ScheduleOccurrence } from '@/lib/schedule-courses'
 import type { ActivityFeedItem } from '@/types/activity'
 
-export type StatusCardVariant = 'unibody' | 'capsule' | 'minimal' | 'classic' | 'aurora' | 'cover' | 'signature'
+export type StatusCardVariant = 'unibody' | 'capsule' | 'classic' | 'aurora' | 'cover' | 'signature'
 
 export type StatusCardPreviewDeviceMode = 'auto' | 'deviceId' | 'deviceKey'
 

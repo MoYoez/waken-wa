@@ -192,12 +192,6 @@ export function resolveStatusCardAutoDimensions(
         width = estimateStatusCardWidth([statusLine, deviceLine, mediaLine, steamLine], 260, 640, 100, 8.2)
       }
       return { width, height: 0 }
-    case 'minimal':
-      if (options.widthAuto) {
-        width = estimateStatusCardWidth(commonTexts, 300, 680, 110, 9.6)
-      }
-      height = options.heightAuto ? 0 : options.height
-      return { width, height }
     case 'signature':
       width = STATUS_CARD_SIGNATURE_WIDTH
       height = options.heightAuto ? 0 : options.height

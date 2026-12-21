@@ -105,6 +105,8 @@ export function CurrentStatusCard({
       : '')
   const media = hideActivityMedia ? null : getMediaDisplay(activity.metadata)
   const pluginCards = readPublicPluginCards(activity.metadata)
+  const pluginCardHostIds = pluginCards.map((card) => card.pluginId).join(' ')
+  const pluginCardDeviceId = activity.deviceId ?? undefined
   // A registered AI agent plugin card replaces the built-in row.
   const aiAgent = pluginCards.some((card) => card.pluginId === AI_AGENT_PLUGIN_ID)
     ? null
@@ -179,7 +181,7 @@ export function CurrentStatusCard({
         </AnimatePresence>
       )}
       <div className="space-y-4">
-        <div className="home-glass-subcard rounded-md border border-t-0 border-r-0 border-border/50 bg-muted/55 px-3 py-2.5 space-y-2 shadow-[inset_0_1px_0_0_var(--home-card-inset-highlight)]">
+        <div className="current-status-device home-glass-subcard rounded-md border border-t-0 border-r-0 border-border/50 bg-muted/55 px-3 py-2.5 space-y-2 shadow-[inset_0_1px_0_0_var(--home-card-inset-highlight)]">
           <div className="text-xs font-medium text-foreground/65 tracking-tight mb-0.5">
             {t('site.currentStatus.deviceLabel')}
           </div>
@@ -205,7 +207,7 @@ export function CurrentStatusCard({
           ) : null}
         </div>
 
-        <div className="flex items-start gap-2">
+        <div className="current-status-activity flex items-start gap-2">
           {activity.isCustomLockStatus || screenState === 'locked' || screenState === 'inactive' ? (
             <Hourglass className="h-4 w-4 shrink-0 text-muted-foreground mt-0.5" aria-hidden />
           ) : activity.isCustomOfflineStatus ? (
@@ -231,19 +233,25 @@ export function CurrentStatusCard({
         </div>
 
         {media || steam ? (
-          <MediaAndSteamRow
-            media={media}
-            steam={steam}
-            showMediaSource={showMediaSource}
-            showMediaCover={showMediaCover}
-            showMediaNcmLink={showMediaNcmLink}
-          />
+          <div className="current-status-media">
+            <MediaAndSteamRow
+              media={media}
+              steam={steam}
+              showMediaSource={showMediaSource}
+              showMediaCover={showMediaCover}
+              showMediaNcmLink={showMediaNcmLink}
+            />
+          </div>
         ) : null}
 
-        {aiAgent ? <AiAgentRow status={aiAgent} /> : null}
-        <CurrentStatusPluginCards cards={pluginCards} />
+        {aiAgent ? (
+          <div className="current-status-ai-agent">
+            <AiAgentRow status={aiAgent} />
+          </div>
+        ) : null}
+        <CurrentStatusPluginCards cards={pluginCards} deviceId={pluginCardDeviceId} />
 
-        <div className="pt-3 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="current-status-footer pt-3 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">
             <div className="flex items-center gap-1.5">
               <Clock className="h-3.5 w-3.5 shrink-0 text-foreground/55" aria-hidden />
@@ -273,7 +281,11 @@ export function CurrentStatusCard({
 
   if (disableAnimation) {
     return (
-      <div className={cardClassName}>
+      <div
+        className={cardClassName}
+        data-plugin-card-host={pluginCardHostIds || undefined}
+        data-plugin-device={pluginCardDeviceId}
+      >
         {cardContent}
       </div>
     )
@@ -282,6 +294,8 @@ export function CurrentStatusCard({
   return (
     <motion.div
       className={cardClassName}
+      data-plugin-card-host={pluginCardHostIds || undefined}
+      data-plugin-device={pluginCardDeviceId}
       variants={sectionVariants}
       initial="initial"
       animate="animate"

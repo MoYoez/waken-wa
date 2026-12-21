@@ -841,9 +841,11 @@ export const reporterOauthRequests = pgTable(
 export const pluginCards = pgTable('plugin_cards', {
   id: serial('id').primaryKey(),
   pluginId: varchar('plugin_id', { length: 64 }).notNull().unique(),
+  priority: integer('priority'),
   displayEnabled: boolean('display_enabled'),
   publicFields: text('public_fields'),
   css: text('css'),
+  styles: text('styles'),
   createdAt: timestamp('created_at', { mode: 'date', withTimezone: true }).notNull().defaultNow(),
   updatedAt: timestamp('updated_at', { mode: 'date', withTimezone: true }).notNull().defaultNow(),
 })

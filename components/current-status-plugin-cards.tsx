@@ -22,12 +22,18 @@ const ICONS: Record<PluginDisplayIcon, LucideIcon> = {
  * (plugin-card, plugin-card-row, plugin-card-icon, plugin-card-text, plugin-card-detail) for the
  * per-plugin CSS written in the admin.
  */
-export function CurrentStatusPluginCards({ cards }: { cards: PublicPluginCard[] }) {
+export function CurrentStatusPluginCards({ cards, deviceId }: { cards: PublicPluginCard[]; deviceId?: number | null }) {
   if (cards.length === 0) return null
   return (
-    <div className="space-y-2 pt-3">
+    <div className="current-status-plugin-cards space-y-2 pt-3">
       {cards.map(({ pluginId, display }) => (
-        <div key={pluginId} className="plugin-card space-y-1" data-plugin-card={pluginId} data-card={display.card}>
+        <div
+          key={pluginId}
+          className="plugin-card space-y-1"
+          data-plugin-card={pluginId}
+          data-plugin-device={deviceId ?? undefined}
+          data-card={display.card}
+        >
           {display.rows.map((row, index) => {
             const Icon = row.icon ? ICONS[row.icon] : null
             const text = row.url ? (
@@ -38,8 +44,10 @@ export function CurrentStatusPluginCards({ cards }: { cards: PublicPluginCard[] 
               <span className="plugin-card-text text-xs font-medium text-foreground/80">{row.text}</span>
             )
             return (
-              <div key={index} className="plugin-card-row flex min-w-0 items-start gap-2">
-                {Icon ? <Icon className="plugin-card-icon mt-0.5 h-3.5 w-3.5 shrink-0 text-foreground/55" aria-hidden /> : null}
+              <div key={index} className="plugin-card-row grid min-w-0 grid-cols-[1rem_minmax(0,1fr)] items-start gap-2">
+                <span className="plugin-card-icon mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center text-foreground/55" aria-hidden>
+                  {Icon ? <Icon className="h-full w-full" /> : null}
+                </span>
                 <div className="min-w-0 space-y-0.5">
                   <p className="truncate">{text}</p>
                   {row.detail ? <p className="plugin-card-detail text-xs text-muted-foreground">{row.detail}</p> : null}

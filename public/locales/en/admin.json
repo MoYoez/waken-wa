@@ -506,7 +506,8 @@
   },
   "api": {
     "pluginCards": {
-      "invalidPluginId": "A plugin id may only contain lowercase letters, digits, dots, underscores and hyphens"
+      "invalidPluginId": "A plugin id may only contain lowercase letters, digits, dots, underscores and hyphens",
+      "invalidPriority": "Display priority must be an integer from 0 to 999"
     },
     "reporterOauth": {
       "invalidDeviceName": "The device name is required and must be at most 64 characters",
@@ -1110,7 +1111,6 @@
       "variants": {
         "unibody": "Unibody",
         "capsule": "Capsule",
-        "minimal": "Minimal",
         "aurora": "Aurora glow (legacy)",
         "cover": "Cover banner (legacy)",
         "signature": "Signature split (legacy)",
@@ -1508,6 +1508,8 @@
     }
   },
   "pluginCards": {
+    "overviewTitle": "Reporter plugin cards",
+    "overviewHint": "Choose what each reporter plugin can show publicly, then tune its card with the live preview.",
     "empty": "No plugin data reported yet",
     "emptyHint": "Reporter plugins write their data under metadata.plugins.<plugin id>. After one report, the plugin shows up here, waiting for you to register it.",
     "new": "New",
@@ -1516,11 +1518,27 @@
     "cards": "Card names reported: {{names}}",
     "publicCard": "Public card",
     "publicCardHelp": "When on, the plugin's display rows show on the homepage status and the SVG status card. Unregistered or switched off, visitors see nothing of this plugin.",
+    "priority": "Display priority",
+    "priorityHelp": "Lower numbers appear first. Ties use plugin id order. Older records use 100.",
     "fields": "Public fields",
     "fieldsHelp": "Selected raw fields appear in the public API under metadata.plugins.<plugin id>, for your own front end. Unselected fields stay admin-only.",
     "noFields": "This plugin only reports display rows",
+    "styles": "Style variants",
+    "stylesHelp": "Each variant can use different CSS. An empty device scope makes it shared by all devices. Selecting devices limits the variant to those devices.",
+    "sharedStyle": "Shared",
+    "pluginDefault": "Plugin default",
+    "siteOverride": "Site override",
+    "newStyle": "New style",
+    "styleName": "Style name",
+    "addStyle": "Add style",
+    "removeStyle": "Delete style",
+    "devices": "Applied devices",
+    "devicesHelp": "The same plugin can use different variants on different devices. A device is assigned to one targeted variant.",
+    "deviceCount": "{{count}} devices",
+    "selectedDeviceCount": "{{count}} devices selected",
+    "noDevices": "No devices using this plugin have been discovered yet",
     "css": "Card CSS",
-    "cssHelp": "Applies to this card only; it is nested under [data-plugin-card=\"plugin id\"]. Classes: .plugin-card-row, .plugin-card-icon, .plugin-card-text, .plugin-card-detail; target a card name with &[data-card=\"name\"]. SVG status cards ignore CSS.",
+    "cssHelp": "Applies to this card only; it is nested under [data-plugin-card=\"plugin id\"]. Classes: .plugin-card-row, .plugin-card-icon, .plugin-card-text, .plugin-card-detail; target a card name with &[data-card=\"name\"]. To align rows, give .plugin-card-row a shared min-height and set a shared width and height on .plugin-card-icon. SVG status cards ignore CSS.",
     "cssPlaceholder": ".plugin-card-text { color: var(--primary); }",
     "cssInvalid": "The braces do not balance, so this CSS will not apply",
     "preview": "Preview",

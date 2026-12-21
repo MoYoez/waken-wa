@@ -1,6 +1,7 @@
 /** Same bounds as admin quick-add persist (seconds). */
 export const USER_ACTIVITY_PERSIST_MIN_SEC = 30
 export const USER_ACTIVITY_PERSIST_MAX_SEC = 24 * 60 * 60
+export const USER_ACTIVITY_ACTIVE_EXPIRY_ISO = '9999-12-31T23:59:59.999Z'
 
 /** Admin UI: persist duration in minutes (aligned with second bounds). */
 export const USER_ACTIVITY_PERSIST_MIN_MINUTES_UI = Math.ceil(USER_ACTIVITY_PERSIST_MIN_SEC / 60)

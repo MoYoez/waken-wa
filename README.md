@@ -8,6 +8,7 @@
 <p align="center">
   <img src=".github/assets/logo/Logo.png" alt="Waken Wa" width="100" height="100">
   <h2 align="center">Waken Wa💫</h2>
+  <p align="center">v1.0.0</p>
   <p align="center">
     <img alt="visitors" src="https://visitor-badge.laobi.icu/badge?page_id=MoYoez/waken-wa" />
     <img alt="License" src="https://img.shields.io/github/license/MoYoez/waken-wa" />
@@ -42,6 +43,10 @@
 <p align="center">
   <img src=".github/assets/Preview/preview_v2_image_main_3.png" alt="Image-preview-main" width="620">
 </p>
+
+### 🧩 Reporter 插件卡片
+
+Reporter 支持自定义插件、原生状态改写和访客卡片。插件可以携带共享 CSS，站点后台可以按设备覆盖样式，也可以调整每张插件卡的展示优先级。详见 [插件开发文档](./docs/activity-reporting.md)。
 
 支持主题取色、背景定制、状态文案规则和个性化卡片，让页面更像“你的个人空间”，而不是冷冰冰的监控面板。
 

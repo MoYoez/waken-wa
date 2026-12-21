@@ -506,7 +506,8 @@
   },
   "api": {
     "pluginCards": {
-      "invalidPluginId": "插件 id 只能包含小写字母、数字、点、下划线和连字符"
+      "invalidPluginId": "插件 id 只能包含小写字母、数字、点、下划线和连字符",
+      "invalidPriority": "展示优先级必须是 0 到 999 之间的整数"
     },
     "reporterOauth": {
       "invalidDeviceName": "设备名称不能为空，且不超过 64 个字符",
@@ -1110,7 +1111,6 @@
       "variants": {
         "unibody": "Unibody 一体卡",
         "capsule": "Capsule 胶囊卡",
-        "minimal": "Minimal 极简卡",
         "aurora": "Aurora 光晕卡（旧）",
         "cover": "Cover 头图卡（旧）",
         "signature": "Signature 签名卡（旧）",
@@ -1508,6 +1508,8 @@
     }
   },
   "pluginCards": {
+    "overviewTitle": "Reporter 插件卡片",
+    "overviewHint": "选择每个 reporter 插件可以公开展示的内容，再用实时预览调整卡片样式。",
     "empty": "还没有插件上报数据",
     "emptyHint": "reporter 插件把数据写在 metadata.plugins.<插件 id> 下。上报过一次之后，插件就会出现在这里等你注册。",
     "new": "新发现",
@@ -1516,11 +1518,27 @@
     "cards": "上报过的卡片名：{{names}}",
     "publicCard": "公开卡片",
     "publicCardHelp": "打开后，插件的展示行会显示在首页状态卡和 SVG 状态卡上。没注册或没打开时，访客看不到这个插件的任何内容。",
+    "priority": "展示优先级",
+    "priorityHelp": "数值越小越靠前。同优先级按插件 id 排序，旧记录默认使用 100。",
     "fields": "公开字段",
     "fieldsHelp": "选中的原始字段会出现在公开接口的 metadata.plugins.<插件 id> 里，方便自己写前端。没选的字段只有后台能看到。",
     "noFields": "这个插件只上报了展示行",
+    "styles": "样式方案",
+    "stylesHelp": "每个方案可以使用不同 CSS。设备范围为空时，方案作为共享样式作用于所有设备。选择设备后，方案只作用于这些设备。",
+    "sharedStyle": "共享",
+    "pluginDefault": "插件默认",
+    "siteOverride": "站点覆盖",
+    "newStyle": "新样式",
+    "styleName": "样式名称",
+    "addStyle": "添加样式",
+    "removeStyle": "删除样式",
+    "devices": "应用设备",
+    "devicesHelp": "同一插件可以给不同设备使用不同方案。一个设备只会被分配到一个指定方案。",
+    "deviceCount": "{{count}} 台设备",
+    "selectedDeviceCount": "已选择 {{count}} 台设备",
+    "noDevices": "还没有发现使用这个插件的设备",
     "css": "卡片 CSS",
-    "cssHelp": "只作用于这张卡片，会自动套进 [data-plugin-card=\"插件 id\"]。可用的 class：.plugin-card-row、.plugin-card-icon、.plugin-card-text、.plugin-card-detail；按卡片名区分用 &[data-card=\"名称\"]。SVG 状态卡不应用 CSS。",
+    "cssHelp": "只作用于这张卡片，会自动套进 [data-plugin-card=\"插件 id\"]。可用的 class：.plugin-card-row、.plugin-card-icon、.plugin-card-text、.plugin-card-detail；按卡片名区分用 &[data-card=\"名称\"]。对齐多行时，可给 .plugin-card-row 设置统一 min-height，并给 .plugin-card-icon 设置统一 width 和 height。SVG 状态卡不应用 CSS。",
     "cssPlaceholder": ".plugin-card-text { color: var(--primary); }",
     "cssInvalid": "花括号没有配对，这段 CSS 不会生效",
     "preview": "预览",

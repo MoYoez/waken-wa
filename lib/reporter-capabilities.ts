@@ -18,6 +18,7 @@ export function buildReporterCapabilities() {
       maxTextLength: PLUGIN_DISPLAY_TEXT_MAX_LENGTH,
       maxDetailLength: PLUGIN_DISPLAY_DETAIL_MAX_LENGTH,
       icons: [...PLUGIN_DISPLAY_ICONS],
+      css: true,
     },
     reporterOauth: true,
   }

@@ -7,7 +7,13 @@ export const PLUGIN_DISPLAY_MAX_ROWS = 3
 export const PLUGIN_DISPLAY_TEXT_MAX_LENGTH = 60
 export const PLUGIN_DISPLAY_DETAIL_MAX_LENGTH = 120
 export const PLUGIN_CARD_CSS_MAX_LENGTH = 8000
+export const PLUGIN_CARD_STYLES_MAX = 12
+export const PLUGIN_CARD_STYLE_NAME_MAX_LENGTH = 48
+export const PLUGIN_CARD_STYLE_DEVICE_MAX = 100
 export const PLUGIN_CARD_PUBLIC_FIELDS_MAX = 20
+export const PLUGIN_CARD_DEFAULT_PRIORITY = 100
+export const PLUGIN_CARD_PRIORITY_MIN = 0
+export const PLUGIN_CARD_PRIORITY_MAX = 999
 export const PLUGIN_CARD_CACHE_TTL_MS = 30_000
 /** The reporter's AI agent plugin; once its card is registered it replaces the built-in AI agent row. */
 export const AI_AGENT_PLUGIN_ID = 'ai-agent-status'

@@ -38,6 +38,7 @@ Optional fields:
 - `is_charging`: whether the device is charging, as a boolean. The server writes it to `metadata.deviceBatteryCharging`. Alias `isCharging` is also supported. If omitted, the previous charging state is preserved during merge.
 - `device_type`: device type, one of `desktop` / `tablet` / `mobile`
 - `push_mode`: push mode, one of `realtime` / `active`
+- `persist_minutes`: active report expiry in minutes, from 1 to 1440. Omit it to keep an active report until it is ended.
 - `metadata`: extended JSON object
 
 #### Metadata Limits and Visibility
@@ -127,7 +128,7 @@ Notes:
 - `started_at` and `ended_at` do not need to be uploaded. The server manages timestamps automatically.
 - When the same `generatedHashKey` reports a new event, the server automatically ends the previous unfinished status for that device.
 - `push_mode = realtime`: offline state is determined automatically by timeout rules.
-- `push_mode = active`: the activity stays visible for a long time, is not ended automatically by timeout, and shows the last update time.
+- `push_mode = active`: the activity stays visible until `persist_minutes` expires or it is ended by an admin. It does not use the `processStaleSeconds` timeout and shows the last update time.
 
 For the desktop **Go Reporter** in `reporter/go`, including polling/heartbeat behavior, review flow, and background running, see [reporter/go/README.md](../reporter/go/README.md).
 
@@ -329,7 +330,69 @@ Reporter plugins write their data under `metadata.plugins.<pluginId>` (lowercase
 - `display.card`: an optional card name (`default` otherwise), available to CSS as `[data-card="…"]`.
 - Other fields stay admin-only unless selected as public fields; they then appear under `metadata.plugins.<pluginId>` in the public feed.
 
-Registering a plugin turns its display rows into a card on the homepage status and on the SVG status card, and lets the owner write CSS for that card only. The homepage renders `<div class="plugin-card" data-plugin-card="<pluginId>" data-card="<card>">` with rows `.plugin-card-row`, `.plugin-card-icon`, `.plugin-card-text` and `.plugin-card-detail`; the CSS is nested under `[data-plugin-card="<pluginId>"]`, and CSS whose braces do not balance is ignored. SVG cards show the rows without CSS. When `ai-agent-status` is registered, its card replaces the built-in AI agent row.
+There are two independent ways to change the device status. A reporter plugin can use its `transform` hook to rewrite `process_name` and `process_title`, which changes the native device status row, recent activity and the SVG status card. A plugin can also send `display.rows` to add a visitor-facing card. The card registration and its CSS do not control `transform`.
+
+Reporter plugins can declare `force_rewrite: true` in `plugin.yaml`. An enabled plugin with this flag still runs its `provide` and `transform` hooks when the reporter's global plugin switch, foreground-app switch, or window-title switch is off. This flag only applies to native status rewriting. `metadata`, action hooks and the plugin UI keep their normal controls.
+
+Registering a plugin turns its display rows into a card on the homepage status and on the SVG status card, and lets the owner write CSS for that card. The homepage renders `<div class="plugin-card" data-plugin-card="<pluginId>" data-card="<card>">` with rows `.plugin-card-row`, `.plugin-card-icon`, `.plugin-card-text` and `.plugin-card-detail`; the CSS is nested under `[data-plugin-card="<pluginId>"]`, and CSS whose braces do not balance is ignored. SVG cards show the rows without CSS. When `ai-agent-status` is registered, its card replaces the built-in AI agent row.
+
+The admin **Plugin cards** panel has a display priority for each registered plugin. Lower numbers appear first on the homepage and SVG status card. Ties use the plugin id as a stable secondary order, and older registrations use `100`.
+
+The homepage device card is also available through the top-level `:host { ... }` CSS rule. It targets the whole device card, while `.current-status-device`, `.current-status-activity`, `.current-status-media`, `.current-status-ai-agent`, `.current-status-plugin-cards` and `.current-status-footer` target its stable sections. This supports both a small native-looking row and a complete visual rewrite. For example:
+
+```css
+:host {
+  padding: 18px;
+  border-radius: 16px;
+  background: color-mix(in oklab, var(--card) 92%, var(--primary));
+}
+
+:host .current-status-device,
+:host .current-status-footer {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.plugin-card {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.plugin-card-row {
+  min-height: 1.5rem;
+  align-items: center;
+}
+
+.plugin-card-icon {
+  color: color-mix(in srgb, var(--foreground) 55%, transparent);
+}
+
+.plugin-card-text {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.plugin-card-detail {
+  color: var(--muted-foreground);
+}
+```
+
+The `:host` rule applies to the outer homepage device card only. The ordinary `.plugin-card` rules apply to the plugin card itself. SVG cards show the rows without CSS.
+
+### Style variants and device scope
+
+The admin **Plugin cards** registration supports multiple named style variants for one plugin. Each variant has its own CSS and an optional device list:
+
+- An empty device list makes the variant shared by all devices that report the plugin.
+- A selected device list applies the variant only to those device records.
+- The same variant can be shared by several devices.
+- A device-specific variant overrides the shared variant for that device.
+
+The scope is selected from server-side device records by `deviceId`. The reporter plugin does not decide the target device from a display name. This keeps two devices with the same display name separate and lets one plugin use a shared base style plus device-specific overrides.
+
+A reporter package may provide `site.card_css` in its `plugin.yaml`. When its display card reaches a server with `pluginDisplay.css: true`, Waken-Wa stores that CSS as the plugin's immutable `plugin-default` shared variant. Editing it in the admin creates a new site override and keeps the package default intact. The card remains under the site's public-card control, and later device-specific or site-authored shared variants take precedence.
 
 `POST /api/activity/verify` returns `data.capabilities` so the reporter can adapt to the server:
 
@@ -338,7 +401,7 @@ Registering a plugin turns its display rows into a card on the homepage status a
   "version": 1,
   "metadata": { "maxKeys": 50, "maxJsonLength": 10240 },
   "pluginNamespace": "plugins",
-  "pluginDisplay": { "maxRows": 3, "maxTextLength": 60, "maxDetailLength": 120, "icons": ["activity", "bot", "…"] },
+  "pluginDisplay": { "maxRows": 3, "maxTextLength": 60, "maxDetailLength": 120, "icons": ["activity", "bot", "…"], "css": true },
   "reporterOauth": true
 }
 ```

@@ -8,6 +8,7 @@
 <p align="center">
   <img src=".github/assets/logo/Logo.png" alt="Waken Wa" width="100" height="100">
   <h2 align="center">Waken Wa💫</h2>
+  <p align="center">v1.0.0</p>
   <p align="center">
     <img alt="visitors" src="https://visitor-badge.laobi.icu/badge?page_id=MoYoez/waken-wa" />
     <img alt="License" src="https://img.shields.io/github/license/MoYoez/waken-wa" />
@@ -17,6 +18,10 @@
     </a>
   </p>
 </p>
+
+### 🧩 Reporter plugin cards
+
+Reporter supports custom plugins, native status rewrites, and visitor-facing cards. Plugins can carry shared CSS, while the site admin can override it per device and adjust each plugin card's display priority. See the [activity reporting guide](./docs/activity-reporting.md).
 
 <p align="center">
   <img src=".github/assets/Preview/preview_v2_image_main_core.png" alt="Preview core" width="720">

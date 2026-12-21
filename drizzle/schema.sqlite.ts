@@ -795,9 +795,11 @@ export const reporterOauthRequests = sqliteTable(
 export const pluginCards = sqliteTable('plugin_cards', {
   id: integer('id').primaryKey({ autoIncrement: true }),
   pluginId: text('plugin_id').notNull().unique(),
+  priority: integer('priority'),
   displayEnabled: integer('display_enabled', { mode: 'boolean' }),
   publicFields: text('public_fields'),
   css: text('css'),
+  styles: text('styles'),
   createdAt: ts('created_at'),
   updatedAt: ts('updated_at'),
 })

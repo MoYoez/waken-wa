@@ -10,6 +10,8 @@ export interface ActivityInput {
   battery_level?: number
   /** When set, stored as `metadata.deviceBatteryCharging`. Alias: `isCharging`. */
   is_charging?: boolean
+  /** Active report expiry in minutes. Omit to keep the active report until it is ended. */
+  persist_minutes?: number
   push_mode?: 'realtime' | 'active'
   metadata?: Record<string, unknown>
 }

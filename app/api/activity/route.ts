@@ -28,12 +28,17 @@ import { devices, userActivities } from '@/lib/drizzle-schema'
 import { getReportedScreenState, isLockScreenReport } from '@/lib/lockapp-reporter'
 import { saveCoverFromDataUrl } from '@/lib/media-cover-storage'
 import { findMediaPlaySourceRuleMatch } from '@/lib/media-play-source-rules'
+import { ensurePluginCardStylesFromMetadata } from '@/lib/plugin-cards'
 import { buildDeviceApprovalUrl, getPublicOrigin } from '@/lib/public-request-url'
 import { removeRealtimeActivitiesForDevice, removeRealtimeActivity, upsertRealtimeActivity } from '@/lib/realtime-activity-cache'
 import { getSiteConfigMemoryFirst } from '@/lib/site-config-cache'
 import { parseProcessStaleSeconds } from '@/lib/site-config-values'
 import { sqlDate, sqlTimestamp } from '@/lib/sql-timestamp'
 import { toDbJsonValue } from '@/lib/sqlite-json'
+import {
+  persistMinutesToExpiresAt,
+  USER_ACTIVITY_ACTIVE_EXPIRY_ISO,
+} from '@/lib/user-activity-persist'
 
 export const dynamic = 'force-dynamic'
 export const revalidate = 0
@@ -336,6 +341,8 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    await ensurePluginCardStylesFromMetadata(metadata)
+
     const pushModeNorm = String((metadata as Record<string, unknown> | null)?.pushMode ?? '')
       .trim()
       .toLowerCase()
@@ -366,12 +373,15 @@ export async function POST(request: NextRequest) {
 
     const realtimeTtlSeconds = parseProcessStaleSeconds(siteCfg?.processStaleSeconds)
     const realtimeExpiresAt = new Date(reportAtMs + realtimeTtlSeconds * 1000)
+    const activeExpiresAt = persistMinutesToExpiresAt(body.persist_minutes ?? body.persistMinutes) ??
+      new Date(USER_ACTIVITY_ACTIVE_EXPIRY_ISO)
+    const activityExpiresAt = isActivePush ? activeExpiresAt : realtimeExpiresAt
     const finalMetadata: Record<string, unknown> = {
       ...(metadata || {}),
       pushMode: isActivePush ? 'active' : 'realtime',
       ...(isActivePush
         ? {
-            [USER_PERSIST_EXPIRES_AT_METADATA_KEY]: realtimeExpiresAt.toISOString(),
+            [USER_PERSIST_EXPIRES_AT_METADATA_KEY]: activityExpiresAt.toISOString(),
             [USER_ACTIVITY_DB_SYNCED_METADATA_KEY]: true,
           }
         : {}),
@@ -428,7 +438,7 @@ export async function POST(request: NextRequest) {
 
     if (isActivePush) {
       const now = sqlTimestamp()
-      const expiresAtVal = sqlDate(realtimeExpiresAt)
+      const expiresAtVal = sqlDate(activityExpiresAt)
       await db
         .insert(userActivities)
         .values({

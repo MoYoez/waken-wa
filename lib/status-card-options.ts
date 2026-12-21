@@ -40,7 +40,7 @@ export function normalizeStatusCardVariant(value: unknown): StatusCardVariant {
     case 'capsule':
       return 'capsule'
     case 'minimal':
-      return 'minimal'
+      return 'classic'
     case 'signature':
       return 'signature'
     case 'cover':
