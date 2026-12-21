@@ -149,7 +149,7 @@ export function AccountSettings() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl border bg-card p-6 space-y-4">
+      <div className="surface-group p-6 space-y-4">
         <h3 className="font-semibold text-foreground flex items-center gap-2">
           <Shield className="h-4 w-4" />
           {t('account.changePasswordTitle')}
@@ -198,12 +198,12 @@ export function AccountSettings() {
         </Button>
       </div>
 
-      <div className="rounded-xl border bg-card p-6 space-y-4">
+      <div className="surface-group p-6 space-y-4">
         <h3 className="font-semibold text-foreground flex items-center gap-2">
           <User className="h-4 w-4" />
           {t('account.adminAccounts')}
         </h3>
-        <div className="rounded-md border divide-y">
+        <div className="surface-group">
           <AnimatePresence initial={false}>
             {admins.length === 0 ? (
               <motion.p
@@ -269,7 +269,7 @@ export function AccountSettings() {
         </div>
       </div>
 
-      <div className="rounded-xl border bg-card p-6 space-y-4">
+      <div className="surface-group p-6 space-y-4">
         <h3 className="font-semibold text-foreground">{t('account.addAdminTitle')}</h3>
         <div className="grid gap-4 sm:grid-cols-3">
           <div className="space-y-2">

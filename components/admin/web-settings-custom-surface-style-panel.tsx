@@ -2,8 +2,10 @@
 
 import { useT } from 'next-i18next/client'
 
+import { HelpTip } from '@/components/admin/help-tip'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Switch } from '@/components/ui/switch'
 import { THEME_CUSTOM_SURFACE_DEFAULTS } from '@/lib/theme-custom-surface'
 import type { ThemeCustomSurfaceForm } from '@/types/web-settings'
 
@@ -26,9 +28,8 @@ export function WebSettingsCustomSurfaceStylePanel({
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <div className="space-y-2 sm:col-span-2">
-        <Label>{t('webSettingsCustomSurface.backgroundLabel')}</Label>
-        <p className="text-xs text-muted-foreground">
-          {t('webSettingsCustomSurface.backgroundHintPrefix')}{' '}
+        <Label>{t('webSettingsCustomSurface.backgroundLabel')}<HelpTip>
+{t('webSettingsCustomSurface.backgroundHintPrefix')}{' '}
           <code className="rounded bg-muted px-1">--background</code>、
           <code className="rounded bg-muted px-1">--color-background</code>
           {t('webSettingsCustomSurface.backgroundHintMiddle')}{' '}
@@ -42,7 +43,7 @@ export function WebSettingsCustomSurfaceStylePanel({
           {t('webSettingsCustomSurface.backgroundHintExtendedAfterAnimatedBg')}{' '}
           <code className="rounded bg-muted px-1">body</code>
           {t('webSettingsCustomSurface.backgroundHintExtendedSuffix')}
-        </p>
+</HelpTip></Label>
         <Input
           value={value.background}
           onChange={(e) => onPatchThemeSurface('background', e.target.value)}
@@ -152,14 +153,13 @@ export function WebSettingsCustomSurfaceStylePanel({
       </div>
 
       <div className="space-y-2 sm:col-span-2">
-        <Label>{t('webSettingsCustomSurface.bodyBackgroundLabel')}</Label>
-        <p className="text-xs text-muted-foreground leading-relaxed">
-          {t('webSettingsCustomSurface.bodyBackgroundHintPrefix')}{' '}
+        <Label>{t('webSettingsCustomSurface.bodyBackgroundLabel')}<HelpTip>
+{t('webSettingsCustomSurface.bodyBackgroundHintPrefix')}{' '}
           <code className="rounded bg-muted px-1">body</code>{' '}
           {t('webSettingsCustomSurface.bodyBackgroundHintMiddle')}{' '}
           <code className="rounded bg-muted px-1">background:</code>
           {t('webSettingsCustomSurface.bodyBackgroundHintSuffix')}
-        </p>
+</HelpTip></Label>
         <textarea
           rows={4}
           value={value.bodyBackground}
@@ -170,17 +170,13 @@ export function WebSettingsCustomSurfaceStylePanel({
       </div>
 
       <div className="space-y-2 sm:col-span-2">
-        <Label>{t('webSettingsCustomSurface.animatedBgLabel')}</Label>
-        <p className="text-xs text-muted-foreground leading-relaxed">
-          {t('webSettingsCustomSurface.animatedBgHint')}
-        </p>
-        <Label className="flex cursor-pointer items-center gap-2">
-          <input
-            type="checkbox"
-            checked={value.transparentAnimatedBg}
-            onChange={(e) => onPatchThemeSurface('transparentAnimatedBg', e.target.checked)}
-          />
+        <Label>{t('webSettingsCustomSurface.animatedBgLabel')}<HelpTip>{t('webSettingsCustomSurface.animatedBgHint')}</HelpTip></Label>
+        <Label className="flex cursor-pointer items-center justify-between gap-3 font-normal">
           <span className="text-sm">{t('webSettingsCustomSurface.transparentAnimatedBgLabel')}</span>
+          <Switch
+            checked={value.transparentAnimatedBg}
+            onCheckedChange={(checked) => onPatchThemeSurface('transparentAnimatedBg', checked)}
+          />
         </Label>
         <textarea
           rows={5}
@@ -282,13 +278,12 @@ export function WebSettingsCustomSurfaceStylePanel({
         </div>
       </div>
 
-      <Label className="flex cursor-pointer items-center gap-2 sm:col-span-2">
-        <input
-          type="checkbox"
-          checked={value.hideFloatingOrbs}
-          onChange={(e) => onPatchThemeSurface('hideFloatingOrbs', e.target.checked)}
-        />
+      <Label className="flex cursor-pointer items-center justify-between gap-3 font-normal sm:col-span-2">
         <span className="text-sm">{t('webSettingsCustomSurface.hideFloatingOrbsLabel')}</span>
+        <Switch
+          checked={value.hideFloatingOrbs}
+          onCheckedChange={(checked) => onPatchThemeSurface('hideFloatingOrbs', checked)}
+        />
       </Label>
     </div>
   )

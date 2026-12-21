@@ -9,6 +9,7 @@ import {
   getAdminPanelTransition,
   getAdminSectionVariants,
 } from '@/components/admin/admin-motion'
+import { HelpTip } from '@/components/admin/help-tip'
 import {
   formatNumberRange,
   NumberSettingInput,
@@ -26,6 +27,7 @@ import {
   webSettingsRedisCacheServerlessForcedAtom,
 } from '@/components/admin/web-settings-store'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
@@ -153,7 +155,7 @@ export function WebSettingsActivityPanel() {
         />
 
         <div className="space-y-2 px-3 py-4 sm:px-4">
-          <Label htmlFor="public-metadata-keys">{t('webSettingsActivity.publicMetadataKeysLabel')}</Label>
+          <Label htmlFor="public-metadata-keys">{t('webSettingsActivity.publicMetadataKeysLabel')}<HelpTip>{t('webSettingsActivity.publicMetadataKeysHint')}</HelpTip></Label>
           <Textarea
             id="public-metadata-keys"
             value={form.publicMetadataKeys}
@@ -162,7 +164,6 @@ export function WebSettingsActivityPanel() {
             rows={3}
             disabled={coreHeavyLocked}
           />
-          <p className="text-xs text-muted-foreground">{t('webSettingsActivity.publicMetadataKeysHint')}</p>
         </div>
 
         <ToggleRow
@@ -212,7 +213,7 @@ export function WebSettingsActivityPanel() {
               layout
             >
               <WebSettingsInset className="space-y-2">
-                <Label htmlFor="media-cover-max-count">{t('webSettingsActivity.mediaCoverMaxCountLabel')}</Label>
+                <Label htmlFor="media-cover-max-count">{t('webSettingsActivity.mediaCoverMaxCountLabel')}<HelpTip>{t('webSettingsActivity.mediaCoverMaxCountHint')}</HelpTip></Label>
                 <NumberSettingInput
                   id="media-cover-max-count"
                   min={0}
@@ -222,9 +223,6 @@ export function WebSettingsActivityPanel() {
                   rangeMessage={formatNumberRange(0, 500)}
                   onValueChange={(value) => patch('mediaCoverMaxCount', value)}
                 />
-                <p className="text-xs text-muted-foreground">
-                  {t('webSettingsActivity.mediaCoverMaxCountHint')}
-                </p>
                 <div className="rounded-lg bg-amber-500/10 px-3 py-2">
                   <p className="text-xs leading-relaxed text-amber-700 dark:text-amber-400">
                     {t('webSettingsActivity.mediaCoverServerlessWarning')}
@@ -272,10 +270,8 @@ export function WebSettingsActivityPanel() {
         <div className="space-y-2">
           <Label htmlFor="profile-online-accent">
             {t('webSettingsActivity.profileOnlineAccentLabel')}
+            <HelpTip>{t('webSettingsActivity.profileOnlineAccentHint')}</HelpTip>
           </Label>
-          <p className="text-xs text-muted-foreground">
-            {t('webSettingsActivity.profileOnlineAccentHint')}
-          </p>
           <div className="flex flex-wrap items-center gap-3">
             <input
               id="profile-online-accent"
@@ -299,10 +295,7 @@ export function WebSettingsActivityPanel() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="display-timezone">{t('webSettingsActivity.displayTimezoneLabel')}</Label>
-          <p className="text-xs text-muted-foreground">
-            {t('webSettingsActivity.displayTimezoneHint')}
-          </p>
+          <Label htmlFor="display-timezone">{t('webSettingsActivity.displayTimezoneLabel')}<HelpTip>{t('webSettingsActivity.displayTimezoneHint')}</HelpTip></Label>
           <Select value={form.displayTimezone} onValueChange={(value) => patch('displayTimezone', value)}>
             <SelectTrigger id="display-timezone" className="w-full sm:max-w-xs">
               <SelectValue placeholder={t('webSettingsActivity.displayTimezonePlaceholder')} />
@@ -321,10 +314,7 @@ export function WebSettingsActivityPanel() {
       <StatusCardPreviewPanel />
 
       <WebSettingsInset className="space-y-3">
-        <Label htmlFor="activity-update-mode">{t('webSettingsActivity.updateModeLabel')}</Label>
-        <p className="text-xs text-muted-foreground">
-          {t('webSettingsActivity.updateModeHint')}
-        </p>
+        <Label htmlFor="activity-update-mode">{t('webSettingsActivity.updateModeLabel')}<HelpTip>{t('webSettingsActivity.updateModeHint')}</HelpTip></Label>
         <RadioGroup
           value={form.activityUpdateMode}
           onValueChange={(value) => patch('activityUpdateMode', value as ActivityUpdateMode)}
@@ -336,10 +326,8 @@ export function WebSettingsActivityPanel() {
               <div className="flex-1 space-y-1">
                 <Label htmlFor={`update-mode-${option.value}`} className="font-medium cursor-pointer">
                   {t(`webSettingsActivity.updateModes.${option.value}.label`)}
+                  <HelpTip>{t(`webSettingsActivity.updateModes.${option.value}.description`)}</HelpTip>
                 </Label>
-                <p className="text-xs text-muted-foreground">
-                  {t(`webSettingsActivity.updateModes.${option.value}.description`)}
-                </p>
                 {option.warning ? (
                   <div className="mt-2 rounded-lg bg-amber-500/10 px-3 py-2">
                     <p className="text-xs text-amber-600 dark:text-amber-400">
@@ -386,7 +374,7 @@ export function WebSettingsActivityPanel() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="redis-cache-ttl-seconds">{t('webSettingsActivity.redisCacheTtlLabel')}</Label>
+          <Label htmlFor="redis-cache-ttl-seconds">{t('webSettingsActivity.redisCacheTtlLabel')}<HelpTip>{t('webSettingsActivity.redisCacheTtlHint')}</HelpTip></Label>
           <NumberSettingInput
             id="redis-cache-ttl-seconds"
             min={1}
@@ -395,9 +383,6 @@ export function WebSettingsActivityPanel() {
             rangeMessage={formatNumberRange(1, REDIS_ACTIVITY_FEED_CACHE_TTL_MAX_SECONDS)}
             onValueChange={(value) => patch('redisCacheTtlSeconds', value)}
           />
-          <p className="text-xs text-muted-foreground">
-            {t('webSettingsActivity.redisCacheTtlHint')}
-          </p>
         </div>
       </WebSettingsInset>
 
@@ -428,15 +413,8 @@ export function WebSettingsActivityPanel() {
               layout
             >
               <div className="space-y-2">
-                <Label htmlFor="steam-id">{t('webSettingsActivity.steamIdLabel')}</Label>
-                <Input
-                  id="steam-id"
-                  value={form.steamId}
-                  onChange={(event) => patch('steamId', event.target.value)}
-                  placeholder={t('webSettingsActivity.steamIdPlaceholder')}
-                />
-                <p className="text-xs text-muted-foreground">
-                  {t('webSettingsActivity.steamIdHintPrefix')}{' '}
+                <Label htmlFor="steam-id">{t('webSettingsActivity.steamIdLabel')}<HelpTip>
+{t('webSettingsActivity.steamIdHintPrefix')}{' '}
                   <a
                     href="https://steamid.io/"
                     target="_blank"
@@ -446,20 +424,18 @@ export function WebSettingsActivityPanel() {
                     steamid.io
                   </a>
                   {t('webSettingsActivity.steamIdHintSuffix')}
-                </p>
+</HelpTip></Label>
+                <Input
+                  id="steam-id"
+                  value={form.steamId}
+                  onChange={(event) => patch('steamId', event.target.value)}
+                  placeholder={t('webSettingsActivity.steamIdPlaceholder')}
+                />
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="steam-api-key">{t('webSettingsActivity.steamApiKeyLabel')}</Label>
-                <Input
-                  id="steam-api-key"
-                  autoComplete="off"
-                  value={form.steamApiKey}
-                  onChange={(event) => patch('steamApiKey', event.target.value)}
-                  placeholder={t('webSettingsActivity.steamApiKeyPlaceholder')}
-                />
-                <p className="text-xs text-muted-foreground">
-                  {t('webSettingsActivity.steamApiKeyHintPrefix')}{' '}
+                <Label htmlFor="steam-api-key">{t('webSettingsActivity.steamApiKeyLabel')}<HelpTip>
+{t('webSettingsActivity.steamApiKeyHintPrefix')}{' '}
                   <a
                     href="https://steamcommunity.com/dev/apikey"
                     target="_blank"
@@ -469,7 +445,14 @@ export function WebSettingsActivityPanel() {
                     steamcommunity.com/dev/apikey
                   </a>
                   {t('webSettingsActivity.steamApiKeyHintSuffix')}
-                </p>
+</HelpTip></Label>
+                <Input
+                  id="steam-api-key"
+                  autoComplete="off"
+                  value={form.steamApiKey}
+                  onChange={(event) => patch('steamApiKey', event.target.value)}
+                  placeholder={t('webSettingsActivity.steamApiKeyPlaceholder')}
+                />
               </div>
             </motion.div>
           ) : null}
@@ -493,7 +476,11 @@ export function WebSettingsActivityPanel() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="process-stale-seconds">{t('webSettingsActivity.processStaleLabel')}</Label>
+          <Label htmlFor="process-stale-seconds">{t('webSettingsActivity.processStaleLabel')}<HelpTip>
+{t('webSettingsActivity.processStaleHint', {
+              value: SITE_CONFIG_PROCESS_STALE_DEFAULT_SECONDS,
+            })}
+</HelpTip></Label>
           <NumberSettingInput
             id="process-stale-seconds"
             min={SITE_CONFIG_PROCESS_STALE_MIN_SECONDS}
@@ -505,11 +492,6 @@ export function WebSettingsActivityPanel() {
             )}
             onValueChange={(value) => patch('processStaleSeconds', value)}
           />
-          <p className="text-xs text-muted-foreground">
-            {t('webSettingsActivity.processStaleHint', {
-              value: SITE_CONFIG_PROCESS_STALE_DEFAULT_SECONDS,
-            })}
-          </p>
         </div>
       </WebSettingsInset>
 
@@ -545,7 +527,7 @@ export function WebSettingsActivityPanel() {
         <AnimatePresence initial={false}>
           {form.inspirationDeviceRestrictionEnabled ? (
             <motion.div
-              className="max-h-52 space-y-2 overflow-y-auto settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-3"
+              className="max-h-52 space-y-2 overflow-y-auto surface-group p-3"
               variants={sectionVariants}
               initial="initial"
               animate="animate"
@@ -560,13 +542,12 @@ export function WebSettingsActivityPanel() {
               ) : (
                 inspirationDevices.map((device) => (
                   <label key={device.id} className="flex cursor-pointer items-center gap-2 text-sm">
-                    <input
-                      type="checkbox"
+                    <Checkbox
                       disabled={coreHeavyLocked}
                       checked={form.inspirationAllowedDeviceHashes.includes(device.generatedHashKey)}
-                      onChange={(event) => {
+                      onCheckedChange={(value) => {
                         const key = device.generatedHashKey
-                        const next = event.target.checked
+                        const next = value === true
                           ? Array.from(new Set([...form.inspirationAllowedDeviceHashes, key]))
                           : form.inspirationAllowedDeviceHashes.filter((item) => item !== key)
                         patch('inspirationAllowedDeviceHashes', next)

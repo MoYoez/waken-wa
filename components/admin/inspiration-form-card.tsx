@@ -8,6 +8,7 @@ import { useT } from 'next-i18next/client'
 import type { RefObject } from 'react'
 
 import { FileSelectTrigger } from '@/components/admin/file-select-trigger'
+import { HelpTip } from '@/components/admin/help-tip'
 import { LexicalEditor } from '@/components/admin/lexical-editor'
 import { MarkdownContent } from '@/components/admin/markdown-content'
 import { LexicalContent } from '@/components/lexical-content'
@@ -110,7 +111,7 @@ export function InspirationFormCard({
       <CardContent>
         <form onSubmit={onSubmit} className="space-y-4">
           {editingEntryId ? (
-            <div className="rounded-lg border border-primary/20 bg-primary/5 px-3 py-2 text-sm text-foreground">
+            <div className="rounded-lg bg-primary/10 px-3 py-2 text-sm text-foreground">
               {t('inspirationManager.editingNotice', { id: editingEntryId })}
             </div>
           ) : null}
@@ -125,7 +126,7 @@ export function InspirationFormCard({
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="insp-file">{t('inspirationManager.form.imageOptional')}</Label>
+              <Label htmlFor="insp-file">{t('inspirationManager.form.imageOptional')}<HelpTip>{t('inspirationManager.form.imageHint', { value: INSPIRATION_MAX_OUTPUT_EDGE })}</HelpTip></Label>
               <FileSelectTrigger
                 id="insp-file"
                 accept="image/*"
@@ -133,9 +134,6 @@ export function InspirationFormCard({
                 emptyLabel={t('common.noFileSelected')}
                 onSelect={(file) => openCropForFile(file, 'cover')}
               />
-              <p className="text-xs text-muted-foreground">
-                {t('inspirationManager.form.imageHint', { value: INSPIRATION_MAX_OUTPUT_EDGE })}
-              </p>
             </div>
           </div>
 
@@ -159,7 +157,7 @@ export function InspirationFormCard({
           <AnimatePresence initial={false}>
             {attachCurrentStatus ? (
               <motion.div
-                className="space-y-2 rounded-md border border-border bg-muted/10 p-3"
+                className="space-y-2 surface-group p-3"
                 variants={sectionVariants}
                 initial="initial"
                 animate="animate"
@@ -216,7 +214,7 @@ export function InspirationFormCard({
                 <AnimatePresence initial={false}>
                   {attachStatusDeviceHash ? (
                     <motion.div
-                      className="mt-2 space-y-2 border-t border-border pt-2"
+                      className="mt-2 space-y-2 pt-2"
                       variants={compactSectionVariants}
                       initial="initial"
                       animate="animate"
@@ -294,7 +292,7 @@ export function InspirationFormCard({
                 <AnimatePresence initial={false}>
                   {computedSnapshotText ? (
                     <motion.div
-                      className="mt-2 rounded-md border border-border/40 bg-muted/20 px-3 py-2"
+                      className="mt-2 surface-group px-3 py-2"
                       variants={compactSectionVariants}
                       initial="initial"
                       animate="animate"
@@ -309,7 +307,7 @@ export function InspirationFormCard({
                     </motion.div>
                   ) : attachCurrentStatus && attachStatusDeviceHash && !publicActivityLoading && snapshotCandidates.length === 0 ? (
                     <motion.div
-                      className="mt-2 rounded-md border border-border/40 bg-muted/10 px-3 py-2"
+                      className="mt-2 surface-group px-3 py-2"
                       variants={compactSectionVariants}
                       initial="initial"
                       animate="animate"
@@ -330,7 +328,7 @@ export function InspirationFormCard({
           <AnimatePresence initial={false}>
             {!attachCurrentStatus && statusSnapshotDraft.trim() ? (
               <motion.div
-                className="rounded-md border border-border bg-muted/10 p-3"
+                className="surface-group p-3"
                 variants={compactSectionVariants}
                 initial="initial"
                 animate="animate"
@@ -400,13 +398,13 @@ export function InspirationFormCard({
                 />
               </TabsContent>
               <TabsContent value="preview" className="mt-0">
-                <div className="rounded-md border border-border bg-muted/20 p-3 min-h-[220px] max-h-[360px] overflow-y-auto">
+                <div className="surface-group p-3 min-h-[220px] max-h-[360px] overflow-y-auto">
                   {content.trim() ? (
                     inspirationLooksLikeMarkdown(content) ? (
                       <MarkdownContent
                         markdown={content}
                         className="text-sm text-muted-foreground"
-                        imageClassName="max-h-72 w-auto rounded-md border border-border my-2"
+                        imageClassName="max-h-72 w-auto surface-group my-2"
                       />
                     ) : (
                       <LexicalContent content={contentLexical} className="text-sm text-muted-foreground" />
@@ -422,7 +420,7 @@ export function InspirationFormCard({
           <AnimatePresence initial={false}>
             {imageDataUrl.trim() ? (
               <motion.div
-                className="rounded-lg border bg-muted/30 p-3"
+                className="surface-group p-3"
                 variants={sectionVariants}
                 initial="initial"
                 animate="animate"
@@ -437,7 +435,7 @@ export function InspirationFormCard({
                   width={800}
                   height={600}
                   loading="eager"
-                  className="max-h-56 w-auto rounded-md border bg-background"
+                  className="max-h-56 w-auto surface-group"
                 />
                 <Button
                   type="button"

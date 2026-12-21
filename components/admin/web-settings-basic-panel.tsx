@@ -12,6 +12,7 @@ import {
 } from '@/components/admin/admin-motion'
 import { AdminThemeColorControl } from '@/components/admin/admin-theme-color-control'
 import { FileSelectTrigger } from '@/components/admin/file-select-trigger'
+import { HelpTip } from '@/components/admin/help-tip'
 import {
   webSettingsCropDialogOpenAtom,
   webSettingsCropSourceUrlAtom,
@@ -81,38 +82,32 @@ export function WebSettingsBasicPanel() {
 
   return (
     <div className="space-y-4 sm:space-y-5">
-      <div className="flex items-center justify-between gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-4 py-3">
+      <div className="flex items-center justify-between gap-3 surface-group px-4 py-3">
         <div className="min-w-0 space-y-0.5">
           <Label className="font-normal">
             {tCommon('admin.language.title')}
+            <HelpTip>{tCommon('admin.language.description')}</HelpTip>
           </Label>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {tCommon('admin.language.description')}
-          </p>
         </div>
         <AdminLanguageToggle className="border-transparent bg-background/70 shadow-none" />
       </div>
 
-      <div className="flex items-center justify-between gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-4 py-3">
+      <div className="flex items-center justify-between gap-3 surface-group px-4 py-3">
         <div className="min-w-0 space-y-0.5">
           <Label className="font-normal">
             {t('webSettings.adminThemeModeLabel')}
+            <HelpTip>{t('webSettings.adminThemeModeHint')}</HelpTip>
           </Label>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {t('webSettings.adminThemeModeHint')}
-          </p>
         </div>
         <ThemeModeToggle className="shrink-0 border-transparent bg-background/70 shadow-none" />
       </div>
 
-      <div className="settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-4 space-y-3">
+      <div className="surface-group p-4 space-y-3">
         <div className="space-y-1">
           <Label className="font-normal">
             {t('webSettings.adminAppearanceTitle')}
+            <HelpTip>{t('webSettings.adminAppearanceDescription')}</HelpTip>
           </Label>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {t('webSettings.adminAppearanceDescription')}
-          </p>
         </div>
         <AdminThemeColorControl
           themeColor={form.adminThemeColor}
@@ -137,13 +132,12 @@ export function WebSettingsBasicPanel() {
       </div>
 
       <div className="space-y-2">
-        <Label>{t('webSettingsBasic.siteIconUrlLabel')}</Label>
+        <Label>{t('webSettingsBasic.siteIconUrlLabel')}<HelpTip>{t('webSettingsBasic.siteIconUrlHint')}</HelpTip></Label>
         <Input
           value={form.siteIconUrl}
           onChange={(event) => patch('siteIconUrl', event.target.value)}
           placeholder={t('webSettingsBasic.siteIconUrlPlaceholder')}
         />
-        <p className="text-xs text-muted-foreground">{t('webSettingsBasic.siteIconUrlHint')}</p>
         <FileSelectTrigger
           accept="image/*"
           buttonLabel={t('common.selectFile')}
@@ -153,7 +147,7 @@ export function WebSettingsBasicPanel() {
         <AnimatePresence initial={false}>
           {siteIconPreviewUrl ? (
             <motion.div
-              className="flex items-center gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-3"
+              className="flex items-center gap-3 surface-group p-3"
               variants={sectionVariants}
               initial="initial"
               animate="animate"
@@ -193,15 +187,15 @@ export function WebSettingsBasicPanel() {
         <Input value={form.userNote} onChange={(event) => patch('userNote', event.target.value)} />
       </div>
 
-      <div className="flex items-center justify-between gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-4 py-3">
+      <div className="flex items-center justify-between gap-3 surface-group px-4 py-3">
         <div className="space-y-0.5 min-w-0">
           <Label htmlFor="hitokoto-home-note-basic" className="font-normal cursor-pointer">
             {t('webSettingsBasic.hitokotoTitle')}
-          </Label>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            {t('webSettingsBasic.hitokotoDescriptionPrefix')}{' '}
+            <HelpTip>
+{t('webSettingsBasic.hitokotoDescriptionPrefix')}{' '}
             <code className="rounded bg-muted px-1">v1.hitokoto.cn</code>。
-          </p>
+</HelpTip>
+          </Label>
         </div>
         <Switch
           id="hitokoto-home-note-basic"
@@ -212,7 +206,7 @@ export function WebSettingsBasicPanel() {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="theme-preset-basic">{t('webSettingsBasic.themePresetLabel')}</Label>
+        <Label htmlFor="theme-preset-basic">{t('webSettingsBasic.themePresetLabel')}<HelpTip>{t('webSettingsBasic.themePresetHint')}</HelpTip></Label>
         <Select
           value={form.themePreset}
           onValueChange={(value) => patch('themePreset', value)}
@@ -235,16 +229,14 @@ export function WebSettingsBasicPanel() {
             <SelectItem value="customSurface">{t('webSettingsBasic.themePresets.customSurface')}</SelectItem>
           </SelectContent>
         </Select>
-        <p className="text-xs text-muted-foreground">{t('webSettingsBasic.themePresetHint')}</p>
       </div>
 
       <div className="space-y-2">
-        <Label>{t('webSettingsBasic.avatarUrlLabel')}</Label>
+        <Label>{t('webSettingsBasic.avatarUrlLabel')}<HelpTip>{t('webSettingsBasic.avatarUrlHint')}</HelpTip></Label>
         <Input
           value={form.avatarUrl}
           onChange={(event) => patch('avatarUrl', event.target.value)}
         />
-        <p className="text-xs text-muted-foreground">{t('webSettingsBasic.avatarUrlHint')}</p>
         <FileSelectTrigger
           accept="image/*"
           buttonLabel={t('common.selectFile')}
@@ -274,7 +266,7 @@ export function WebSettingsBasicPanel() {
         <AnimatePresence initial={false}>
           {avatarPreviewUrl ? (
             <motion.div
-              className="flex items-center gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-3"
+              className="flex items-center gap-3 surface-group p-3"
               variants={sectionVariants}
               initial="initial"
               animate="animate"
@@ -317,7 +309,7 @@ export function WebSettingsBasicPanel() {
         <Input value={form.adminText} onChange={(event) => patch('adminText', event.target.value)} />
       </div>
 
-      <div className="space-y-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-4 py-3">
+      <div className="space-y-3 surface-group px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <Label htmlFor="page-lock-enabled" className="font-normal cursor-pointer">
             {t('webSettingsBasic.pageLockEnabledLabel')}

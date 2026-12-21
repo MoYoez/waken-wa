@@ -102,7 +102,7 @@ export function InspirationEntryList({
             <div className="py-10 text-center text-muted-foreground">{t('inspirationManager.list.empty')}</div>
           ) : (
             <motion.div
-              className="divide-y overflow-y-auto overscroll-contain"
+              className="space-y-1 overflow-y-auto overscroll-contain"
               style={{ maxHeight: INSPIRATION_LIST_MAX_HEIGHT }}
               layout
             >
@@ -186,14 +186,14 @@ export function InspirationEntryList({
                     </div>
 
                     {entry.imageDataUrl ? (
-                      <div className="rounded-lg border bg-muted/30 p-3">
+                      <div className="surface-group p-3">
                         <Image
                           src={entry.imageDataUrl}
                           alt={t('inspirationManager.list.imageAlt')}
                           width={800}
                           height={600}
                           loading="eager"
-                          className="max-h-64 w-auto rounded-md border bg-background"
+                          className="max-h-64 w-auto surface-group"
                         />
                       </div>
                     ) : null}
@@ -206,7 +206,7 @@ export function InspirationEntryList({
       </Card>
 
       {total > 0 ? (
-        <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
+        <div className="flex flex-wrap items-center justify-between gap-2 surface-group px-3 py-2 text-xs text-muted-foreground">
           <span>
             {t('common.countSummary', { total })}
             {entries.length > 0 ? (

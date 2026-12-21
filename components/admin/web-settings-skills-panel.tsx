@@ -5,6 +5,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
 import { useT } from 'next-i18next/client'
 
 import { getAdminPanelTransition, getAdminSectionVariants } from '@/components/admin/admin-motion'
+import { HelpTip } from '@/components/admin/help-tip'
 import {
   WebSettingsInset,
   WebSettingsRow,
@@ -74,7 +75,7 @@ export function WebSettingsSkillsPanel({
       </WebSettingsRows>
 
       <WebSettingsInset className="space-y-2">
-        <Label>{t('webSettingsSkills.toolModeLabel')}</Label>
+        <Label>{t('webSettingsSkills.toolModeLabel')}<HelpTip>{t('webSettingsSkills.toolModeHint')}</HelpTip></Label>
         <Select
           value={toolMode}
           onValueChange={(value) =>
@@ -95,10 +96,7 @@ export function WebSettingsSkillsPanel({
             <SelectItem value="mcp">{t('webSettingsSkills.toolModes.mcp')}</SelectItem>
           </SelectContent>
         </Select>
-        <p className="text-xs text-muted-foreground leading-relaxed">
-          {t('webSettingsSkills.toolModeHint')}
-        </p>
-        <div className="text-xs text-muted-foreground leading-relaxed settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2">
+        <div className="text-xs text-muted-foreground leading-relaxed surface-group px-3 py-2">
           {t('webSettingsSkills.currentToolMode', {
             value:
               toolMode === 'mcp'
@@ -150,7 +148,7 @@ export function WebSettingsSkillsPanel({
       <AnimatePresence initial={false}>
         {!skillsEnabled ? (
           <motion.div
-            className="text-xs text-muted-foreground leading-relaxed settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2"
+            className="text-xs text-muted-foreground leading-relaxed surface-group px-3 py-2"
             variants={sectionVariants}
             initial="initial"
             animate="animate"

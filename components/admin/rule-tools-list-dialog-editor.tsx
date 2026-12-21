@@ -141,7 +141,7 @@ export function ListDialogEditor({
             <p className="shrink-0 text-xs text-muted-foreground">
               {t('webSettingsRuleTools.appNameListEditor.savedItemsPaged')}
             </p>
-            <div className="min-h-0 flex-1 overflow-y-auto settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-3">
+            <div className="min-h-0 flex-1 overflow-y-auto surface-group p-3">
               <motion.ul className="space-y-3" layout>
                 <AnimatePresence initial={false}>
                   {items.map((item) => {
@@ -150,7 +150,7 @@ export function ListDialogEditor({
                     return (
                       <motion.li
                         key={item.value.toLowerCase()}
-                        className="settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2.5"
+                        className="surface-group px-3 py-2.5"
                         variants={sectionVariants}
                         initial="initial"
                         animate="animate"

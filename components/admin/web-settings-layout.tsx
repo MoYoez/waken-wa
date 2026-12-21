@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 
+import { HelpTip } from '@/components/admin/help-tip'
 import { Label } from '@/components/ui/label'
 import { cn } from '@/lib/utils'
 
@@ -41,9 +42,9 @@ export function WebSettingsSection({
 }: WebSettingsSectionProps) {
   return (
     <section className={cn('space-y-4 sm:space-y-5', className)}>
-      <div className="space-y-1">
+      <div className="flex items-center gap-1.5">
         <h3 className="text-sm font-semibold tracking-wide text-foreground">{title}</h3>
-        <p className="text-xs leading-relaxed text-muted-foreground">{description}</p>
+        <HelpTip>{description}</HelpTip>
       </div>
       <div
         className={cn(
@@ -61,7 +62,7 @@ export function WebSettingsRows({ children, className }: WebSettingsRowsProps) {
   return (
     <div
       className={cn(
-        'overflow-hidden settings-group rounded-xl bg-muted/40 [--field:var(--card)]',
+        'surface-group surface-rows overflow-hidden',
         className,
       )}
     >
@@ -81,8 +82,8 @@ export function WebSettingsRow({
   actionClassName,
 }: WebSettingsRowProps) {
   return (
-    <div className={cn('flex items-start justify-between gap-3 px-3 py-4 sm:px-4', className)}>
-      <div className={cn('min-w-0 space-y-1.5', contentClassName)}>
+    <div className={cn('flex items-center justify-between gap-3 px-4 py-3', className)}>
+      <div className={cn('flex min-w-0 items-center gap-1.5', contentClassName)}>
         {htmlFor ? (
           <Label
             htmlFor={htmlFor}
@@ -95,18 +96,16 @@ export function WebSettingsRow({
             {title}
           </div>
         )}
-        {description ? (
-          <div className="text-xs leading-relaxed text-muted-foreground">{description}</div>
-        ) : null}
+        {description ? <HelpTip>{description}</HelpTip> : null}
       </div>
-      {action ? <div className={cn('shrink-0 pt-0.5', actionClassName)}>{action}</div> : null}
+      {action ? <div className={cn('shrink-0', actionClassName)}>{action}</div> : null}
     </div>
   )
 }
 
 export function WebSettingsInset({ children, className }: WebSettingsInsetProps) {
   return (
-    <div className={cn('space-y-4 settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-3 sm:p-4', className)}>
+    <div className={cn('space-y-4 surface-group p-4', className)}>
       {children}
     </div>
   )

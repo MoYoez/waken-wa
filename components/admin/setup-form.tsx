@@ -135,7 +135,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
 
   return (
     <div className="flex min-h-[calc(100svh-6rem)] items-start justify-center bg-background px-3 py-4 sm:px-4 sm:py-6 lg:min-h-screen lg:items-center">
-      <div className="w-full max-w-xl rounded-xl border border-border bg-card/90 p-4 shadow-lg backdrop-blur-sm sm:rounded-2xl sm:p-6">
+      <div className="w-full max-w-xl rounded-lg bg-background/80 p-4 shadow-lg backdrop-blur-sm sm:rounded-2xl sm:p-6">
         <div className="mb-5 hidden justify-end lg:flex">
           <AdminLanguageToggle />
         </div>
@@ -163,7 +163,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                   placeholder="admin"
                   required
                   autoComplete="username"
-                  className="w-full px-4 py-2.5 border border-border rounded-md bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors text-sm"
+                  className="w-full px-4 py-2.5 field text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors text-sm"
                 />
               </div>
 
@@ -181,7 +181,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                   minLength={6}
                   required
                   autoComplete="new-password"
-                  className="w-full px-4 py-2.5 border border-border rounded-md bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors text-sm"
+                  className="w-full px-4 py-2.5 field text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors text-sm"
                 />
               </div>
 
@@ -199,13 +199,13 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                   minLength={6}
                   required
                   autoComplete="new-password"
-                  className="w-full px-4 py-2.5 border border-border rounded-md bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors text-sm"
+                  className="w-full px-4 py-2.5 field text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary transition-colors text-sm"
                 />
               </div>
             </>
           )}
 
-          <div className="pt-4 border-t border-border">
+          <div className="pt-4">
             <p className="text-xs text-muted-foreground uppercase tracking-wider mb-3">
               {t('setup.homepageProfile')}
             </p>
@@ -221,7 +221,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                   maxLength={PAGE_TITLE_MAX_LEN}
                   onChange={(e) => setPageTitle(e.target.value)}
                   placeholder={DEFAULT_PAGE_TITLE}
-                  className="w-full px-4 py-2.5 border border-border rounded-md bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  className="w-full px-4 py-2.5 field text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
               </div>
               <div className="space-y-1.5">
@@ -233,7 +233,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                   onChange={(e) => setUserName(e.target.value)}
                   placeholder={t('setup.userNamePlaceholder')}
                   required
-                  className="w-full px-4 py-2.5 border border-border rounded-md bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  className="w-full px-4 py-2.5 field text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
               </div>
               <div className="space-y-1.5">
@@ -245,7 +245,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                   onChange={(e) => setUserBio(e.target.value)}
                   placeholder={t('setup.userBioPlaceholder')}
                   required
-                  className="w-full px-4 py-2.5 border border-border rounded-md bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  className="w-full px-4 py-2.5 field text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
               </div>
               <div className="space-y-1.5">
@@ -256,7 +256,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                   onChange={(e) => setUserNote(e.target.value)}
                   placeholder={t('setup.userNotePlaceholder')}
                   rows={3}
-                  className="w-full px-4 py-2.5 border border-border rounded-md bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  className="w-full px-4 py-2.5 field text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
               </div>
               <div className="space-y-1.5">
@@ -268,11 +268,11 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                   onChange={(e) => setAvatarUrl(e.target.value)}
                   placeholder={t('setup.avatarUrlPlaceholder')}
                   required
-                  className="w-full px-4 py-2.5 border border-border rounded-md bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  className="w-full px-4 py-2.5 field text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
               </div>
               {avatarUsesRemoteUrl ? (
-                <div className="flex items-center justify-between gap-3 rounded-lg border border-border bg-muted/10 px-4 py-3">
+                <div className="flex items-center justify-between gap-3 surface-group px-4 py-3">
                   <div className="space-y-0.5 min-w-0">
                     <p className="text-xs font-medium text-foreground">{t('setup.remoteAvatarFetchTitle')}</p>
                     <p className="text-[11px] text-muted-foreground leading-relaxed">
@@ -305,14 +305,14 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                 {t('setup.imageUploadHint')}
               </p>
               {avatarPreviewUrl && (
-                <div className="flex items-center gap-3 rounded-md border border-border bg-background/60 p-3">
+                <div className="flex items-center gap-3 surface-group p-3">
                   <Image
                     src={avatarPreviewUrl}
                     alt="avatar preview"
                     width={40}
                     height={40}
                     loading="eager"
-                    className="w-10 h-10 rounded-full border border-border object-cover"
+                    className="w-10 h-10 rounded-full object-cover"
                   />
                   <span className="text-xs text-muted-foreground">
                     {t('setup.avatarPreview', {
@@ -328,7 +328,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                 <button
                   type="button"
                   onClick={() => setCropDialogOpen(true)}
-                  className="px-3 py-2 border border-border rounded-md text-xs font-medium hover:bg-muted transition-colors"
+                  className="px-3 py-2 rounded-md bg-[var(--field)] text-xs font-medium hover:bg-muted transition-colors"
                 >
                   {t('setup.openCropDialog')}
                 </button>
@@ -356,7 +356,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                       ) === null
                     }
                     onChange={(e) => setHistoryWindowMinutes(e.target.value)}
-                    className="w-full px-3 py-2.5 border border-border rounded-md bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                    className="w-full px-3 py-2.5 field text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                   />
                   {parseIntegerInRange(
                     historyWindowMinutes,
@@ -383,7 +383,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                     value={currentlyText}
                     onChange={(e) => setCurrentlyText(e.target.value)}
                     placeholder={t('setup.currentSectionPlaceholder')}
-                    className="w-full px-3 py-2.5 border border-border rounded-md bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                    className="w-full px-3 py-2.5 field text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -394,7 +394,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                     value={earlierText}
                     onChange={(e) => setEarlierText(e.target.value)}
                     placeholder={t('setup.earlierSectionPlaceholder')}
-                    className="w-full px-3 py-2.5 border border-border rounded-md bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                    className="w-full px-3 py-2.5 field text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                   />
                 </div>
               </div>
@@ -406,7 +406,7 @@ export function SetupForm({ needAdminSetup, initialConfig }: SetupFormProps) {
                   value={adminText}
                   onChange={(e) => setAdminText(e.target.value)}
                   placeholder={t('setup.adminEntryPlaceholder')}
-                  className="w-full px-3 py-2.5 border border-border rounded-md bg-background text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
+                  className="w-full px-3 py-2.5 field text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary"
                 />
               </div>
             </div>

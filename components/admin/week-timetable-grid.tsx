@@ -158,7 +158,7 @@ export function WeekTimetableGrid({
   return (
     <div
       className={cn(
-        'rounded-lg border border-border bg-card shadow-sm overflow-x-auto',
+        'surface-group shadow-sm overflow-x-auto',
         className,
       )}
     >
@@ -170,7 +170,7 @@ export function WeekTimetableGrid({
           {timeLabels.map(({ m, text }, i) => (
             <div
               key={`${m}-${i}`}
-              className="flex items-start justify-end border-t border-border/40 pt-0.5 pr-1 text-[9px] tabular-nums text-muted-foreground/90"
+              className="flex items-start justify-end pt-0.5 pr-1 text-[9px] tabular-nums text-muted-foreground/90"
               style={{
                 height: AXIS_STEP_MIN * PX_PER_MINUTE,
               }}
@@ -198,7 +198,7 @@ export function WeekTimetableGrid({
               >
                 <div
                   className={cn(
-                    'sticky top-0 z-20 flex flex-col items-center justify-center border-b border-border py-0.5 text-center font-medium leading-tight text-foreground',
+                    'sticky top-0 z-20 flex flex-col items-center justify-center py-0.5 text-center font-medium leading-tight text-foreground',
                     isToday ? 'bg-muted/50' : 'bg-muted/30',
                   )}
                   style={{ height: HEADER_BAND_PX }}
@@ -215,7 +215,7 @@ export function WeekTimetableGrid({
                     return (
                       <div
                         key={`axis-${m}`}
-                        className="absolute left-0 right-0 border-t border-border/30 pointer-events-none"
+                        className="absolute left-0 right-0 pointer-events-none"
                         style={{ top: y }}
                       />
                     )

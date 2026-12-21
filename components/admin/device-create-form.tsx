@@ -1,5 +1,6 @@
 import { Plus, RefreshCw } from 'lucide-react'
 
+import { HelpTip } from '@/components/admin/help-tip'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
@@ -45,7 +46,7 @@ export function DeviceCreateForm({
   onRefresh: () => void
 }) {
   return (
-    <div className="rounded-xl border bg-card p-4 space-y-4 sm:p-6">
+    <div className="surface-group p-4 space-y-4 sm:p-6">
       <div className="grid min-w-0 gap-4 sm:grid-cols-3">
         <div className="min-w-0 space-y-2 sm:col-span-2">
           <Label htmlFor="new-device-name">{t('devices.displayName')}</Label>
@@ -86,6 +87,7 @@ export function DeviceCreateForm({
       <div className="min-w-0 space-y-2">
         <Label htmlFor="new-device-hash">
           {t('devices.customIdentityOptional')}
+          <HelpTip>{t('devices.customIdentityHint')}</HelpTip>
         </Label>
         <Input
           id="new-device-hash"
@@ -94,9 +96,6 @@ export function DeviceCreateForm({
           placeholder={t('devices.customIdentityPlaceholder')}
           className="font-mono text-xs"
         />
-        <p className="break-words text-xs text-muted-foreground">
-          {t('devices.customIdentityHint')}
-        </p>
       </div>
 
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">

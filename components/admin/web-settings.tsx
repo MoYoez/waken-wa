@@ -12,6 +12,7 @@ import {
   getAdminSectionVariants,
 } from '@/components/admin/admin-motion'
 import { uploadImageSource } from '@/components/admin/admin-query-mutations'
+import { HelpTip } from '@/components/admin/help-tip'
 import { ImageCropDialog } from '@/components/admin/image-crop-dialog'
 import { SiteSettingsMigrationCard } from '@/components/admin/site-settings-migration-card'
 import { UnsavedChangesBar } from '@/components/admin/unsaved-changes-bar'
@@ -104,7 +105,7 @@ function WebSettingsContent() {
 
   return (
     <>
-      <div className="space-y-4 sm:space-y-5 [&_.settings-group_.settings-group]:bg-transparent [--field:color-mix(in_oklab,var(--muted)_55%,transparent)] [&_label[data-slot=label]]:leading-5 [&_:is([data-slot=input],[data-slot=textarea],[data-slot=select-trigger])]:border-transparent [&_:is([data-slot=input],[data-slot=textarea],[data-slot=select-trigger])]:bg-[var(--field)] [&_:is([data-slot=input],[data-slot=textarea],[data-slot=select-trigger])]:shadow-none [&_[data-slot=button][data-variant=outline]]:border-transparent [&_[data-slot=button][data-variant=outline]]:bg-[var(--field)] [&_[data-slot=button][data-variant=outline]]:shadow-none">
+      <div className="space-y-4 sm:space-y-5 [&_label[data-slot=label]]:leading-5">
         <SiteSettingsMigrationCard
           migration={migration}
           pending={migrationActionPending}
@@ -191,7 +192,7 @@ function WebSettingsContent() {
               </AnimatePresence>
 
               <WebSettingsInset className="space-y-2">
-                <Label>{t('webSettings.customCss.label')}</Label>
+                <Label>{t('webSettings.customCss.label')}<HelpTip>{t('webSettings.customCss.hint')}</HelpTip></Label>
                 <textarea
                   rows={8}
                   value={form.customCss}
@@ -202,9 +203,6 @@ function WebSettingsContent() {
                   className="w-full rounded-lg bg-[var(--field,color-mix(in_oklab,var(--muted)_55%,transparent))] outline-none focus-visible:ring-2 focus-visible:ring-ring/40 px-2.5 py-2 text-sm font-mono disabled:cursor-not-allowed disabled:opacity-60 sm:px-3"
                   placeholder={t('webSettings.customCss.placeholder')}
                 />
-                <p className="text-xs text-muted-foreground">
-                  {t('webSettings.customCss.hint')}
-                </p>
               </WebSettingsInset>
             </WebSettingsSection>
 
@@ -288,7 +286,7 @@ function WebSettingsContent() {
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-2 overflow-y-auto pr-1">
-            <Label htmlFor="import-config-input">{t('webSettings.importDialog.bundleLabel')}</Label>
+            <Label htmlFor="import-config-input">{t('webSettings.importDialog.bundleLabel')}<HelpTip>{t('webSettings.importDialog.hint')}</HelpTip></Label>
             <Input
               id="import-config-input"
               value={importConfigInput}
@@ -296,7 +294,6 @@ function WebSettingsContent() {
               placeholder={t('webSettings.importDialog.placeholder')}
               className="font-mono text-xs"
             />
-            <p className="text-xs text-muted-foreground">{t('webSettings.importDialog.hint')}</p>
           </div>
           <DialogFooter>
             <Button

@@ -7,6 +7,7 @@ import { useEffect, useMemo, useState, useSyncExternalStore } from 'react'
 import { toast } from 'sonner'
 
 import { uploadImageSource } from '@/components/admin/admin-query-mutations'
+import { HelpTip } from '@/components/admin/help-tip'
 import { ImageCropDialog } from '@/components/admin/image-crop-dialog'
 import {
   formatNumberRange,
@@ -356,7 +357,7 @@ export function StatusCardPreviewPanel() {
               ].map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center justify-between gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2 text-sm"
+                  className="flex items-center justify-between gap-3 surface-group px-3 py-2 text-sm"
                 >
                   <span>{label}</span>
                   <Switch
@@ -411,6 +412,7 @@ export function StatusCardPreviewPanel() {
               <div className="space-y-2">
                 <Label htmlFor="status-card-background-key">
                   {t('webSettingsActivity.statusCard.backgroundKeyLabel')}
+                  <HelpTip>{t('webSettingsActivity.statusCard.backgroundKeyHint')}</HelpTip>
                 </Label>
                 <div className="flex gap-2">
                   <Input
@@ -438,15 +440,13 @@ export function StatusCardPreviewPanel() {
                     </label>
                   </Button>
                 </div>
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  {t('webSettingsActivity.statusCard.backgroundKeyHint')}
-                </p>
               </div>
             ) : null}
             {form.statusCardVariant === 'cover' ? (
               <div className="space-y-2">
                 <Label htmlFor="status-card-cover-key">
                   {t('webSettingsActivity.statusCard.coverKeyLabel')}
+                  <HelpTip>{t('webSettingsActivity.statusCard.coverKeyHint')}</HelpTip>
                 </Label>
                 <div className="flex gap-2">
                   <Input
@@ -474,9 +474,6 @@ export function StatusCardPreviewPanel() {
                     </label>
                   </Button>
                 </div>
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  {t('webSettingsActivity.statusCard.coverKeyHint')}
-                </p>
               </div>
             ) : null}
             <div className="space-y-2">

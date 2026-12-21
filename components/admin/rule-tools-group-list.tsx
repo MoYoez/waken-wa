@@ -1,3 +1,4 @@
+import { HelpTip } from '@/components/admin/help-tip'
 import { summarizeAppRuleGroup } from '@/components/admin/rule-tools-utils'
 import { ListPaginationBar, SETTINGS_RULES_PAGE_SIZE } from '@/components/admin/web-settings-paging'
 import { Button } from '@/components/ui/button'
@@ -49,11 +50,9 @@ export function RuleToolsGroupList({
     <div className="flex h-full min-h-0 flex-col gap-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <p className="text-sm font-medium text-foreground">
+          <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
             {t('webSettingsRuleTools.appRules.groupListTitle')}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            {t('webSettingsRuleTools.appRules.groupListDescription')}
+            <HelpTip>{t('webSettingsRuleTools.appRules.groupListDescription')}</HelpTip>
           </p>
         </div>
         <Button
@@ -101,7 +100,7 @@ export function RuleToolsGroupList({
           </div>
         ) : (
           <div className="flex min-h-0 flex-1 flex-col gap-3">
-            <div className="min-h-0 flex-1 space-y-2 overflow-y-auto settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-3">
+            <div className="min-h-0 flex-1 space-y-2 overflow-y-auto surface-group p-3">
               {pagedRuleItems.map((item) => {
                 const isSelected = !mobile && activeSelectedRuleId === item.id
                 return (

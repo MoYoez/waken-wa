@@ -172,14 +172,14 @@ export function RuleToolsMediaSourceDialog({
                   className="grid grid-cols-2 gap-2"
                   disabled={busy}
                 >
-                  <label className="flex cursor-pointer items-center gap-2 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2 text-xs">
+                  <label className="flex cursor-pointer items-center gap-2 surface-group px-3 py-2 text-xs">
                     <RadioGroupItem
                       value="block"
                       id="media-source-action-block"
                     />
                     {t('webSettingsRuleTools.mediaSource.actions.block')}
                   </label>
-                  <label className="flex cursor-pointer items-center gap-2 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2 text-xs">
+                  <label className="flex cursor-pointer items-center gap-2 surface-group px-3 py-2 text-xs">
                     <RadioGroupItem
                       value="rename"
                       id="media-source-action-rename"
@@ -252,7 +252,7 @@ export function RuleToolsMediaSourceDialog({
                   <p className="shrink-0 text-xs text-muted-foreground">
                     {t('webSettingsRuleTools.appNameListEditor.savedItemsPaged')}
                   </p>
-                  <div className="min-h-0 flex-1 overflow-y-auto settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-3">
+                  <div className="min-h-0 flex-1 overflow-y-auto surface-group p-3">
                     <motion.ul className="space-y-3" layout>
                       <AnimatePresence initial={false}>
                         {pagedMediaSourceItems.map((item) => {
@@ -262,7 +262,7 @@ export function RuleToolsMediaSourceDialog({
                           return (
                             <motion.li
                               key={item.source.toLowerCase()}
-                              className="settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2.5"
+                              className="surface-group px-3 py-2.5"
                               variants={sectionVariants}
                               initial="initial"
                               animate="animate"
@@ -304,7 +304,7 @@ export function RuleToolsMediaSourceDialog({
                                     className="grid grid-cols-2 gap-2"
                                     disabled={busy}
                                   >
-                                    <label className="flex cursor-pointer items-center gap-2 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2 text-xs">
+                                    <label className="flex cursor-pointer items-center gap-2 surface-group px-3 py-2 text-xs">
                                       <RadioGroupItem
                                         value="block"
                                         id={`media-source-edit-block-${item.position}`}
@@ -313,7 +313,7 @@ export function RuleToolsMediaSourceDialog({
                                         'webSettingsRuleTools.mediaSource.actions.block',
                                       )}
                                     </label>
-                                    <label className="flex cursor-pointer items-center gap-2 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2 text-xs">
+                                    <label className="flex cursor-pointer items-center gap-2 surface-group px-3 py-2 text-xs">
                                       <RadioGroupItem
                                         value="rename"
                                         id={`media-source-edit-rename-${item.position}`}

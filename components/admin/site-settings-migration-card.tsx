@@ -48,13 +48,13 @@ export function SiteSettingsMigrationCard({
 
   const toneClassName =
     migration.migrationState === 'legacy'
-      ? 'border-amber-500/30 bg-amber-500/8'
+      ? 'bg-amber-500/8'
       : migration.migrationState === 'migrated'
-        ? 'border-emerald-500/30 bg-emerald-500/8'
-        : 'border-sky-500/30 bg-sky-500/8'
+        ? 'bg-emerald-500/8'
+        : 'bg-sky-500/8'
 
   return (
-    <section className={cn('rounded-2xl border px-4 py-4 sm:px-5', toneClassName)}>
+    <section className={cn('rounded-[var(--radius-group)] px-4 py-4 sm:px-5', toneClassName)}>
       <div className="space-y-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-1">
@@ -137,7 +137,7 @@ export function SiteSettingsMigrationCard({
         </div>
 
         <dl className="grid gap-3 text-xs text-muted-foreground sm:grid-cols-2">
-          <div className="rounded-xl border border-border bg-background/70 px-3 py-3">
+          <div className="rounded-lg bg-background/80 px-3 py-3">
             <dt className="font-medium text-foreground">
               {t('webSettingsMigration.meta.migratedAt')}
             </dt>
@@ -145,7 +145,7 @@ export function SiteSettingsMigrationCard({
               {formatMigrationTime(migration.migratedAt)}
             </dd>
           </div>
-          <div className="rounded-xl border border-border bg-background/70 px-3 py-3">
+          <div className="rounded-lg bg-background/80 px-3 py-3">
             <dt className="font-medium text-foreground">
               {t('webSettingsMigration.meta.legacyDataClearedAt')}
             </dt>

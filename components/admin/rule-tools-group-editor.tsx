@@ -5,6 +5,7 @@ import {
   type Variants,
 } from 'motion/react'
 
+import { HelpTip } from '@/components/admin/help-tip'
 import { getTitleRuleRegexErrorMessage } from '@/components/admin/rule-tools-utils'
 import { Autocomplete } from '@/components/ui/autocomplete'
 import { Button } from '@/components/ui/button'
@@ -105,11 +106,9 @@ export function RuleToolsGroupEditor({
     return (
       <div className="flex h-full min-h-[18rem] items-center justify-center rounded-xl bg-muted/30 px-6 py-8 text-center">
         <div className="space-y-2">
-          <p className="text-sm font-medium text-foreground">
+          <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
             {t('webSettingsRuleTools.appRules.emptyEditorTitle')}
-          </p>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {t('webSettingsRuleTools.appRules.emptyEditorDescription')}
+            <HelpTip>{t('webSettingsRuleTools.appRules.emptyEditorDescription')}</HelpTip>
           </p>
           {mobile ? (
             <div className="flex flex-wrap justify-center gap-2 pt-1">
@@ -134,7 +133,7 @@ export function RuleToolsGroupEditor({
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-col gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-4">
+      <div className="flex flex-col gap-3 surface-group p-4">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
           <div className="space-y-1">
             <p className="text-sm font-medium text-foreground">
@@ -214,6 +213,7 @@ export function RuleToolsGroupEditor({
       <div className="space-y-2">
         <Label htmlFor="rule-group-default-text">
           {t('webSettingsRuleTools.appRules.defaultTextLabel')}
+          <HelpTip>{t('webSettingsRuleTools.appRules.defaultTextDescription')}</HelpTip>
         </Label>
         <Textarea
           id="rule-group-default-text"
@@ -227,19 +227,14 @@ export function RuleToolsGroupEditor({
           }
           placeholder={t('webSettingsRuleTools.appRules.defaultTextPlaceholder')}
         />
-        <p className="text-xs leading-6 text-muted-foreground">
-          {t('webSettingsRuleTools.appRules.defaultTextDescription')}
-        </p>
       </div>
 
       <div className="space-y-3 rounded-lg bg-background/80 p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="space-y-1">
-            <p className="text-sm font-medium text-foreground">
+            <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
               {t('webSettingsRuleTools.appRules.titleRulesTitle')}
-            </p>
-            <p className="text-xs leading-6 text-muted-foreground">
-              {t('webSettingsRuleTools.appRules.titleRulesDescription')}
+              <HelpTip>{t('webSettingsRuleTools.appRules.titleRulesDescription')}</HelpTip>
             </p>
           </div>
           <Button
@@ -272,7 +267,7 @@ export function RuleToolsGroupEditor({
                 return (
                   <motion.li
                     key={titleRule.id}
-                    className="settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-4"
+                    className="surface-group p-4"
                     variants={sectionVariants}
                     initial="initial"
                     animate="animate"
@@ -333,25 +328,21 @@ export function RuleToolsGroupEditor({
                           }}
                           className="grid gap-3 sm:grid-cols-2"
                         >
-                          <label className="flex cursor-pointer items-start gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-3">
+                          <label className="flex cursor-pointer items-start gap-3 surface-group px-3 py-3">
                             <RadioGroupItem value="plain" id={`${titleRule.id}-plain`} />
                             <div className="space-y-1">
-                              <p className="text-sm font-medium text-foreground">
+                              <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
                                 {t('webSettingsRuleTools.appRules.titleRuleModePlain')}
-                              </p>
-                              <p className="text-xs leading-6 text-muted-foreground">
-                                {t('webSettingsRuleTools.appRules.titleRuleModePlainDescription')}
+                                <HelpTip>{t('webSettingsRuleTools.appRules.titleRuleModePlainDescription')}</HelpTip>
                               </p>
                             </div>
                           </label>
-                          <label className="flex cursor-pointer items-start gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-3">
+                          <label className="flex cursor-pointer items-start gap-3 surface-group px-3 py-3">
                             <RadioGroupItem value="regex" id={`${titleRule.id}-regex`} />
                             <div className="space-y-1">
-                              <p className="text-sm font-medium text-foreground">
+                              <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
                                 {t('webSettingsRuleTools.appRules.titleRuleModeRegex')}
-                              </p>
-                              <p className="text-xs leading-6 text-muted-foreground">
-                                {t('webSettingsRuleTools.appRules.titleRuleModeRegexDescription')}
+                                <HelpTip>{t('webSettingsRuleTools.appRules.titleRuleModeRegexDescription')}</HelpTip>
                               </p>
                             </div>
                           </label>
@@ -382,6 +373,7 @@ export function RuleToolsGroupEditor({
                       <div className="space-y-2">
                         <Label htmlFor={`${titleRule.id}-text`}>
                           {t('webSettingsRuleTools.appRules.titleRuleTextLabel')}
+                          <HelpTip>{t('webSettingsRuleTools.appRules.titleRuleTextDescription')}</HelpTip>
                         </Label>
                         <Textarea
                           id={`${titleRule.id}-text`}
@@ -395,9 +387,6 @@ export function RuleToolsGroupEditor({
                           }
                           placeholder={t('webSettingsRuleTools.appRules.titleRuleTextPlaceholder')}
                         />
-                        <p className="text-xs leading-6 text-muted-foreground">
-                          {t('webSettingsRuleTools.appRules.titleRuleTextDescription')}
-                        </p>
                       </div>
                     </div>
                   </motion.li>

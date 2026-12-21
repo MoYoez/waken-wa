@@ -8,6 +8,7 @@ import {
   getAdminPanelTransition,
   getAdminSectionVariants,
 } from '@/components/admin/admin-motion'
+import { HelpTip } from '@/components/admin/help-tip'
 import {
   WebSettingsInset,
   WebSettingsRow,
@@ -146,6 +147,7 @@ export function WebSettingsHitokotoPanel() {
             >
               <Label htmlFor="user-note-signature-font-family">
                 {t('webSettingsBasic.userNoteSignatureFontFamilyLabel')}
+                <HelpTip>{t('webSettingsBasic.userNoteSignatureFontFamilyHint')}</HelpTip>
               </Label>
               <Input
                 id="user-note-signature-font-family"
@@ -155,9 +157,6 @@ export function WebSettingsHitokotoPanel() {
                 }
                 placeholder={t('webSettingsBasic.userNoteSignatureFontFamilyPlaceholder')}
               />
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                {t('webSettingsBasic.userNoteSignatureFontFamilyHint')}
-              </p>
             </motion.div>
           ) : null}
         </AnimatePresence>

@@ -3,6 +3,7 @@
 import { useAtom } from 'jotai'
 import { useT } from 'next-i18next/client'
 
+import { HelpTip } from '@/components/admin/help-tip'
 import {
   webSettingsFormAtom,
   webSettingsLegacyMcpConfiguredAtom,
@@ -42,12 +43,11 @@ export function WebSettingsSkillsMcpPanel({
     <div className="space-y-4">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
-          <Label className="font-normal">{t('webSettingsSkills.mcpEnabledTitle')}</Label>
-          <p className="text-xs text-muted-foreground leading-relaxed">
-            {t('webSettingsSkills.mcpEnabledDescriptionPrefix')}{' '}
+          <Label className="font-normal">{t('webSettingsSkills.mcpEnabledTitle')}<HelpTip>
+{t('webSettingsSkills.mcpEnabledDescriptionPrefix')}{' '}
             <code className="rounded bg-muted px-1">mcpThemeToolsEnabled</code>{' '}
             {t('webSettingsSkills.mcpEnabledDescriptionSuffix')}
-          </p>
+</HelpTip></Label>
         </div>
         <Switch
           checked={mcpThemeToolsEnabled}
@@ -58,14 +58,14 @@ export function WebSettingsSkillsMcpPanel({
         />
       </div>
 
-      <div className="text-xs text-muted-foreground leading-relaxed settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2">
+      <div className="text-xs text-muted-foreground leading-relaxed surface-group px-3 py-2">
         {t('webSettingsSkills.mcpModeHint')}
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div className="space-y-2">
           <Label>{t('webSettingsSkills.mcpStatusLabel')}</Label>
-          <div className="text-xs text-muted-foreground leading-relaxed settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2">
+          <div className="text-xs text-muted-foreground leading-relaxed surface-group px-3 py-2">
             {t('webSettingsSkills.mcpStatus', {
               enabled: mcpThemeToolsEnabled
                 ? t('webSettingsSkills.status.enabled')
@@ -79,19 +79,16 @@ export function WebSettingsSkillsMcpPanel({
 
         <div className="space-y-2">
           <Label>{t('webSettingsSkills.authModeLabel')}</Label>
-          <div className="text-xs text-muted-foreground leading-relaxed settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2">
+          <div className="text-xs text-muted-foreground leading-relaxed surface-group px-3 py-2">
             {t('webSettingsSkills.mcpAuthModeValue')}
           </div>
         </div>
       </div>
 
-      <div className="space-y-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-3">
+      <div className="space-y-3 surface-group px-3 py-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="min-w-0">
-            <Label className="text-sm font-normal">{t('webSettingsSkills.legacyMcpKeyTitle')}</Label>
-            <p className="text-xs text-muted-foreground">
-              {t('webSettingsSkills.legacyMcpKeyDescription')}
-            </p>
+            <Label className="text-sm font-normal">{t('webSettingsSkills.legacyMcpKeyTitle')}<HelpTip>{t('webSettingsSkills.legacyMcpKeyDescription')}</HelpTip></Label>
           </div>
           <Button
             type="button"
@@ -114,7 +111,7 @@ export function WebSettingsSkillsMcpPanel({
         ) : null}
       </div>
 
-      <div className="space-y-2 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-3">
+      <div className="space-y-2 surface-group px-3 py-3">
         <Label className="text-xs">{t('webSettingsSkills.legacyMcpApiKeyUrlLabel')}</Label>
         <div className="flex flex-col gap-2 sm:flex-row">
           <Input value={legacyMcpApiKeyUrl} readOnly className="font-mono text-xs" />
@@ -135,7 +132,7 @@ export function WebSettingsSkillsMcpPanel({
         </div>
       </div>
 
-      <div className="space-y-2 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-3">
+      <div className="space-y-2 surface-group px-3 py-3">
         <Label className="text-xs">{t('webSettingsSkills.legacyMcpEndpointLabel')}</Label>
         <div className="flex flex-col gap-2 sm:flex-row">
           <Input value={legacyMcpEndpointUrl} readOnly className="font-mono text-xs" />

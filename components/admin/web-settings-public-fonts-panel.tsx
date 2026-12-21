@@ -3,6 +3,7 @@
 import { useAtom } from 'jotai'
 import { useT } from 'next-i18next/client'
 
+import { HelpTip } from '@/components/admin/help-tip'
 import { WebSettingsInset } from '@/components/admin/web-settings-layout'
 import {
   webSettingsFormAtom,
@@ -51,20 +52,15 @@ export function WebSettingsPublicFontsPanel() {
       className={cn('space-y-4', themeLocked && 'pointer-events-none opacity-60')}
     >
       <div className="space-y-1">
-        <Label>{t('webSettingsBasic.publicFontsTitle')}</Label>
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          {t('webSettingsBasic.publicFontsHint')}
-        </p>
+        <Label>{t('webSettingsBasic.publicFontsTitle')}<HelpTip>{t('webSettingsBasic.publicFontsHint')}</HelpTip></Label>
       </div>
 
-      <div className="flex items-center justify-between gap-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-4 py-3">
+      <div className="flex items-center justify-between gap-3 surface-group px-4 py-3">
         <div className="min-w-0 space-y-0.5">
           <Label htmlFor="public-font-options-enabled" className="cursor-pointer font-normal">
             {t('webSettingsBasic.publicFontsEnabledTitle')}
+            <HelpTip>{t('webSettingsBasic.publicFontsEnabledDescription')}</HelpTip>
           </Label>
-          <p className="text-xs leading-relaxed text-muted-foreground">
-            {t('webSettingsBasic.publicFontsEnabledDescription')}
-          </p>
         </div>
         <Switch
           id="public-font-options-enabled"
@@ -78,7 +74,7 @@ export function WebSettingsPublicFontsPanel() {
         {form.publicFontOptions.map((option, index) => (
           <div
             key={`public-font-option-${index + 1}`}
-            className="space-y-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-4"
+            className="space-y-3 surface-group p-4"
           >
             <p className="text-xs font-medium text-foreground/80">
               {t('webSettingsBasic.publicFontsOptionTitle', { index: index + 1 })}

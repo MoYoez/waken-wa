@@ -11,6 +11,7 @@ import {
 } from '@/components/admin/admin-query-fetchers'
 import { adminQueryKeys } from '@/components/admin/admin-query-keys'
 import { createAdminActivity } from '@/components/admin/admin-query-mutations'
+import { HelpTip } from '@/components/admin/help-tip'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
@@ -238,7 +239,7 @@ export function AddActivityForm({ onSuccess }: AddActivityFormProps) {
       </div>
 
       <div className="space-y-2">
-        <Label htmlFor="persist">{t('addActivity.persistMinutes')}</Label>
+        <Label htmlFor="persist">{t('addActivity.persistMinutes')}<HelpTip>{t('addActivity.persistHint')}</HelpTip></Label>
         <Input
           id="persist"
           type="number"
@@ -249,9 +250,6 @@ export function AddActivityForm({ onSuccess }: AddActivityFormProps) {
           value={persistMinutes}
           onChange={(e) => setPersistMinutes(e.target.value)}
         />
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          {t('addActivity.persistHint')}
-        </p>
       </div>
 
       <Button type="submit" disabled={addActivityMutation.isPending}>

@@ -18,6 +18,7 @@ import { useMemo, useState } from 'react'
 
 import { fetchActivityStats } from '@/components/admin/admin-query-fetchers'
 import { adminQueryKeys } from '@/components/admin/admin-query-keys'
+import { HelpTip } from '@/components/admin/help-tip'
 import { useSiteTimeFormat } from '@/components/site-timezone-provider'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -69,7 +70,7 @@ export function ActivityStatsPanel() {
 
   if (statsQuery.isError || !data) {
     return (
-      <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-6 text-sm text-destructive">
+      <div className="rounded-xl bg-destructive/10 p-6 text-sm text-destructive">
         {t('dashboard.stats.loadFailed')}
         <div className="mt-3">
           <Button size="sm" variant="outline" onClick={() => void statsQuery.refetch()}>
@@ -190,7 +191,7 @@ function StatsHeader({
   label: HeaderLabels
 }) {
   return (
-    <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4 sm:flex-row sm:items-center sm:justify-between">
+    <div className="flex flex-col gap-3 surface-group p-4 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex flex-wrap items-center gap-2">
         <span className="text-sm font-medium text-muted-foreground">{label.rangeLabel}</span>
         <div className="flex flex-wrap gap-1.5">
@@ -270,7 +271,7 @@ function StatsTotals({
   return (
     <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       {items.map((item) => (
-        <div key={item.key} className="rounded-xl border border-border bg-card p-4">
+        <div key={item.key} className="surface-group p-4">
           <div className="flex items-center gap-2 text-sm text-muted-foreground">
             {item.icon}
             <span>{item.label}</span>
@@ -304,12 +305,12 @@ function RankCard({
 }) {
   const maxHits = items.reduce((max, item) => Math.max(max, item.hitCount), 0)
   return (
-    <div className="rounded-xl border border-border bg-card p-6">
+    <div className="surface-group p-6">
       <div className="flex items-center gap-2 font-semibold text-foreground">
         {icon}
         <span>{title}</span>
+        <HelpTip>{description}</HelpTip>
       </div>
-      <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       <Separator className="my-4" />
       {items.length === 0 ? (
         <p className="py-6 text-center text-sm text-muted-foreground">{emptyLabel}</p>
@@ -370,12 +371,12 @@ function PlatformSplitCard({
   const pcPercent = PercentOf(pc, total)
   const mobilePercent = total > 0 ? 100 - pcPercent : 0
   return (
-    <div className="rounded-xl border border-border bg-card p-6">
+    <div className="surface-group p-6">
       <div className="flex items-center gap-2 font-semibold text-foreground">
         <MonitorSmartphone className="h-5 w-5 text-primary" />
         <span>{title}</span>
+        <HelpTip>{description}</HelpTip>
       </div>
-      <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       <Separator className="my-4" />
       {total === 0 ? (
         <p className="py-6 text-center text-sm text-muted-foreground">{emptyLabel}</p>
@@ -386,7 +387,7 @@ function PlatformSplitCard({
             <div className="h-full bg-sky-400/70" style={{ width: `${mobilePercent}%` }} />
           </div>
           <div className="grid grid-cols-2 gap-3">
-            <div className="rounded-lg border border-border/60 p-3">
+            <div className="surface-group p-3">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Laptop className="h-4 w-4" />
                 {pcLabel}
@@ -398,7 +399,7 @@ function PlatformSplitCard({
                 {pc.toLocaleString()}
               </div>
             </div>
-            <div className="rounded-lg border border-border/60 p-3">
+            <div className="surface-group p-3">
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Smartphone className="h-4 w-4" />
                 {mobileLabel}
@@ -431,12 +432,12 @@ function RecentAppsCard({
   formatRelative: (value: string | null) => string
 }) {
   return (
-    <div className="rounded-xl border border-border bg-card p-6">
+    <div className="surface-group p-6">
       <div className="flex items-center gap-2 font-semibold text-foreground">
         <Activity className="h-5 w-5 text-primary" />
         <span>{title}</span>
+        <HelpTip>{description}</HelpTip>
       </div>
-      <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       <Separator className="my-4" />
       {items.length === 0 ? (
         <p className="py-6 text-center text-sm text-muted-foreground">{emptyLabel}</p>
@@ -485,7 +486,7 @@ function TrendCard({
   )
   const hasData = maxValue > 0
   return (
-    <div className="rounded-xl border border-border bg-card p-6">
+    <div className="surface-group p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2 font-semibold text-foreground">
           <BarChart3 className="h-5 w-5 text-primary" />
@@ -562,12 +563,12 @@ function HeatmapCard({
   }, [cells])
   const hasData = grid.max > 0
   return (
-    <div className="rounded-xl border border-border bg-card p-6">
+    <div className="surface-group p-6">
       <div className="flex items-center gap-2 font-semibold text-foreground">
         <Flame className="h-5 w-5 text-primary" />
         <span>{title}</span>
+        <HelpTip>{description}</HelpTip>
       </div>
-      <p className="mt-1 text-sm text-muted-foreground">{description}</p>
       <Separator className="my-4" />
       {!hasData ? (
         <p className="py-10 text-center text-sm text-muted-foreground">{emptyLabel}</p>

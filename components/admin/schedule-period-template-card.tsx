@@ -39,7 +39,7 @@ export function SchedulePeriodTemplateCard({
   const { t } = useT('admin')
 
   return (
-    <div className="rounded-lg border border-border bg-muted/10 p-2.5 sm:p-3 space-y-2.5 sm:space-y-3 overflow-x-hidden min-w-0">
+    <div className="surface-group p-2.5 sm:p-3 space-y-2.5 sm:space-y-3 overflow-x-hidden min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h4 className="min-w-0 text-xs font-medium text-foreground sm:text-sm">
           {t('scheduleManager.periodTemplate.title')}
@@ -51,7 +51,7 @@ export function SchedulePeriodTemplateCard({
       <AnimatePresence initial={false}>
         {compatWarnings.length > 0 ? (
           <motion.div
-            className="rounded-md border border-amber-400/40 bg-amber-500/10 px-2.5 py-2 text-[11px] text-amber-700 sm:px-3 sm:text-xs"
+            className="rounded-lg bg-amber-500/10 px-2.5 py-2 text-[11px] text-amber-700 sm:px-3 sm:text-xs"
             variants={compactSectionVariants}
             initial="initial"
             animate="animate"

@@ -1,5 +1,6 @@
 {
   "common": {
+    "help": "说明",
     "loading": "加载中...",
     "loadingEllipsis": "加载中…",
     "networkErrorRetry": "网络异常，请重试",

@@ -2,6 +2,7 @@
 
 import { useT } from 'next-i18next/client'
 
+import { HelpTip } from '@/components/admin/help-tip'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
@@ -34,11 +35,8 @@ export function ScheduleHomeDisplayCard({
   const { t } = useT('admin')
 
   return (
-    <div className="rounded-lg border border-border bg-muted/10 p-3 space-y-3">
-      <h4 className="text-sm font-medium text-foreground">{t('scheduleManager.homeDisplay.title')}</h4>
-      <p className="text-xs text-muted-foreground">
-        {t('scheduleManager.homeDisplay.description')}
-      </p>
+    <div className="surface-group p-3 space-y-3">
+      <h4 className="flex items-center gap-1.5 text-sm font-medium text-foreground">{t('scheduleManager.homeDisplay.title')}<HelpTip>{t('scheduleManager.homeDisplay.description')}</HelpTip></h4>
       <div className="flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
         <Label htmlFor="sched-in-class" className="font-normal cursor-pointer">
           {t('scheduleManager.homeDisplay.showInClass')}
@@ -89,6 +87,7 @@ export function ScheduleHomeDisplayCard({
       <div className="space-y-2">
         <Label htmlFor="sched-home-after-label">
           {t('scheduleManager.homeDisplay.afterClassesLabel')}
+          <HelpTip>{t('scheduleManager.homeDisplay.afterClassesHint')}</HelpTip>
         </Label>
         <Input
           id="sched-home-after-label"
@@ -99,9 +98,6 @@ export function ScheduleHomeDisplayCard({
           disabled={!inClassOnHome}
           className="w-full max-w-md"
         />
-        <p className="text-xs text-muted-foreground">
-          {t('scheduleManager.homeDisplay.afterClassesHint')}
-        </p>
       </div>
     </div>
   )

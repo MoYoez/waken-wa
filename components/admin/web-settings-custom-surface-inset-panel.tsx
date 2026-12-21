@@ -8,6 +8,7 @@ import {
   getAdminSectionVariants,
 } from '@/components/admin/admin-motion'
 import { FileSelectTrigger } from '@/components/admin/file-select-trigger'
+import { HelpTip } from '@/components/admin/help-tip'
 import { WebSettingsInset } from '@/components/admin/web-settings-layout'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -77,7 +78,11 @@ export function WebSettingsCustomSurfaceInsetPanel({
   return (
     <WebSettingsInset className="space-y-4">
       <div className="space-y-2">
-        <Label>{t('webSettingsCustomSurface.backgroundSourceLabel')}</Label>
+        <Label>{t('webSettingsCustomSurface.backgroundSourceLabel')}<HelpTip>
+{t('webSettingsCustomSurface.backgroundSourceHintPrefix')}{' '}
+          <code className="rounded bg-muted px-1">body background</code>
+          {t('webSettingsCustomSurface.backgroundSourceHintSuffix')}
+</HelpTip></Label>
         <Select
           value={value.backgroundImageMode}
           onValueChange={(nextValue) =>
@@ -102,11 +107,6 @@ export function WebSettingsCustomSurfaceInsetPanel({
             </SelectItem>
           </SelectContent>
         </Select>
-        <p className="text-xs text-muted-foreground leading-relaxed">
-          {t('webSettingsCustomSurface.backgroundSourceHintPrefix')}{' '}
-          <code className="rounded bg-muted px-1">body background</code>
-          {t('webSettingsCustomSurface.backgroundSourceHintSuffix')}
-        </p>
       </div>
 
       <AnimatePresence initial={false} mode="wait">
@@ -189,7 +189,7 @@ export function WebSettingsCustomSurfaceInsetPanel({
             />
             {value.backgroundImagePool.length > 0 ? (
               <motion.div
-                className="max-h-44 space-y-2 overflow-y-auto settings-group rounded-xl bg-muted/40 [--field:var(--card)] p-2.5 sm:p-3"
+                className="max-h-44 space-y-2 overflow-y-auto surface-group p-2.5 sm:p-3"
                 layout
               >
                 <AnimatePresence initial={false}>
@@ -251,7 +251,13 @@ export function WebSettingsCustomSurfaceInsetPanel({
             layout
           >
             <div className="space-y-2">
-              <Label>{t('webSettingsCustomSurface.randomApiLabel')}</Label>
+              <Label>{t('webSettingsCustomSurface.randomApiLabel')}<HelpTip>
+{t('webSettingsCustomSurface.randomApiHintPrefix')}{' '}
+                <code className="rounded bg-muted px-1">url</code> /
+                <code className="rounded bg-muted px-1">image</code> /
+                <code className="rounded bg-muted px-1">urls.regular</code>
+                {t('webSettingsCustomSurface.randomApiHintSuffix')}
+</HelpTip></Label>
               <div className="flex flex-wrap gap-2">
                 <Input
                   value={backgroundImageInput}
@@ -273,13 +279,6 @@ export function WebSettingsCustomSurfaceInsetPanel({
                   {t('webSettingsCustomSurface.fetchPreviewImage')}
                 </Button>
               </div>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                {t('webSettingsCustomSurface.randomApiHintPrefix')}{' '}
-                <code className="rounded bg-muted px-1">url</code> /
-                <code className="rounded bg-muted px-1">image</code> /
-                <code className="rounded bg-muted px-1">urls.regular</code>
-                {t('webSettingsCustomSurface.randomApiHintSuffix')}
-              </p>
             </div>
           </motion.div>
         ) : null}
@@ -310,11 +309,9 @@ export function WebSettingsCustomSurfaceInsetPanel({
           </div>
           <div className="flex flex-col gap-3 py-1 sm:flex-row sm:items-start sm:justify-between">
             <div className="space-y-1">
-              <p className="text-sm font-medium text-foreground">
+              <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
                 {t('webSettingsCustomSurface.livePaletteTitle')}
-              </p>
-              <p className="text-xs text-muted-foreground leading-relaxed">
-                {t('webSettingsCustomSurface.livePaletteDescription')}
+                <HelpTip>{t('webSettingsCustomSurface.livePaletteDescription')}</HelpTip>
               </p>
             </div>
             <Switch
@@ -390,7 +387,7 @@ export function WebSettingsCustomSurfaceInsetPanel({
                 t('webSettingsCustomSurface.toasts.noPreviewImage')}
             </p>
           </div>
-          <div className="overflow-hidden settings-group rounded-xl bg-muted/40 [--field:var(--card)]">
+          <div className="overflow-hidden surface-group">
             <AnimatePresence initial={false} mode="wait">
               {themePreviewImageUrl ? (
                 <motion.div

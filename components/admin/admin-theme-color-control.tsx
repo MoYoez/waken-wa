@@ -2,6 +2,7 @@
 
 import { useT } from 'next-i18next/client'
 
+import { HelpTip } from '@/components/admin/help-tip'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
 import {
@@ -29,10 +30,7 @@ export function AdminThemeColorControl({
   return (
     <div className="grid gap-4 xl:grid-cols-2">
       <div className="space-y-3">
-        <Label htmlFor="admin-theme-color">{t('webSettings.adminThemeColorLabel')}</Label>
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          {t('webSettings.adminThemeColorHint')}
-        </p>
+        <Label htmlFor="admin-theme-color">{t('webSettings.adminThemeColorLabel')}<HelpTip>{t('webSettings.adminThemeColorHint')}</HelpTip></Label>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <input
@@ -72,10 +70,7 @@ export function AdminThemeColorControl({
       </div>
 
       <div className="space-y-3">
-        <Label htmlFor="admin-background-color">{t('webSettings.adminBackgroundColorLabel')}</Label>
-        <p className="text-xs leading-relaxed text-muted-foreground">
-          {t('webSettings.adminBackgroundColorHint')}
-        </p>
+        <Label htmlFor="admin-background-color">{t('webSettings.adminBackgroundColorLabel')}<HelpTip>{t('webSettings.adminBackgroundColorHint')}</HelpTip></Label>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             <input

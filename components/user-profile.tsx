@@ -109,7 +109,7 @@ export function UserProfile({
               aria-label={t('site.profile.todayStatusLabel')}
               aria-expanded={todayStatusLabel ? todayStatusOpen : undefined}
             >
-              <span className="flex size-[1.125rem] shrink-0 items-center justify-center text-[11px] leading-none">
+              <span className="font-emoji flex size-[1.125rem] shrink-0 items-center justify-center text-[11px] leading-none">
                 {todayStatusEmoji}
               </span>
               {todayStatusLabel ? (

@@ -108,7 +108,7 @@ export function DeviceReviewDialog({
                   : t('devices.tokenUnbound')}
               </p>
               {reviewDevice.apiToken ? (
-                <div className="rounded-md border border-amber-500/30 bg-amber-500/10 px-2.5 py-2 text-xs text-amber-800 dark:text-amber-200">
+                <div className="rounded-lg bg-amber-500/10 px-2.5 py-2 text-xs text-amber-800 dark:text-amber-200">
                   {t('devices.bindingChangeDetected', {
                     name: reviewDevice.apiToken.name,
                   })}

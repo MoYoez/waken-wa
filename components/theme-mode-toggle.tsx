@@ -40,7 +40,7 @@ export function ThemeModeToggle({ className = '' }: { className?: string }) {
 
   return (
     <div
-      className={`inline-flex rounded-full border border-border/80 bg-card/90 p-[3px] text-foreground shadow-sm backdrop-blur-md ${className}`.trim()}
+      className={`inline-flex rounded-full bg-card/90 p-[3px] text-foreground shadow-sm backdrop-blur-md ${className}`.trim()}
       role="group"
       aria-label={t('ui.theme.switcher')}
     >

@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import './globals/foundation.css';
+@import './globals/tokens.css';
 @import './globals/public-page-loader.css';
 @import './globals/background-effects.css';
 @import './globals/home-glass.css';

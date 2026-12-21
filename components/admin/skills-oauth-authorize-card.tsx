@@ -87,7 +87,7 @@ export function SkillsOauthAuthorizeCard({ publicOrigin, aiClientId, authorizeCo
 
       {approved ? (
         <>
-          <div className="rounded-lg border bg-card p-4 space-y-2">
+          <div className="surface-group p-4 space-y-2">
             <div className="text-xs text-muted-foreground">{t('skillsAuthorizeCard.codeForAi')}</div>
             <Input value={authorizeCode} readOnly className="font-mono text-xs" />
             {approvedAt ? (
@@ -102,7 +102,7 @@ export function SkillsOauthAuthorizeCard({ publicOrigin, aiClientId, authorizeCo
             ) : null}
           </div>
 
-          <div className="rounded-lg border bg-muted/20 p-4 space-y-2">
+          <div className="surface-group p-4 space-y-2">
             <div className="text-xs text-muted-foreground">
               {t('skillsAuthorizeCard.exchangeExample')}
             </div>

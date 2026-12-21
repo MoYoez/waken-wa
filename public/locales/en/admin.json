@@ -1,5 +1,6 @@
 {
   "common": {
+    "help": "Help",
     "loading": "Loading...",
     "loadingEllipsis": "Loading…",
     "networkErrorRetry": "Network error, please try again",

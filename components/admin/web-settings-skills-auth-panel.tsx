@@ -5,6 +5,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { useT } from 'next-i18next/client'
 import { useState } from 'react'
 
+import { HelpTip } from '@/components/admin/help-tip'
 import { formatNumberRange, NumberSettingInput } from '@/components/admin/number-setting-input'
 import {
   webSettingsPublicOriginAtom,
@@ -99,7 +100,7 @@ export function WebSettingsSkillsAuthPanel({
 
             <div className="space-y-2">
               <Label>{t('webSettingsSkills.authStatusLabel')}</Label>
-              <div className="text-xs text-muted-foreground leading-relaxed settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2">
+              <div className="text-xs text-muted-foreground leading-relaxed surface-group px-3 py-2">
                 {skillsAuthMode === 'oauth' ? (
                   <>
                     {t('webSettingsSkills.oauthStatus', {
@@ -126,7 +127,7 @@ export function WebSettingsSkillsAuthPanel({
           <AnimatePresence initial={false} mode="wait">
             {skillsAuthMode === 'apikey' ? (
               <motion.div
-                className="space-y-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-3"
+                className="space-y-3 surface-group px-3 py-3"
                 initial="initial"
                 animate="animate"
                 exit="exit"
@@ -134,10 +135,7 @@ export function WebSettingsSkillsAuthPanel({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <Label className="text-sm font-normal">{t('webSettingsSkills.apikeyTitle')}</Label>
-                    <p className="text-xs text-muted-foreground">
-                      {t('webSettingsSkills.apikeyDescription')}
-                    </p>
+                    <Label className="text-sm font-normal">{t('webSettingsSkills.apikeyTitle')}<HelpTip>{t('webSettingsSkills.apikeyDescription')}</HelpTip></Label>
                   </div>
                   <Button
                     type="button"
@@ -165,7 +163,7 @@ export function WebSettingsSkillsAuthPanel({
           <AnimatePresence initial={false} mode="wait">
             {skillsAuthMode === 'oauth' ? (
               <motion.div
-                className="space-y-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-3"
+                className="space-y-3 surface-group px-3 py-3"
                 initial="initial"
                 animate="animate"
                 exit="exit"
@@ -173,10 +171,7 @@ export function WebSettingsSkillsAuthPanel({
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <Label className="text-sm font-normal">{t('webSettingsSkills.oauthTtlTitle')}</Label>
-                    <p className="text-xs text-muted-foreground">
-                      {t('webSettingsSkills.oauthTtlDescription')}
-                    </p>
+                    <Label className="text-sm font-normal">{t('webSettingsSkills.oauthTtlTitle')}<HelpTip>{t('webSettingsSkills.oauthTtlDescription')}</HelpTip></Label>
                   </div>
                 </div>
                 <div className="max-w-xs space-y-2">
@@ -202,7 +197,7 @@ export function WebSettingsSkillsAuthPanel({
           <AnimatePresence initial={false}>
             {skillsAuthMode ? (
               <motion.div
-                className="space-y-2 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-3"
+                className="space-y-2 surface-group px-3 py-3"
                 initial="initial"
                 animate="animate"
                 exit="exit"
@@ -233,7 +228,7 @@ export function WebSettingsSkillsAuthPanel({
           <AnimatePresence initial={false}>
             {skillsAuthMode ? (
               <motion.div
-                className="space-y-2 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-3"
+                className="space-y-2 surface-group px-3 py-3"
                 initial="initial"
                 animate="animate"
                 exit="exit"
@@ -270,7 +265,7 @@ export function WebSettingsSkillsAuthPanel({
           <AnimatePresence initial={false}>
             {skillsAuthMode === 'oauth' ? (
               <motion.div
-                className="space-y-3 settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-3"
+                className="space-y-3 surface-group px-3 py-3"
                 initial="initial"
                 animate="animate"
                 exit="exit"
@@ -303,7 +298,7 @@ export function WebSettingsSkillsAuthPanel({
                         {skillsAiAuthorizations.map((item) => (
                           <div
                             key={item.aiClientId}
-                            className="settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-3 space-y-2"
+                            className="surface-group px-3 py-3 space-y-2"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
                               <code className="text-xs rounded bg-muted px-1.5 py-0.5">{item.aiClientId}</code>
@@ -362,7 +357,7 @@ export function WebSettingsSkillsAuthPanel({
                         {t('webSettingsSkills.revokeDialogDescription')}
                       </DialogDescription>
                     </DialogHeader>
-                    <div className="settings-group rounded-xl bg-muted/40 [--field:var(--card)] px-3 py-2 text-xs">
+                    <div className="surface-group px-3 py-2 text-xs">
                       {t('webSettingsSkills.aiClientIdLabel')}: <code>{revokeDialogAiClientId || '—'}</code>
                     </div>
                     <DialogFooter>

@@ -132,16 +132,13 @@
 .admin-panel-card,
 .admin-panel-shell,
 .admin-rail-shell {
-  border: 1px solid color-mix(in srgb, var(--border) 82%, transparent);
   background: var(--card);
-  box-shadow:
-    0 18px 42px rgba(15, 23, 42, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  box-shadow: var(--shadow-panel);
 }
 
 .admin-stat-card,
 .admin-info-card {
-  border-radius: 1.25rem;
+  border-radius: var(--radius-panel);
   padding: 1rem 1.05rem;
 }
 
@@ -157,7 +154,7 @@
 .admin-panel-card,
 .admin-panel-shell,
 .admin-rail-shell {
-  border-radius: 1.6rem;
+  border-radius: var(--radius-panel);
 }
 
 .admin-panel-card {
@@ -467,4 +464,10 @@
   .admin-tabs-rail {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
+}
+
+/* Emoji render with the platform's color emoji font, not the CJK text font. */
+.font-emoji,
+.admin-font-scope .font-emoji {
+  font-family: 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji', sans-serif;
 }

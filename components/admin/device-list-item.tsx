@@ -2,6 +2,7 @@ import { Trash2 } from 'lucide-react'
 import { motion, type Transition, type Variants } from 'motion/react'
 
 import { DeviceListItemActions } from '@/components/admin/device-list-item-actions'
+import { HelpTip } from '@/components/admin/help-tip'
 import { FormattedTime } from '@/components/formatted-time'
 import {
   AlertDialog,
@@ -72,7 +73,7 @@ export function DeviceListItem({
     <motion.div
       id={`device-row-${item.id}`}
       className={cn(
-        'relative rounded-md border p-2.5 sm:p-3',
+        'relative surface-group p-2.5 sm:p-3',
         highlighted ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : null,
       )}
       variants={sectionVariants}
@@ -172,17 +173,15 @@ export function DeviceListItem({
             />
           </div>
         </div>
-        <div className="flex flex-col gap-2 rounded-md border border-border bg-muted/20 px-2.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-3">
+        <div className="flex flex-col gap-2 surface-group px-2.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-3">
           <div className="min-w-0 flex-1 space-y-0.5">
             <Label
               htmlFor={`pin-to-top-${item.id}`}
               className="text-xs font-medium cursor-pointer"
             >
               {t('devices.pinToTopTitle')}
+              <HelpTip>{t('devices.pinToTopDescription')}</HelpTip>
             </Label>
-            <p className="text-[11px] text-muted-foreground leading-snug">
-              {t('devices.pinToTopDescription')}
-            </p>
           </div>
           <Switch
             id={`pin-to-top-${item.id}`}
@@ -192,17 +191,15 @@ export function DeviceListItem({
             disabled={pinPending}
           />
         </div>
-        <div className="flex flex-col gap-2 rounded-md border border-border bg-muted/20 px-2.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-3">
+        <div className="flex flex-col gap-2 surface-group px-2.5 py-2 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-3">
           <div className="min-w-0 flex-1 space-y-0.5">
             <Label
               htmlFor={`steam-card-${item.id}`}
               className="text-xs font-medium cursor-pointer"
             >
               {t('devices.showSteamTitle')}
+              <HelpTip>{t('devices.showSteamDescription')}</HelpTip>
             </Label>
-            <p className="text-[11px] text-muted-foreground leading-snug">
-              {t('devices.showSteamDescription')}
-            </p>
           </div>
           <Switch
             id={`steam-card-${item.id}`}
@@ -214,7 +211,7 @@ export function DeviceListItem({
             disabled={steamPending}
           />
         </div>
-        <div className="rounded-md border border-border bg-muted/20 px-2.5 py-2 sm:px-3">
+        <div className="surface-group px-2.5 py-2 sm:px-3">
           <div className="flex items-center justify-between mb-2">
             <Label className="text-xs font-medium">
               {t('devices.customStatusTitle')}

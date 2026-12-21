@@ -1,3 +1,4 @@
+import { HelpTip } from '@/components/admin/help-tip'
 import { ListDialogEditor } from '@/components/admin/rule-tools-list-dialog-editor'
 import { Button } from '@/components/ui/button'
 import {
@@ -103,22 +104,18 @@ export function RuleToolsListDialogs({
                 <label className="flex cursor-pointer items-start gap-3 rounded-lg bg-background/80 px-4 py-4">
                   <RadioGroupItem value="blacklist" id="rule-tools-filter-blacklist" />
                   <div className="space-y-1">
-                    <p className="text-sm font-medium text-foreground">
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
                       {t('webSettingsRuleTools.appFilter.blacklistMode')}
-                    </p>
-                    <p className="text-xs leading-6 text-muted-foreground">
-                      {t('webSettingsRuleTools.appFilter.blacklistDescription')}
+                      <HelpTip>{t('webSettingsRuleTools.appFilter.blacklistDescription')}</HelpTip>
                     </p>
                   </div>
                 </label>
                 <label className="flex cursor-pointer items-start gap-3 rounded-lg bg-background/80 px-4 py-4">
                   <RadioGroupItem value="whitelist" id="rule-tools-filter-whitelist" />
                   <div className="space-y-1">
-                    <p className="text-sm font-medium text-foreground">
+                    <p className="flex items-center gap-1.5 text-sm font-medium text-foreground">
                       {t('webSettingsRuleTools.appFilter.whitelistMode')}
-                    </p>
-                    <p className="text-xs leading-6 text-muted-foreground">
-                      {t('webSettingsRuleTools.appFilter.whitelistDescription')}
+                      <HelpTip>{t('webSettingsRuleTools.appFilter.whitelistDescription')}</HelpTip>
                     </p>
                   </div>
                 </label>

@@ -18,6 +18,7 @@ import { toast } from 'sonner'
 import { fetchAdminSettings } from '@/components/admin/admin-query-fetchers'
 import { adminQueryKeys } from '@/components/admin/admin-query-keys'
 import { patchAdminSettingsCore } from '@/components/admin/admin-query-mutations'
+import { HelpTip } from '@/components/admin/help-tip'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -72,7 +73,7 @@ type TodayStatusForm = {
   busy: boolean
 }
 
-const TODAY_STATUS_EMOJI_PRESETS = ['🙂', '💻', '📚', '🎧', '☕', '🌙', '🔥', '✨']
+const TODAY_STATUS_EMOJI_PRESETS = ['💻', '📖', '🎧', '🎮', '🍜', '☕️', '🏃', '✈️', '😴', '🎉']
 const EMPTY_TODAY_STATUS_FORM: TodayStatusForm = {
   emoji: '',
   text: '',
@@ -203,18 +204,16 @@ export function DashboardOverviewPanel({
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl border bg-card p-6">
+      <div className="surface-group p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="space-y-1">
             <h3 className="flex items-center gap-2 font-semibold text-foreground">
               <Users className="h-4 w-4" />
               {t('dashboard.viewerCountTitle')}
+              <HelpTip>{t('dashboard.viewerCountDescription')}</HelpTip>
             </h3>
-            <p className="text-sm leading-6 text-muted-foreground">
-              {t('dashboard.viewerCountDescription')}
-            </p>
           </div>
-          <div className="rounded-full border border-primary/25 bg-primary/10 p-3 text-primary shadow-sm">
+          <div className="rounded-full bg-primary/10 p-3 text-primary">
             <Users className="h-5 w-5" />
           </div>
         </div>
@@ -240,7 +239,7 @@ export function DashboardOverviewPanel({
                     : t('dashboard.viewerCountWaiting')}
             </p>
           </div>
-          <div className="flex items-center gap-2 rounded-full border border-border bg-background/90 px-3 py-1.5 text-xs text-muted-foreground">
+          <div className="flex items-center gap-2 rounded-full bg-background/70 px-3 py-1.5 text-xs text-muted-foreground">
             <RefreshCw
               className={`h-3.5 w-3.5 ${viewerCountLoading && !viewerCountUpdatedAt ? 'animate-spin' : ''}`}
             />
@@ -251,16 +250,14 @@ export function DashboardOverviewPanel({
         </div>
       </div>
 
-      <div className="rounded-xl border bg-card p-6 space-y-4">
+      <div className="surface-group p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <h3 className="flex items-center gap-2 font-semibold text-foreground">
               <Clock3 className="h-4 w-4" />
               {t('dashboard.todayStatus.title')}
+              <HelpTip>{t('dashboard.todayStatus.description')}</HelpTip>
             </h3>
-            <p className="text-sm leading-6 text-muted-foreground">
-              {t('dashboard.todayStatus.description')}
-            </p>
           </div>
           <div className="flex flex-wrap items-center justify-end gap-2">
             <Button
@@ -295,7 +292,7 @@ export function DashboardOverviewPanel({
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[15rem_minmax(0,1fr)]">
-          <div className="space-y-3 rounded-lg border border-border bg-muted/15 p-3">
+          <div className="space-y-3 surface-group p-3">
             <div className="flex items-center justify-between gap-2">
               <Label htmlFor="overview-today-status-emoji">
                 {t('dashboard.todayStatus.emojiLabel')}
@@ -329,7 +326,7 @@ export function DashboardOverviewPanel({
               </Tooltip>
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-border bg-background text-3xl shadow-sm">
+              <div className="font-emoji flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-background/70 text-3xl">
                 {todayStatusForm.emoji || t('dashboard.todayStatus.emojiFallback')}
               </div>
               <Input
@@ -339,7 +336,7 @@ export function DashboardOverviewPanel({
                 onChange={(event) => patchTodayStatus('emoji', event.target.value)}
                 placeholder={t('dashboard.todayStatus.emojiPlaceholder')}
                 disabled={settingsQuery.isLoading || todayStatusSaving}
-                className="text-center text-2xl"
+                className="font-emoji text-center text-2xl"
               />
             </div>
             <div className="flex flex-wrap gap-1.5">
@@ -349,7 +346,7 @@ export function DashboardOverviewPanel({
                   type="button"
                   onClick={() => patchTodayStatus('emoji', emoji)}
                   disabled={settingsQuery.isLoading || todayStatusSaving}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-border bg-background text-base shadow-xs transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
+                  className="font-emoji flex h-8 w-8 items-center justify-center rounded-full bg-background/70 text-base transition-colors hover:bg-muted disabled:cursor-not-allowed disabled:opacity-50"
                   aria-label={t('dashboard.todayStatus.presetEmojiAria', { value: emoji })}
                 >
                   {emoji}
@@ -383,6 +380,7 @@ export function DashboardOverviewPanel({
           <div className="space-y-2">
             <Label htmlFor="overview-today-status-expires-at">
               {t('dashboard.todayStatus.expiresAtLabel')}
+              <HelpTip>{t('dashboard.todayStatus.expiresAtHint')}</HelpTip>
             </Label>
             <Input
               id="overview-today-status-expires-at"
@@ -393,13 +391,10 @@ export function DashboardOverviewPanel({
               }
               disabled={settingsQuery.isLoading || todayStatusSaving}
             />
-            <p className="text-xs text-muted-foreground">
-              {t('dashboard.todayStatus.expiresAtHint')}
-            </p>
           </div>
 
           <div className="flex items-end">
-            <div className="w-full rounded-lg border border-border bg-muted/15 px-4 py-3">
+            <div className="w-full surface-group px-4 py-3">
               <div className="flex items-start justify-between gap-3">
                 <div className="space-y-0.5">
                   <Label
@@ -407,10 +402,8 @@ export function DashboardOverviewPanel({
                     className="cursor-pointer font-normal"
                   >
                     {t('dashboard.todayStatus.busyTitle')}
+                    <HelpTip>{t('dashboard.todayStatus.busyDescription')}</HelpTip>
                   </Label>
-                  <p className="text-xs leading-relaxed text-muted-foreground">
-                    {t('dashboard.todayStatus.busyDescription')}
-                  </p>
                 </div>
                 <Switch
                   id="overview-today-status-busy"
@@ -425,7 +418,7 @@ export function DashboardOverviewPanel({
         </div>
       </div>
 
-      <div className="rounded-xl border bg-card p-6 space-y-4">
+      <div className="surface-group p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <h3 className="flex items-center gap-2 font-semibold text-foreground">
             <Clock3 className="h-4 w-4" />
@@ -439,16 +432,14 @@ export function DashboardOverviewPanel({
         <AddActivityForm />
       </div>
 
-      <div className="rounded-xl border bg-card p-6 space-y-4">
+      <div className="surface-group p-6 space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="space-y-1">
             <h3 className="flex items-center gap-2 font-semibold text-foreground">
               <Clock3 className="h-4 w-4" />
               {t('dashboard.recentRecordsTitle')}
+              <HelpTip>{t('dashboard.recentRecordsDescription')}</HelpTip>
             </h3>
-            <p className="text-sm leading-6 text-muted-foreground">
-              {t('dashboard.recentRecordsDescription')}
-            </p>
           </div>
           <Button
             type="button"
@@ -467,11 +458,11 @@ export function DashboardOverviewPanel({
         </div>
 
         {recentActivityUsageLoading ? (
-          <div className="rounded-lg border border-border bg-muted/15 px-4 py-6 text-sm text-muted-foreground">
+          <div className="surface-group px-4 py-6 text-sm text-muted-foreground">
             {t('dashboard.recentRecordsLoading')}
           </div>
         ) : recentActivityUsage.length === 0 ? (
-          <div className="rounded-lg border border-border bg-muted/15 px-4 py-6 text-sm text-muted-foreground">
+          <div className="surface-group px-4 py-6 text-sm text-muted-foreground">
             {t('dashboard.recentRecordsEmpty')}
           </div>
         ) : (
@@ -505,11 +496,11 @@ export function DashboardOverviewPanel({
                     {index !== recentActivityUsage.length - 1 ? (
                       <div className="absolute left-[7px] top-7 h-[calc(100%-1rem)] w-px bg-border sm:left-[7px]" />
                     ) : null}
-                    <div className="absolute left-0 top-1.5 h-4 w-4 rounded-full border border-primary/30 bg-primary/15">
+                    <div className="absolute left-0 top-1.5 h-4 w-4 rounded-full bg-primary/15">
                       <div className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary" />
                     </div>
 
-                    <div className="rounded-xl border border-border bg-muted/15 px-4 py-3 sm:ml-7">
+                    <div className="surface-group px-4 py-3 sm:ml-7">
                       <div className="mb-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted-foreground sm:hidden">
                         <span className="font-semibold tabular-nums text-foreground">
                           {FormatOverviewClock(recordTime, formatPattern)}

@@ -196,7 +196,7 @@ export function ImageCropDialog({
 
         {sourceUrl && (
           <div className="space-y-4">
-            <div className="flex max-h-[min(65dvh,420px)] w-full justify-center overflow-auto rounded-md border border-border bg-muted/30 p-2">
+            <div className="flex max-h-[min(65dvh,420px)] w-full justify-center overflow-auto surface-group p-2">
               <ReactCrop
                 crop={crop}
                 aspect={fixedAspectRatio}

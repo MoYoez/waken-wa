@@ -1,0 +1,63 @@
+/*
+ * Design tokens. Three surface levels (page, panel, group), filled fields and
+ * shadowed overlays; no outlines or divider lines. Spacing follows the Tailwind
+ * scale: panel p-5, group p-4, rows px-4 py-3, sections gap-8, stacks gap-3.
+ */
+:root {
+  --surface-group: color-mix(in oklab, var(--muted) 45%, var(--card));
+  --field: color-mix(in oklab, var(--muted) 60%, var(--card));
+  --surface-selected: var(--card);
+  --radius-panel: 1.25rem;
+  --radius-group: 0.875rem;
+  --radius-field: 0.625rem;
+  --shadow-panel: 0 1px 2px rgb(40 28 16 / 0.04), 0 8px 24px rgb(40 28 16 / 0.05);
+  --shadow-overlay: 0 4px 12px rgb(40 28 16 / 0.08), 0 24px 48px rgb(40 28 16 / 0.14);
+}
+
+.dark {
+  --surface-selected: oklch(0.32 0.016 60);
+  --shadow-panel: 0 1px 2px rgb(0 0 0 / 0.25), 0 8px 24px rgb(0 0 0 / 0.25);
+  --shadow-overlay: 0 4px 12px rgb(0 0 0 / 0.35), 0 24px 48px rgb(0 0 0 / 0.45);
+}
+
+@utility surface-panel {
+  background-color: var(--card);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Fields inside a group use the panel color so they stay visible. */
+@utility surface-group {
+  background-color: var(--surface-group);
+  border-radius: var(--radius-group);
+  --field: var(--card);
+}
+
+@utility surface-overlay {
+  background-color: var(--popover);
+  border-radius: var(--radius-group);
+  box-shadow: var(--shadow-overlay);
+}
+
+@utility field {
+  background-color: var(--field);
+  border-radius: var(--radius-field);
+  border-color: transparent;
+}
+
+/*
+ * Nesting never adds a second tint or a second indent: a group inside a padded
+ * group drops its fill and padding, and rows inside a nested row list drop their
+ * side padding, so every title lines up with its parent's content edge.
+ */
+.surface-group .surface-group {
+  background-color: transparent;
+}
+
+.surface-group:not(.surface-rows) .surface-group {
+  padding: 0;
+}
+
+.surface-group .surface-rows > * {
+  padding-inline: 0;
+}

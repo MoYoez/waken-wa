@@ -8,7 +8,7 @@ import remarkGfm from 'remark-gfm'
 
 import { getSafeUserFacingHref } from '@/lib/external-link'
 
-const DEFAULT_IMG_CLASS = 'max-h-48 rounded-md border border-border my-2'
+const DEFAULT_IMG_CLASS = 'max-h-48 surface-group my-2'
 
 const baseMarkdownComponents: Omit<Components, 'img'> = {
   h1: ({ children }) => (

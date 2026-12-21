@@ -164,7 +164,7 @@ export function DeviceManager({
         onRefresh={() => void refreshDevices()}
       />
 
-      <div className="rounded-xl border bg-card p-4 sm:p-6 space-y-4">
+      <div className="surface-group p-4 sm:p-6 space-y-4">
         <DeviceListFilters
           query={q}
           status={status}
