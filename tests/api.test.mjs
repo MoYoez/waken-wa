@@ -200,6 +200,49 @@ describe('activity reports', () => {
   })
 })
 
+describe('reporter authorization', () => {
+  const REPORTER_KEY = 'reporter000000000000000000000000'
+  const start = (body) => request('POST', '/api/reporter/oauth/authorize', { body })
+  const exchange = (requestCode) => request('POST', '/api/reporter/oauth/exchange', { body: { requestCode } })
+
+  test('rejects a request without a device name', async () => {
+    assert.equal((await start({ generatedHashKey: REPORTER_KEY })).status, 400)
+  })
+
+  test('connects a reporter once an admin approves it', async () => {
+    const started = await start({ deviceName: 'Laptop', generatedHashKey: REPORTER_KEY, deviceType: 'desktop', clientName: 'Waken-Wa Reporter' })
+    assert.equal(started.status, 201)
+    const { requestCode, userCode, authorizeUrl } = started.json.data
+    assert.match(userCode, /^[A-Z0-9]{4}-[A-Z0-9]{4}$/)
+    assert.ok(authorizeUrl.endsWith(`/admin/reporter-authorize?code=${userCode}`))
+    assert.ok(!authorizeUrl.includes(requestCode), 'the secret request code stays out of the browser')
+    assert.equal((await exchange(requestCode)).status, 202)
+
+    const approved = await request('POST', '/api/admin/reporter-oauth', { body: { code: userCode.toLowerCase(), decision: 'approve' } })
+    assert.equal(approved.status, 200)
+    assert.equal(approved.json.data.state, 'approved')
+
+    const exchanged = await exchange(requestCode)
+    assert.equal(exchanged.status, 200)
+    assert.equal(exchanged.json.data.generatedHashKey, REPORTER_KEY)
+    assert.ok(exchanged.json.data.endpoint.endsWith('/api/activity'))
+    assert.equal((await exchange(requestCode)).status, 409)
+
+    const reported = await request('POST', '/api/activity', {
+      auth: exchanged.json.data.apiKey,
+      body: { generatedHashKey: REPORTER_KEY, device: 'Laptop', device_type: 'desktop', push_mode: 'realtime', process_name: 'Reporter.exe' },
+    })
+    assert.equal(reported.status, 200)
+  })
+
+  test('never hands out a key for a denied request', async () => {
+    const started = await start({ deviceName: 'Phone', generatedHashKey: 'reporter111111111111111111111111' })
+    const denied = await request('POST', '/api/admin/reporter-oauth', { body: { code: started.json.data.userCode, decision: 'deny' } })
+    assert.equal(denied.json.data.state, 'denied')
+    assert.equal((await exchange(started.json.data.requestCode)).status, 403)
+  })
+})
+
 describe('settings', () => {
   test('saves extra public metadata keys and applies them', async () => {
     const saved = await request('PATCH', '/api/admin/settings/core', {

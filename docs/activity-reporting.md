@@ -290,3 +290,16 @@ The admin **Web Settings** page provides the toggle **Save app records from repo
 
 - Disabled: no new history records are added, but existing history data is kept.
 - Enabled: reports enter a buffer and are periodically written to the history table. Redis is preferred; without Redis, the system falls back to direct database writes.
+
+## 11. Browser Authorization for waken-wa-reporter
+
+Instead of copying a token, the reporter can ask the site to connect it. An admin approves the request in the browser, and the site creates the credentials.
+
+1. The reporter calls `POST /api/reporter/oauth/authorize` with `deviceName`, `generatedHashKey`, and optionally `deviceType` (`desktop`, `mobile`, `tablet`) and `clientName`. The response contains a secret `requestCode`, a `userCode` such as `M8SS-287A`, an `authorizeUrl`, `expiresAt` (10 minutes) and the poll `interval` in seconds. This endpoint is rate limited per IP.
+2. The reporter shows the `userCode` and opens `authorizeUrl`. The admin signs in if needed, checks that the code matches, and approves or denies.
+3. The reporter polls `POST /api/reporter/oauth/exchange` with `{ "requestCode": "..." }`:
+   - `202` with `status: "pending"` while waiting.
+   - `200` once approved: a dedicated API token named `<device> (Reporter)` is created, the device with that `generatedHashKey` is bound to it and set active (it is created when new), and the response returns `apiKey`, `endpoint`, `deviceId`, `deviceName` and `generatedHashKey`. The key is returned only once.
+   - `409` after the key has been handed out, `403` when denied, `410` when expired, `404` for an unknown code.
+
+The `requestCode` never appears in the browser URL, so approving from a shared screen does not leak the key. Revoke the token on the API Token page to disconnect the reporter.

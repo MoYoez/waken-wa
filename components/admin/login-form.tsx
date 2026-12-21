@@ -15,6 +15,7 @@ function safeNextPath(raw: string | null): string {
     if (p === '/admin') return `/admin${u.search}`
     if (p === '/admin/setup') return `/admin/setup${u.search}`
     if (p === '/admin/skills-authorize') return `/admin/skills-authorize${u.search}`
+    if (p === '/admin/reporter-authorize') return `/admin/reporter-authorize${u.search}`
     return '/admin'
   } catch {
     return '/admin'

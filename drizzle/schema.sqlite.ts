@@ -771,6 +771,27 @@ export const inspirationAssets = sqliteTable(
   (t) => [index('inspiration_assets_inspiration_entry_id_idx').on(t.inspirationEntryId)],
 )
 
+export const reporterOauthRequests = sqliteTable(
+  'reporter_oauth_requests',
+  {
+    id: integer('id').primaryKey({ autoIncrement: true }),
+    requestCode: text('request_code').notNull().unique(),
+    userCode: text('user_code').notNull().unique(),
+    deviceName: text('device_name').notNull(),
+    deviceType: text('device_type'),
+    generatedHashKey: text('generated_hash_key').notNull(),
+    clientName: text('client_name'),
+    expiresAt: textCol('expires_at', { mode: 'timestamp' }).notNull(),
+    approvedAt: tsOpt('approved_at'),
+    approvedBy: integer('approved_by').references(() => adminUsers.id, { onDelete: 'set null' }),
+    deniedAt: tsOpt('denied_at'),
+    exchangedAt: tsOpt('exchanged_at'),
+    deviceId: integer('device_id').references(() => devices.id, { onDelete: 'set null' }),
+    createdAt: ts('created_at'),
+  },
+  (t) => [index('reporter_oauth_requests_expires_at_idx').on(t.expiresAt)],
+)
+
 export const sqliteSchema = {
   adminUsers,
   apiTokens,
@@ -799,6 +820,7 @@ export const sqliteSchema = {
   systemSecrets,
   skillsOauthTokens,
   skillsOauthAuthorizeCodes,
+  reporterOauthRequests,
   rateLimitBackups,
   inspirationEntries,
   inspirationAssets,

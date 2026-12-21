@@ -32,7 +32,7 @@ export function HelpTip({ children }: { children: ReactNode }) {
       </TooltipTrigger>
       <TooltipContent
         side="top"
-        className="max-w-xs text-xs leading-relaxed font-normal [&_code]:rounded [&_code]:bg-current/15 [&_code]:px-1 [&_code]:text-inherit"
+        className="max-w-xs text-xs leading-relaxed font-normal text-pretty [&_code]:rounded [&_code]:bg-current/15 [&_code]:px-1 [&_code]:text-inherit"
       >
         {children}
       </TooltipContent>

@@ -63,6 +63,9 @@ export const skillsOauthTokens = usePg ? pg.skillsOauthTokens : sqlite.skillsOau
 export const skillsOauthAuthorizeCodes = usePg
   ? pg.skillsOauthAuthorizeCodes
   : sqlite.skillsOauthAuthorizeCodes
+export const reporterOauthRequests = usePg
+  ? pg.reporterOauthRequests
+  : sqlite.reporterOauthRequests
 export const rateLimitBackups = usePg ? pg.rateLimitBackups : sqlite.rateLimitBackups
 export const inspirationEntries = usePg ? pg.inspirationEntries : sqlite.inspirationEntries
 export const inspirationAssets = usePg ? pg.inspirationAssets : sqlite.inspirationAssets

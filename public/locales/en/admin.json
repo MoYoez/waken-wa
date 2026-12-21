@@ -501,6 +501,12 @@
     "logout": "Sign out"
   },
   "api": {
+    "reporterOauth": {
+      "invalidDeviceName": "The device name is required and must be at most 64 characters",
+      "invalidDeviceKey": "The device identity must be 8 to 128 characters",
+      "invalidDecision": "Missing code or decision",
+      "notFound": "Authorization request not found"
+    },
     "devices": {
       "listFailed": "Failed to load devices",
       "nameRequired": "Please enter a device display name",
@@ -1464,5 +1470,34 @@
     "revertDialogTitle": "Discard unsaved changes?",
     "revertDialogDescription": "Your local edits have not been written to the site settings yet. Are you sure you want to revert them?",
     "revertDialogConfirm": "Discard"
+  },
+  "reporterAuthorize": {
+    "title": "Authorize Reporter",
+    "help": "A reporter is asking to connect to this site. Once you approve, the site creates a dedicated token for this device and the reporter configures itself.",
+    "codeLabel": "Confirmation code",
+    "codeHint": "Approve only when it matches the code shown in the reporter.",
+    "deviceName": "Device name",
+    "deviceType": "Device type",
+    "deviceKey": "Device identity",
+    "client": "Client",
+    "deviceTypes": {
+      "desktop": "Computer",
+      "mobile": "Phone",
+      "tablet": "Tablet",
+      "unknown": "Not provided"
+    },
+    "approve": "Approve",
+    "deny": "Deny",
+    "approving": "Approving…",
+    "denying": "Denying…",
+    "failed": "Something went wrong, please try again",
+    "states": {
+      "pending": "Waiting for approval",
+      "approved": "Approved. Return to the reporter; it finishes connecting on its own.",
+      "denied": "This connection was denied.",
+      "expired": "This request has expired. Start again from the reporter.",
+      "exchanged": "This request has already been used to connect.",
+      "invalid": "This request was not found. Start again from the reporter."
+    }
   }
 }

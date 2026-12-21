@@ -6,6 +6,7 @@ import { buildInspirationPaths } from '@/lib/openapi/paths/inspiration'
 import { buildLlmPaths } from '@/lib/openapi/paths/llm'
 import { buildMcpPaths } from '@/lib/openapi/paths/mcp'
 import { buildPublicFeedPaths } from '@/lib/openapi/paths/public-feeds'
+import { buildReporterOauthPaths } from '@/lib/openapi/paths/reporter-oauth'
 import type { OpenApiDocument } from '@/types/openapi'
 
 export function getOpenApiDocument(baseUrl: string): OpenApiDocument {
@@ -42,6 +43,7 @@ export function getOpenApiDocument(baseUrl: string): OpenApiDocument {
     components: buildComponents(baseUrl),
     paths: {
       ...buildDevicePaths(baseUrl),
+      ...buildReporterOauthPaths(),
       ...buildLlmPaths(),
       ...buildMcpPaths(),
       ...buildInspirationPaths(),

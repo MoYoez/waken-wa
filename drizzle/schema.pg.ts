@@ -815,6 +815,29 @@ export const inspirationAssets = pgTable(
   (t) => [index('inspiration_assets_inspiration_entry_id_idx').on(t.inspirationEntryId)],
 )
 
+export const reporterOauthRequests = pgTable(
+  'reporter_oauth_requests',
+  {
+    id: serial('id').primaryKey(),
+    requestCode: varchar('request_code', { length: 128 }).notNull().unique(),
+    userCode: varchar('user_code', { length: 16 }).notNull().unique(),
+    deviceName: varchar('device_name', { length: 128 }).notNull(),
+    deviceType: varchar('device_type', { length: 16 }),
+    generatedHashKey: varchar('generated_hash_key', { length: 128 }).notNull(),
+    clientName: varchar('client_name', { length: 128 }),
+    expiresAt: timestamp('expires_at', { mode: 'date', withTimezone: true }).notNull(),
+    approvedAt: timestamp('approved_at', { mode: 'date', withTimezone: true }),
+    approvedBy: integer('approved_by').references(() => adminUsers.id, { onDelete: 'set null' }),
+    deniedAt: timestamp('denied_at', { mode: 'date', withTimezone: true }),
+    exchangedAt: timestamp('exchanged_at', { mode: 'date', withTimezone: true }),
+    deviceId: integer('device_id').references(() => devices.id, { onDelete: 'set null' }),
+    createdAt: timestamp('created_at', { mode: 'date', withTimezone: true })
+      .notNull()
+      .defaultNow(),
+  },
+  (t) => [index('reporter_oauth_requests_expires_at_idx').on(t.expiresAt)],
+)
+
 export const pgSchema = {
   adminUsers,
   apiTokens,
@@ -843,6 +866,7 @@ export const pgSchema = {
   systemSecrets,
   skillsOauthTokens,
   skillsOauthAuthorizeCodes,
+  reporterOauthRequests,
   rateLimitBackups,
   inspirationEntries,
   inspirationAssets,
