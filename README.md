@@ -48,6 +48,10 @@
 
 Reporter 支持自定义插件、原生状态改写和访客卡片。插件可以携带共享 CSS，站点后台可以按设备覆盖样式，也可以调整每张插件卡的展示优先级。详见 [插件开发文档](./docs/activity-reporting.md)。
 
+<p align="center">
+  <img src="docs/assets/reporter-plugin-card-editor.png" alt="Reporter plugin card editor" width="720">
+</p>
+
 支持主题取色、背景定制、状态文案规则和个性化卡片，让页面更像“你的个人空间”，而不是冷冰冰的监控面板。
 
 ### 📡 多设备状态自动同步

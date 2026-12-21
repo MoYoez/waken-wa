@@ -338,6 +338,10 @@ Registering a plugin turns its display rows into a card on the homepage status a
 
 The admin **Plugin cards** panel has a display priority for each registered plugin. Lower numbers appear first on the homepage and SVG status card. Ties use the plugin id as a stable secondary order, and older registrations use `100`.
 
+后台编辑器与预览示例：
+
+![Reporter 插件卡片编辑器](assets/reporter-plugin-card-editor.png)
+
 The homepage device card is also available through the top-level `:host { ... }` CSS rule. It targets the whole device card, while `.current-status-device`, `.current-status-activity`, `.current-status-media`, `.current-status-ai-agent`, `.current-status-plugin-cards` and `.current-status-footer` target its stable sections. This supports both a small native-looking row and a complete visual rewrite. For example:
 
 ```css
@@ -393,6 +397,10 @@ The admin **Plugin cards** registration supports multiple named style variants f
 The scope is selected from server-side device records by `deviceId`. The reporter plugin does not decide the target device from a display name. This keeps two devices with the same display name separate and lets one plugin use a shared base style plus device-specific overrides.
 
 A reporter package may provide `site.card_css` in its `plugin.yaml`. When its display card reaches a server with `pluginDisplay.css: true`, Waken-Wa stores that CSS as the plugin's immutable `plugin-default` shared variant. Editing it in the admin creates a new site override and keeps the package default intact. The card remains under the site's public-card control, and later device-specific or site-authored shared variants take precedence.
+
+后台查看单条上报时仍可以展开原始 JSON，方便核对插件字段和媒体数据：
+
+![上报详情与原始 JSON](assets/activity-report-detail.png)
 
 `POST /api/activity/verify` returns `data.capabilities` so the reporter can adapt to the server:
 

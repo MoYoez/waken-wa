@@ -19,10 +19,6 @@
   </p>
 </p>
 
-### 🧩 Reporter plugin cards
-
-Reporter supports custom plugins, native status rewrites, and visitor-facing cards. Plugins can carry shared CSS, while the site admin can override it per device and adjust each plugin card's display priority. See the [activity reporting guide](./docs/activity-reporting.md).
-
 <p align="center">
   <img src=".github/assets/Preview/preview_v2_image_main_core.png" alt="Preview core" width="720">
 </p>
@@ -45,6 +41,14 @@ Turn your online presence, currently playing music, active apps, Steam games, sc
 
 <p align="center">
   <img src=".github/assets/Preview/preview_v2_image_main_3.png" alt="Image-preview-main" width="620">
+</p>
+
+### 🧩 Reporter plugin cards
+
+Reporter supports custom plugins, native status rewrites, and visitor-facing cards. Plugins can carry shared CSS, while the site admin can override it per device and adjust each plugin card's display priority. See the [activity reporting guide](./docs/activity-reporting.md).
+
+<p align="center">
+  <img src="docs/assets/reporter-plugin-card-editor.png" alt="Reporter plugin card editor" width="720">
 </p>
 
 Theme colors, custom backgrounds, status display rules, and personalized cards make the site feel like your own digital space instead of a cold monitoring panel.
