@@ -116,7 +116,7 @@ export async function GET(request: NextRequest) {
         ? await resolveStatusCardAvatarDataUri(profile)
         : null
     const coverDataUri =
-      options.variant === 'cover'
+      (options.variant === 'cover' || options.variant === 'cover-v2')
         ? await resolveStatusCardCoverDataUri(options.coverKey)
         : null
     const backgroundDataUri =

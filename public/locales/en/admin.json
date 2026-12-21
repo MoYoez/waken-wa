@@ -1113,6 +1113,7 @@
         "capsule": "Capsule",
         "aurora": "Aurora glow (legacy)",
         "cover": "Cover banner (legacy)",
+        "coverV2": "Cover V2",
         "signature": "Signature split (legacy)",
         "classic": "Classic card (legacy)"
       },

@@ -150,6 +150,9 @@ function parseStatusCardVariantParam(searchParams: URLSearchParams, config?: Rec
       return 'signature'
     case 'cover':
       return 'cover'
+    case 'cover-v2':
+    case 'coverv2':
+      return 'cover-v2'
     case 'aurora':
       return 'aurora'
     default:

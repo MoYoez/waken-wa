@@ -3,6 +3,7 @@ import 'server-only'
 import { renderAuroraStatusCardSvg } from '@/lib/status-card-render-aurora'
 import { renderClassicStatusCardSvg } from '@/lib/status-card-render-classic'
 import { renderCoverStatusCardSvg } from '@/lib/status-card-render-cover'
+import { renderCoverV2StatusCardSvg } from '@/lib/status-card-render-cover-v2'
 import {
   renderCapsuleStatusCardSvg,
   renderUnibodyStatusCardSvg,
@@ -72,6 +73,18 @@ export function renderStatusCardSvg({
       })
     case 'cover':
       return renderCoverStatusCardSvg({
+        options: resolvedOptions,
+        profile,
+        activity,
+        avatarDataUri,
+        coverDataUri,
+        inClassStatusActive,
+        inClassOccurrence,
+        statusPageUrl,
+        state,
+      })
+    case 'cover-v2':
+      return renderCoverV2StatusCardSvg({
         options: resolvedOptions,
         profile,
         activity,

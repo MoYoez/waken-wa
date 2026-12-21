@@ -171,7 +171,7 @@ export interface SiteConfig {
   steamApiKey: string
   /** Enables the standalone public SVG status-card endpoint. */
   statusCardEnabled: boolean
-  statusCardVariant: 'unibody' | 'capsule' | 'classic' | 'aurora' | 'cover' | 'signature'
+  statusCardVariant: 'unibody' | 'capsule' | 'classic' | 'aurora' | 'cover' | 'cover-v2' | 'signature'
   statusCardTag: string
   statusCardBackgroundKey: string
   statusCardBackgroundRev: string

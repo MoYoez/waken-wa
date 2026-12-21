@@ -394,6 +394,9 @@ export function StatusCardPreviewPanel() {
                   <SelectItem value="cover">
                     {t('webSettingsActivity.statusCard.variants.cover')}
                   </SelectItem>
+                  <SelectItem value="cover-v2">
+                    {t('webSettingsActivity.statusCard.variants.coverV2')}
+                  </SelectItem>
                   <SelectItem value="signature">
                     {t('webSettingsActivity.statusCard.variants.signature')}
                   </SelectItem>
@@ -448,7 +451,7 @@ export function StatusCardPreviewPanel() {
                 </div>
               </div>
             ) : null}
-            {form.statusCardVariant === 'cover' ? (
+            {form.statusCardVariant === 'cover' || form.statusCardVariant === 'cover-v2' ? (
               <div className="space-y-2">
                 <Label htmlFor="status-card-cover-key">
                   {t('webSettingsActivity.statusCard.coverKeyLabel')}

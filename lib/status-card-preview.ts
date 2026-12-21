@@ -87,7 +87,8 @@ export function BuildStatusCardPreviewPath(
       }
       break
     }
-    case 'cover': {
+    case 'cover':
+    case 'cover-v2': {
       const coverKey = normalizeStatusCardCoverKey(form.statusCardCoverKey) ?? ''
       if (coverKey) {
         params.set('cover', coverKey)

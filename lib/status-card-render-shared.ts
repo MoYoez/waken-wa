@@ -197,6 +197,7 @@ export function resolveStatusCardAutoDimensions(
       height = options.heightAuto ? 0 : options.height
       return { width, height }
     case 'cover':
+    case 'cover-v2':
       if (options.widthAuto) {
         width = estimateStatusCardWidth(commonTexts, 320, 1200, 180, 8.2)
       }

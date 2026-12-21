@@ -45,6 +45,9 @@ export function normalizeStatusCardVariant(value: unknown): StatusCardVariant {
       return 'signature'
     case 'cover':
       return 'cover'
+    case 'cover-v2':
+    case 'coverv2':
+      return 'cover-v2'
     case 'classic':
       return 'classic'
     default:
