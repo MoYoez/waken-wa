@@ -347,6 +347,10 @@
   },
   "dashboard": {
     "tabs": {
+      "plugins": {
+        "label": "插件卡片",
+        "description": "注册 reporter 插件的展示卡片、公开字段与样式"
+      },
       "overview": {
         "label": "概览",
         "description": "快速处理临时操作与上报补录"
@@ -501,6 +505,9 @@
     "logout": "登出"
   },
   "api": {
+    "pluginCards": {
+      "invalidPluginId": "插件 id 只能包含小写字母、数字、点、下划线和连字符"
+    },
     "reporterOauth": {
       "invalidDeviceName": "设备名称不能为空，且不超过 64 个字符",
       "invalidDeviceKey": "设备身份长度需要在 8 到 128 个字符之间",
@@ -1499,5 +1506,30 @@
       "exchanged": "这个请求已经完成连接。",
       "invalid": "找不到这个请求，请在 Reporter 上重新发起。"
     }
+  },
+  "pluginCards": {
+    "empty": "还没有插件上报数据",
+    "emptyHint": "reporter 插件把数据写在 metadata.plugins.<插件 id> 下。上报过一次之后，插件就会出现在这里等你注册。",
+    "new": "新发现",
+    "lastSeen": "最近上报 {{time}}",
+    "notSeen": "最近没有上报",
+    "cards": "上报过的卡片名：{{names}}",
+    "publicCard": "公开卡片",
+    "publicCardHelp": "打开后，插件的展示行会显示在首页状态卡和 SVG 状态卡上。没注册或没打开时，访客看不到这个插件的任何内容。",
+    "fields": "公开字段",
+    "fieldsHelp": "选中的原始字段会出现在公开接口的 metadata.plugins.<插件 id> 里，方便自己写前端。没选的字段只有后台能看到。",
+    "noFields": "这个插件只上报了展示行",
+    "css": "卡片 CSS",
+    "cssHelp": "只作用于这张卡片，会自动套进 [data-plugin-card=\"插件 id\"]。可用的 class：.plugin-card-row、.plugin-card-icon、.plugin-card-text、.plugin-card-detail；按卡片名区分用 &[data-card=\"名称\"]。SVG 状态卡不应用 CSS。",
+    "cssPlaceholder": ".plugin-card-text { color: var(--primary); }",
+    "cssInvalid": "花括号没有配对，这段 CSS 不会生效",
+    "preview": "预览",
+    "noPreview": "插件还没上报过展示行，暂时没有预览",
+    "save": "保存",
+    "saving": "保存中…",
+    "saved": "已保存",
+    "saveFailed": "保存失败",
+    "unregister": "取消注册",
+    "loadFailed": "插件列表加载失败"
   }
 }

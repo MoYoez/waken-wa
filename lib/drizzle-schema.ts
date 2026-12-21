@@ -63,6 +63,7 @@ export const skillsOauthTokens = usePg ? pg.skillsOauthTokens : sqlite.skillsOau
 export const skillsOauthAuthorizeCodes = usePg
   ? pg.skillsOauthAuthorizeCodes
   : sqlite.skillsOauthAuthorizeCodes
+export const pluginCards = usePg ? pg.pluginCards : sqlite.pluginCards
 export const reporterOauthRequests = usePg
   ? pg.reporterOauthRequests
   : sqlite.reporterOauthRequests

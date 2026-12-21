@@ -31,6 +31,7 @@ import {
   normalizeHitokotoEncode,
 } from '@/lib/hitokoto'
 import { inspirationEntryImageUrl } from '@/lib/inspiration-inline-images'
+import { buildPluginCardCss, listPluginCards } from '@/lib/plugin-cards'
 import { preparePublicPageShell } from '@/lib/public-page-shell'
 import {
   parseScheduleCoursesJson,
@@ -159,9 +160,11 @@ export default async function Home() {
   const noteHitokotoEncode = normalizeHitokotoEncode(cfg.userNoteHitokotoEncode)
   const noteHitokotoFallbackToNote = Boolean(cfg.userNoteHitokotoFallbackToNote)
   const activityUpdateMode = normalizeActivityUpdateMode(cfg.activityUpdateMode)
+  const pluginCardCss = buildPluginCardCss(await listPluginCards())
 
   return (
     <>
+      {pluginCardCss ? <style id="plugin-card-css" dangerouslySetInnerHTML={{ __html: pluginCardCss }} /> : null}
       {avatarSrc ? (
         <link
           rel="preload"

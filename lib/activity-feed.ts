@@ -19,6 +19,7 @@ import { db } from '@/lib/db'
 import { devices, userActivities } from '@/lib/drizzle-schema'
 import { getReportedScreenState, isLockScreenReport } from '@/lib/lockapp-reporter'
 import { applyMediaPlaySourceRulesToMetadata, normalizeMediaPlaySourceRules } from '@/lib/media-play-source-rules'
+import { listPluginCards, pickPublicPluginMetadata } from '@/lib/plugin-cards'
 import { listRealtimeActivities } from '@/lib/realtime-activity-cache'
 import { getSiteConfigMemoryFirst } from '@/lib/site-config-cache'
 import {
@@ -95,16 +96,18 @@ function normalizeMetadata(value: unknown): Record<string, unknown> | null {
  * Visitors only see the public metadata keys; `hideActivityMedia` also removes `media`.
  * The cache keeps full metadata, so this runs on every public read.
  */
-function toPublicFeed(
+async function toPublicFeed(
   feed: ActivityFeedData,
   config: { hideActivityMedia?: unknown; publicMetadataKeys?: unknown } | null | undefined,
-): ActivityFeedData {
+): Promise<ActivityFeedData> {
   const allowed = getPublicMetadataKeySet(config?.publicMetadataKeys)
   if (config?.hideActivityMedia === true) allowed.delete('media')
-  const publicItem = (item: ActivityFeedItem): ActivityFeedItem => ({
-    ...item,
-    metadata: pickPublicMetadata(item.metadata, allowed),
-  })
+  const registrations = await listPluginCards()
+  const publicItem = (item: ActivityFeedItem): ActivityFeedItem => {
+    const metadata = pickPublicMetadata(item.metadata, allowed)
+    const plugins = pickPublicPluginMetadata(item.metadata, registrations)
+    return { ...item, metadata: plugins ? { ...metadata, plugins } : metadata }
+  }
   return {
     ...feed,
     activeStatuses: feed.activeStatuses.map(publicItem),
@@ -223,6 +226,12 @@ function applyMessageRule(
     return renderAppMessageRuleText(template, processName, processTitleForTemplate)
   }
   return null
+}
+
+/** The cached feed as visitors may see it, or `null` when nothing is cached yet. */
+export async function getCachedPublicActivityFeedData(): Promise<ActivityFeedData | null> {
+  const cached = await getCachedActivityFeedData()
+  return cached ? toPublicFeed(cached, await getSiteConfigMemoryFirst()) : null
 }
 
 export async function getActivityFeedData(

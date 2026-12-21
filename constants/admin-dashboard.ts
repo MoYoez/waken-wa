@@ -7,6 +7,7 @@ import {
   Lightbulb,
   Link2Off,
   MonitorSmartphone,
+  Puzzle,
   Settings,
   UserCog,
 } from 'lucide-react'
@@ -68,6 +69,12 @@ export const ADMIN_DASHBOARD_TAB_ITEMS: ReadonlyArray<AdminDashboardTabItem> = [
     label: '历史统计',
     description: '查看活动排行、占比与趋势热力图',
     icon: BarChart3,
+  },
+  {
+    value: 'plugins',
+    label: '插件卡片',
+    description: '注册 reporter 插件的展示卡片、公开字段与样式',
+    icon: Puzzle,
   },
   {
     value: 'settings',

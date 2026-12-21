@@ -7,8 +7,7 @@ import {
   ACTIVITY_STREAM_MAX_IDLE_MS,
   ACTIVITY_STREAM_POLL_INTERVAL_MS,
 } from '@/constants/activity-stream'
-import { getActivityFeedData } from '@/lib/activity-feed'
-import { getCachedActivityFeedData } from '@/lib/activity-feed-cache'
+import { getActivityFeedData, getCachedPublicActivityFeedData } from '@/lib/activity-feed'
 import { enforceApiRateLimit } from '@/lib/api-rate-limit'
 import { isSiteLockSatisfied } from '@/lib/auth'
 
@@ -97,7 +96,8 @@ function broadcast(event: string, data: unknown) {
 }
 
 async function pushCachedSnapshotToClient(client: StreamClient): Promise<boolean> {
-  const cached = await getCachedActivityFeedData()
+  // The first snapshot goes to a visitor too, so it must be the public view of the cache.
+  const cached = await getCachedPublicActivityFeedData()
   if (!cached) return false
   return safeEnqueue(client, encoder.encode(toSseEvent('activity', { success: true, data: cached })))
 }

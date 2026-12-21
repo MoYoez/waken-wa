@@ -792,6 +792,16 @@ export const reporterOauthRequests = sqliteTable(
   (t) => [index('reporter_oauth_requests_expires_at_idx').on(t.expiresAt)],
 )
 
+export const pluginCards = sqliteTable('plugin_cards', {
+  id: integer('id').primaryKey({ autoIncrement: true }),
+  pluginId: text('plugin_id').notNull().unique(),
+  displayEnabled: integer('display_enabled', { mode: 'boolean' }),
+  publicFields: text('public_fields'),
+  css: text('css'),
+  createdAt: ts('created_at'),
+  updatedAt: ts('updated_at'),
+})
+
 export const sqliteSchema = {
   adminUsers,
   apiTokens,
@@ -821,6 +831,7 @@ export const sqliteSchema = {
   skillsOauthTokens,
   skillsOauthAuthorizeCodes,
   reporterOauthRequests,
+  pluginCards,
   rateLimitBackups,
   inspirationEntries,
   inspirationAssets,

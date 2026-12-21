@@ -7,4 +7,5 @@ export type AdminTabValue =
   | 'account'
   | 'orphan-images'
   | 'stats'
+  | 'plugins'
   | 'settings'

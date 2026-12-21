@@ -17,12 +17,15 @@ import { useEffect, useRef, useState } from 'react'
 
 import { AiAgentRow } from '@/components/current-status-ai-agent-row'
 import { MediaAndSteamRow } from '@/components/current-status-media-row'
+import { CurrentStatusPluginCards } from '@/components/current-status-plugin-cards'
 import { getSiteSectionTransition, getSiteSectionVariants } from '@/components/site-motion'
 import { useSiteTimeFormat } from '@/components/site-timezone-provider'
+import { AI_AGENT_PLUGIN_ID } from '@/constants/plugin-cards'
 import { readAiAgentStatus } from '@/lib/activity-ai-agent'
 import { isDeviceBatteryCharging } from '@/lib/activity-battery-metadata'
 import { getMediaDisplay } from '@/lib/activity-media'
 import { getReportedScreenState } from '@/lib/lockapp-reporter'
+import { readPublicPluginCards } from '@/lib/plugin-card-display'
 import { cn } from '@/lib/utils'
 import type { ActivityFeedItem, SteamNowPlayingInfo } from '@/types'
 
@@ -101,7 +104,11 @@ export function CurrentStatusCard({
       ? t(`site.currentStatus.screenState.${screenState}`)
       : '')
   const media = hideActivityMedia ? null : getMediaDisplay(activity.metadata)
-  const aiAgent = readAiAgentStatus(activity.metadata)
+  const pluginCards = readPublicPluginCards(activity.metadata)
+  // A registered AI agent plugin card replaces the built-in row.
+  const aiAgent = pluginCards.some((card) => card.pluginId === AI_AGENT_PLUGIN_ID)
+    ? null
+    : readAiAgentStatus(activity.metadata)
   const sp = activity.steamNowPlaying
   const steam: SteamNowPlayingInfo | null =
     sp && typeof sp.name === 'string' && sp.name.trim()
@@ -234,6 +241,7 @@ export function CurrentStatusCard({
         ) : null}
 
         {aiAgent ? <AiAgentRow status={aiAgent} /> : null}
+        <CurrentStatusPluginCards cards={pluginCards} />
 
         <div className="pt-3 border-t border-border grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-1">

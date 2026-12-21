@@ -48,6 +48,7 @@ import { ShouldShowRecentRecord } from './dashboard-utils'
 import { DeviceManager } from './device-manager'
 import { InspirationManager } from './inspiration-manager'
 import { OrphanImages, type OrphanImagesHandle } from './orphan-images'
+import { PluginCardsManager } from './plugin-cards-manager'
 import { ScheduleManager, type ScheduleManagerHandle } from './schedule-manager'
 import { TokenManager, type TokenManagerHandle } from './token-manager'
 import { WebSettings } from './web-settings'
@@ -111,6 +112,7 @@ function AdminDashboardContent({ username, initialTab, initialDeviceHash }: Dash
     account: null,
     'orphan-images': null,
     stats: null,
+    plugins: null,
     settings: null,
   })
   const tabIndicatorTransition = useMemo(
@@ -235,6 +237,9 @@ function AdminDashboardContent({ username, initialTab, initialDeviceHash }: Dash
     }
     if (activeTab === 'account') {
       return <AccountSettings />
+    }
+    if (activeTab === 'plugins') {
+      return <PluginCardsManager />
     }
     if (activeTab === 'stats') {
       return <ActivityStatsPanel />

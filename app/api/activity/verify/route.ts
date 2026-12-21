@@ -9,6 +9,7 @@ import { db } from '@/lib/db'
 import { clearDeviceAuthCache } from '@/lib/device-auth-cache'
 import { devices } from '@/lib/drizzle-schema'
 import { buildDeviceApprovalUrl } from '@/lib/public-request-url'
+import { buildReporterCapabilities } from '@/lib/reporter-capabilities'
 import { getSiteConfigMemoryFirst } from '@/lib/site-config-cache'
 import { sqlTimestamp } from '@/lib/sql-timestamp'
 
@@ -224,6 +225,7 @@ export async function POST(request: NextRequest) {
         deviceStatus: 'active',
         generatedHashKey,
         displayName: String(deviceRecord.displayName ?? '').trim() || displayName,
+        capabilities: buildReporterCapabilities(),
       },
     })
   } catch (error) {

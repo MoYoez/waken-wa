@@ -303,3 +303,42 @@ Instead of copying a token, the reporter can ask the site to connect it. An admi
    - `409` after the key has been handed out, `403` when denied, `410` when expired, `404` for an unknown code.
 
 The `requestCode` never appears in the browser URL, so approving from a shared screen does not leak the key. Revoke the token on the API Token page to disconnect the reporter.
+
+## 12. Plugin Data and Plugin Cards
+
+Reporter plugins write their data under `metadata.plugins.<pluginId>` (lowercase letters, digits, `.`, `_`, `-`; up to 64 characters). Nothing in this namespace is public until the site owner registers the plugin on the admin **Plugin cards** tab.
+
+```json
+"metadata": {
+  "plugins": {
+    "demo-weather": {
+      "display": {
+        "card": "weather",
+        "rows": [
+          { "icon": "sun", "text": "Shanghai, sunny, 23°C", "detail": "Humidity 41%", "url": "https://weather.example.com" }
+        ]
+      },
+      "city": "Shanghai",
+      "temperature": 23
+    }
+  }
+}
+```
+
+- `display.rows`: up to 3 rows. `text` is required (60 characters at most), `detail` is optional (120), `icon` must be one of the Lucide names listed in the capabilities below, and `url` must be https. Everything renders as plain text; invalid parts are dropped.
+- `display.card`: an optional card name (`default` otherwise), available to CSS as `[data-card="…"]`.
+- Other fields stay admin-only unless selected as public fields; they then appear under `metadata.plugins.<pluginId>` in the public feed.
+
+Registering a plugin turns its display rows into a card on the homepage status and on the SVG status card, and lets the owner write CSS for that card only. The homepage renders `<div class="plugin-card" data-plugin-card="<pluginId>" data-card="<card>">` with rows `.plugin-card-row`, `.plugin-card-icon`, `.plugin-card-text` and `.plugin-card-detail`; the CSS is nested under `[data-plugin-card="<pluginId>"]`, and CSS whose braces do not balance is ignored. SVG cards show the rows without CSS. When `ai-agent-status` is registered, its card replaces the built-in AI agent row.
+
+`POST /api/activity/verify` returns `data.capabilities` so the reporter can adapt to the server:
+
+```json
+{
+  "version": 1,
+  "metadata": { "maxKeys": 50, "maxJsonLength": 10240 },
+  "pluginNamespace": "plugins",
+  "pluginDisplay": { "maxRows": 3, "maxTextLength": 60, "maxDetailLength": 120, "icons": ["activity", "bot", "…"] },
+  "reporterOauth": true
+}
+```

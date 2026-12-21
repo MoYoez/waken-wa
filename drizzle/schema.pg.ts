@@ -838,6 +838,16 @@ export const reporterOauthRequests = pgTable(
   (t) => [index('reporter_oauth_requests_expires_at_idx').on(t.expiresAt)],
 )
 
+export const pluginCards = pgTable('plugin_cards', {
+  id: serial('id').primaryKey(),
+  pluginId: varchar('plugin_id', { length: 64 }).notNull().unique(),
+  displayEnabled: boolean('display_enabled'),
+  publicFields: text('public_fields'),
+  css: text('css'),
+  createdAt: timestamp('created_at', { mode: 'date', withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { mode: 'date', withTimezone: true }).notNull().defaultNow(),
+})
+
 export const pgSchema = {
   adminUsers,
   apiTokens,
@@ -867,6 +877,7 @@ export const pgSchema = {
   skillsOauthTokens,
   skillsOauthAuthorizeCodes,
   reporterOauthRequests,
+  pluginCards,
   rateLimitBackups,
   inspirationEntries,
   inspirationAssets,

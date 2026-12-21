@@ -243,6 +243,75 @@ describe('reporter authorization', () => {
   })
 })
 
+describe('plugin cards', () => {
+  const PLUGIN = 'demo-weather'
+  const metadata = {
+    weather: 'sunny',
+    plugins: {
+      [PLUGIN]: {
+        display: {
+          card: 'weather',
+          rows: [
+            { icon: 'sun', text: '晴 23°C', detail: '上海', url: 'https://example.com/weather' },
+            { icon: 'not-an-icon', text: 'unsafe', url: 'javascript:alert(1)' },
+          ],
+        },
+        temp: 23,
+        secret: 'hidden',
+      },
+    },
+  }
+
+  test('keeps an unregistered plugin out of the public feed', async () => {
+    assert.equal((await report(metadata)).status, 200)
+    assert.equal((await publicStatus()).metadata.plugins, undefined)
+  })
+
+  test('lists the plugin for registration', async () => {
+    const { status, json } = await request('GET', '/api/admin/plugin-cards')
+    assert.equal(status, 200)
+    const found = json.data.discovered.find((item) => item.pluginId === PLUGIN)
+    assert.deepEqual(found.fields, ['secret', 'temp'])
+    assert.deepEqual(found.cards, ['weather'])
+  })
+
+  test('shows a registered card with its chosen fields and CSS', async () => {
+    const saved = await request('PUT', '/api/admin/plugin-cards', {
+      body: { pluginId: PLUGIN, displayEnabled: true, publicFields: ['temp'], css: '.plugin-card-text { color: red }' },
+    })
+    assert.equal(saved.status, 200)
+
+    const plugin = (await publicStatus()).metadata.plugins[PLUGIN]
+    assert.equal(plugin.temp, 23)
+    assert.equal(plugin.secret, undefined)
+    assert.equal(plugin.display.rows.length, 2)
+    assert.equal(plugin.display.rows[1].icon, null)
+    assert.equal(plugin.display.rows[1].url, null)
+
+    const html = await (await fetch(`${base}/`)).text()
+    assert.match(html, /data-plugin-card="demo-weather"/)
+    assert.ok(html.includes('[data-plugin-card="demo-weather"]{.plugin-card-text { color: red }}'))
+  })
+
+  test('streams only public metadata, starting with the first snapshot', async () => {
+    const controller = new AbortController()
+    const response = await fetch(`${base}/api/activity/stream`, { signal: controller.signal })
+    const reader = response.body.getReader()
+    let text = ''
+    while (!text.includes('event: activity')) text += new TextDecoder().decode((await reader.read()).value)
+    controller.abort()
+    assert.ok(!text.includes('"secret"'), 'admin-only plugin fields stay out of the stream')
+    assert.ok(text.includes('"demo-weather"'), 'the registered card is in the stream')
+  })
+
+  test('declares its capabilities to the reporter', async () => {
+    const verify = await request('POST', '/api/activity/verify', { auth: token, body: { generatedHashKey: DEVICE_KEY, device: 'TEST-PC' } })
+    assert.equal(verify.status, 200)
+    assert.equal(verify.json.data.capabilities.pluginNamespace, 'plugins')
+    assert.equal(verify.json.data.capabilities.pluginDisplay.maxRows, 3)
+  })
+})
+
 describe('settings', () => {
   test('saves extra public metadata keys and applies them', async () => {
     const saved = await request('PATCH', '/api/admin/settings/core', {

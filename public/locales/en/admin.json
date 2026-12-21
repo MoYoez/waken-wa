@@ -347,6 +347,10 @@
   },
   "dashboard": {
     "tabs": {
+      "plugins": {
+        "label": "Plugin cards",
+        "description": "Register reporter plugin cards, public fields and styles"
+      },
       "overview": {
         "label": "Overview",
         "description": "Handle quick actions and manual activity backfills"
@@ -501,6 +505,9 @@
     "logout": "Sign out"
   },
   "api": {
+    "pluginCards": {
+      "invalidPluginId": "A plugin id may only contain lowercase letters, digits, dots, underscores and hyphens"
+    },
     "reporterOauth": {
       "invalidDeviceName": "The device name is required and must be at most 64 characters",
       "invalidDeviceKey": "The device identity must be 8 to 128 characters",
@@ -1499,5 +1506,30 @@
       "exchanged": "This request has already been used to connect.",
       "invalid": "This request was not found. Start again from the reporter."
     }
+  },
+  "pluginCards": {
+    "empty": "No plugin data reported yet",
+    "emptyHint": "Reporter plugins write their data under metadata.plugins.<plugin id>. After one report, the plugin shows up here, waiting for you to register it.",
+    "new": "New",
+    "lastSeen": "Last reported {{time}}",
+    "notSeen": "Not reported recently",
+    "cards": "Card names reported: {{names}}",
+    "publicCard": "Public card",
+    "publicCardHelp": "When on, the plugin's display rows show on the homepage status and the SVG status card. Unregistered or switched off, visitors see nothing of this plugin.",
+    "fields": "Public fields",
+    "fieldsHelp": "Selected raw fields appear in the public API under metadata.plugins.<plugin id>, for your own front end. Unselected fields stay admin-only.",
+    "noFields": "This plugin only reports display rows",
+    "css": "Card CSS",
+    "cssHelp": "Applies to this card only; it is nested under [data-plugin-card=\"plugin id\"]. Classes: .plugin-card-row, .plugin-card-icon, .plugin-card-text, .plugin-card-detail; target a card name with &[data-card=\"name\"]. SVG status cards ignore CSS.",
+    "cssPlaceholder": ".plugin-card-text { color: var(--primary); }",
+    "cssInvalid": "The braces do not balance, so this CSS will not apply",
+    "preview": "Preview",
+    "noPreview": "The plugin has not reported display rows yet, so there is no preview",
+    "save": "Save",
+    "saving": "Saving…",
+    "saved": "Saved",
+    "saveFailed": "Save failed",
+    "unregister": "Unregister",
+    "loadFailed": "Could not load plugins"
   }
 }

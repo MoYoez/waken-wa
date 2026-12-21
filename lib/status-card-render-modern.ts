@@ -1,6 +1,7 @@
 import 'server-only'
 
 import { STATUS_CARD_DEFAULT_FOOTER_TEXT } from '@/constants/status-card'
+import { readPublicPluginCards } from '@/lib/plugin-card-display'
 import {
   getDisplayDeviceIcon,
   getDisplayStatusIcon,
@@ -25,6 +26,18 @@ const UNITS_PER_PX = 1 / 8
 
 type Lines = ReturnType<typeof resolveStatusCardRenderLines>
 type MetaRow = { icon: StatusCardIcon; text: string }
+
+/** Plugin row icons drawn with the closest SVG card icon. */
+const PLUGIN_ICON_MAP: Partial<Record<string, StatusCardIcon>> = {
+  music: 'music',
+  headphones: 'music',
+  'gamepad-2': 'gamepad',
+  'book-open': 'bookOpen',
+  moon: 'moon',
+  smartphone: 'mobile',
+  laptop: 'desktop',
+  monitor: 'desktop',
+}
 
 function readLines(params: StatusCardRenderBaseParams): Lines {
   return resolveStatusCardRenderLines({
@@ -54,6 +67,11 @@ function metaRows(params: StatusCardRenderBaseParams, lines: Lines, withDevice: 
   }
   if (lines.mediaLine) rows.push({ icon: 'music', text: lines.mediaLine })
   if (lines.steamLine && !lines.shouldPrioritizeGame) rows.push({ icon: 'gamepad', text: lines.steamLine })
+  for (const card of readPublicPluginCards(params.activity?.metadata)) {
+    for (const row of card.display.rows) {
+      rows.push({ icon: (row.icon && PLUGIN_ICON_MAP[row.icon]) || 'app', text: row.detail ? `${row.text}  ${row.detail}` : row.text })
+    }
+  }
   return rows
 }
 
