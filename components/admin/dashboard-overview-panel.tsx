@@ -394,25 +394,21 @@ export function DashboardOverviewPanel({
           </div>
 
           <div className="flex items-end">
-            <div className="w-full surface-group px-4 py-3">
-              <div className="flex items-start justify-between gap-3">
-                <div className="space-y-0.5">
-                  <Label
-                    htmlFor="overview-today-status-busy"
-                    className="cursor-pointer font-normal"
-                  >
-                    {t('dashboard.todayStatus.busyTitle')}
-                    <HelpTip>{t('dashboard.todayStatus.busyDescription')}</HelpTip>
-                  </Label>
-                </div>
-                <Switch
-                  id="overview-today-status-busy"
-                  checked={todayStatusForm.busy}
-                  onCheckedChange={(value) => patchTodayStatus('busy', value)}
-                  disabled={settingsQuery.isLoading || todayStatusSaving}
-                  className="shrink-0"
-                />
-              </div>
+            <div className="flex h-9 w-full items-center justify-between gap-3 rounded-md border border-border/60 bg-background/45 px-3">
+              <Label
+                htmlFor="overview-today-status-busy"
+                className="flex min-w-0 cursor-pointer items-center gap-1.5 font-normal"
+              >
+                {t('dashboard.todayStatus.busyTitle')}
+                <HelpTip>{t('dashboard.todayStatus.busyDescription')}</HelpTip>
+              </Label>
+              <Switch
+                id="overview-today-status-busy"
+                checked={todayStatusForm.busy}
+                onCheckedChange={(value) => patchTodayStatus('busy', value)}
+                disabled={settingsQuery.isLoading || todayStatusSaving}
+                className="shrink-0"
+              />
             </div>
           </div>
         </div>
