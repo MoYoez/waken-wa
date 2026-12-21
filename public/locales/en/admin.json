@@ -1095,10 +1095,13 @@
       "showBio": "Bio",
       "variantLabel": "Visual style",
       "variants": {
-        "aurora": "Aurora glow",
-        "cover": "Cover banner",
-        "signature": "Signature split",
-        "classic": "Classic card"
+        "unibody": "Unibody",
+        "capsule": "Capsule",
+        "minimal": "Minimal",
+        "aurora": "Aurora glow (legacy)",
+        "cover": "Cover banner (legacy)",
+        "signature": "Signature split (legacy)",
+        "classic": "Classic card (legacy)"
       },
       "tagLabel": "Tag",
       "tagPlaceholder": "#Magician",

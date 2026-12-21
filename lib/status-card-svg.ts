@@ -3,6 +3,11 @@ import 'server-only'
 import { renderAuroraStatusCardSvg } from '@/lib/status-card-render-aurora'
 import { renderClassicStatusCardSvg } from '@/lib/status-card-render-classic'
 import { renderCoverStatusCardSvg } from '@/lib/status-card-render-cover'
+import {
+  renderCapsuleStatusCardSvg,
+  renderMinimalStatusCardSvg,
+  renderUnibodyStatusCardSvg,
+} from '@/lib/status-card-render-modern'
 import { resolveStatusCardAutoDimensions } from '@/lib/status-card-render-shared'
 import { renderSignatureStatusCardSvg } from '@/lib/status-card-render-signature'
 import type {
@@ -38,7 +43,24 @@ export function renderStatusCardSvg({
     heightAuto: false,
   }
 
+  const base = {
+    options: resolvedOptions,
+    profile,
+    activity,
+    avatarDataUri,
+    inClassStatusActive,
+    inClassOccurrence,
+    statusPageUrl,
+    state,
+  }
+
   switch (resolvedOptions.variant) {
+    case 'unibody':
+      return renderUnibodyStatusCardSvg(base)
+    case 'capsule':
+      return renderCapsuleStatusCardSvg(base)
+    case 'minimal':
+      return renderMinimalStatusCardSvg(base)
     case 'signature':
       return renderSignatureStatusCardSvg({
         options: resolvedOptions,

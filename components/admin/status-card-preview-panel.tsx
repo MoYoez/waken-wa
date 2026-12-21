@@ -382,6 +382,15 @@ export function StatusCardPreviewPanel() {
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="unibody">
+                    {t('webSettingsActivity.statusCard.variants.unibody')}
+                  </SelectItem>
+                  <SelectItem value="capsule">
+                    {t('webSettingsActivity.statusCard.variants.capsule')}
+                  </SelectItem>
+                  <SelectItem value="minimal">
+                    {t('webSettingsActivity.statusCard.variants.minimal')}
+                  </SelectItem>
                   <SelectItem value="aurora">
                     {t('webSettingsActivity.statusCard.variants.aurora')}
                   </SelectItem>

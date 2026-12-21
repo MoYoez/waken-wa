@@ -35,6 +35,12 @@ export function normalizeStatusCardVariant(value: unknown): StatusCardVariant {
   const normalized = typeof value === 'string' ? value.trim().toLowerCase() : ''
 
   switch (normalized) {
+    case 'unibody':
+      return 'unibody'
+    case 'capsule':
+      return 'capsule'
+    case 'minimal':
+      return 'minimal'
     case 'signature':
       return 'signature'
     case 'cover':

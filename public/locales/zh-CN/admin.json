@@ -1095,10 +1095,13 @@
       "showBio": "简介",
       "variantLabel": "视觉风格",
       "variants": {
-        "aurora": "Aurora 光晕卡",
-        "cover": "Cover 头图卡",
-        "signature": "Signature 签名卡",
-        "classic": "Classic 经典卡"
+        "unibody": "Unibody 一体卡",
+        "capsule": "Capsule 胶囊卡",
+        "minimal": "Minimal 极简卡",
+        "aurora": "Aurora 光晕卡（旧）",
+        "cover": "Cover 头图卡（旧）",
+        "signature": "Signature 签名卡（旧）",
+        "classic": "Classic 经典卡（旧）"
       },
       "tagLabel": "Tag 标签",
       "tagPlaceholder": "#Magician",

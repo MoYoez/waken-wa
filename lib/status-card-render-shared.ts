@@ -181,6 +181,23 @@ export function resolveStatusCardAutoDimensions(
   let height = options.height
 
   switch (options.variant) {
+    case 'unibody':
+      if (options.widthAuto) {
+        width = estimateStatusCardWidth(commonTexts, 320, 720, 150, 8.4)
+      }
+      height = options.heightAuto ? 0 : options.height
+      return { width, height }
+    case 'capsule':
+      if (options.widthAuto) {
+        width = estimateStatusCardWidth([statusLine, deviceLine, mediaLine, steamLine], 260, 640, 100, 8.2)
+      }
+      return { width, height: 0 }
+    case 'minimal':
+      if (options.widthAuto) {
+        width = estimateStatusCardWidth(commonTexts, 300, 680, 110, 9.6)
+      }
+      height = options.heightAuto ? 0 : options.height
+      return { width, height }
     case 'signature':
       width = STATUS_CARD_SIGNATURE_WIDTH
       height = options.heightAuto ? 0 : options.height

@@ -142,6 +142,12 @@ function parseStatusCardVariantParam(searchParams: URLSearchParams, config?: Rec
   const value = raw.trim().toLowerCase()
 
   switch (value) {
+    case 'unibody':
+      return 'unibody'
+    case 'capsule':
+      return 'capsule'
+    case 'minimal':
+      return 'minimal'
     case 'signature':
       return 'signature'
     case 'cover':
