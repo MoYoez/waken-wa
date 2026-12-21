@@ -1,6 +1,6 @@
 {
   "name": "waken-wa",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "packageManager": "pnpm@10.33.2",
   "scripts": {
     "dev": "node scripts/start-with-banner.mjs dev",

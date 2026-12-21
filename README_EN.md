@@ -8,7 +8,7 @@
 <p align="center">
   <img src=".github/assets/logo/Logo.png" alt="Waken Wa" width="100" height="100">
   <h2 align="center">Waken Wa💫</h2>
-  <p align="center">v1.0.0</p>
+  <p align="center">v1.0.1</p>
   <p align="center">
     <img alt="visitors" src="https://visitor-badge.laobi.icu/badge?page_id=MoYoez/waken-wa" />
     <img alt="License" src="https://img.shields.io/github/license/MoYoez/waken-wa" />
