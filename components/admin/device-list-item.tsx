@@ -73,7 +73,8 @@ export function DeviceListItem({
     <motion.div
       id={`device-row-${item.id}`}
       className={cn(
-        'relative surface-group p-2.5 sm:p-3',
+        // Each device is its own card inside the list group, so neighbours stay apart.
+        'relative rounded-[var(--radius-group)] bg-card p-3 shadow-[var(--shadow-panel)] [--field:var(--surface-group)] sm:p-4',
         highlighted ? 'ring-2 ring-primary ring-offset-2 ring-offset-background' : null,
       )}
       variants={sectionVariants}
