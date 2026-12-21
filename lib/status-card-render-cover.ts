@@ -78,9 +78,11 @@ export function renderCoverStatusCardSvg({
       : []
   const bodyTop = coverHeight + (avatarSize > 0 ? 58 : 26) + (noteLines.length > 0 ? noteLines.length * 18 + 16 : 0)
   const statusHeight = deviceLine ? 104 : 84
-  const metaStart = bodyTop + statusHeight + 18
+  const metaStart = bodyTop + statusHeight + (metaItems.length > 0 ? 18 : 0)
   const metaHeight = metaItems.length > 0 ? 18 + metaItems.length * 31 : 0
-  const footerY = metaStart + metaHeight + 34
+  const footerY = metaItems.length > 0
+    ? metaStart + metaHeight + 34
+    : bodyTop + statusHeight + 28
   const height = Math.max(options.height, footerY + padding)
   const statusText = statusLine || sectionTitle
   const defs: string[] = [
