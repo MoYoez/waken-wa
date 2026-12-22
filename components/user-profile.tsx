@@ -2,7 +2,7 @@
 
 import Image from 'next/image'
 import { useT } from 'next-i18next/client'
-import { type CSSProperties } from 'react'
+import { type CSSProperties, useState } from 'react'
 
 import { useSharedActivityFeed } from '@/components/activity-feed-provider'
 import {
@@ -45,6 +45,7 @@ export function UserProfile({
 }: UserProfileProps) {
   const { t } = useT('common')
   const { feed } = useSharedActivityFeed()
+  const [todayStatusOpen, setTodayStatusOpen] = useState(false)
   const isOnline = Boolean(feed?.activeStatuses?.length)
   const onlineHex = normalizeProfileOnlineAccentColor(profileOnlineAccentColor ?? '')
   const onlinePulse = profileOnlinePulseEnabled !== false
@@ -64,7 +65,7 @@ export function UserProfile({
       <div className={cn('flex items-center gap-4', hasTodayStatus && 'pb-3')}>
         {/* Avatar with online indicator / today-status badge */}
         <div
-          className="relative flex-shrink-0"
+          className="group/avatar relative flex-shrink-0"
           style={accentVarStyle}
           aria-label={isOnline ? t('site.online') : t('site.offline')}
         >
@@ -92,25 +93,35 @@ export function UserProfile({
             />
           </div>
           {hasTodayStatus ? (
+            // GitHub-style status: emoji sits on the avatar's bottom-right and text slides out on hover,
+            // focus, or tap while pb-3 reserves space so the pill never clips or overlaps the bio.
             <button
               type="button"
+              onClick={() => setTodayStatusOpen((open) => !open)}
+              onBlur={() => setTodayStatusOpen(false)}
+              data-open={todayStatusOpen || undefined}
               className={cn(
-                'absolute left-0 top-[calc(100%-0.5rem)] z-20 flex h-5 max-w-56 items-center rounded-full border border-border bg-card text-card-foreground shadow-md',
+                'group/status absolute top-[calc(100%-0.75rem)] left-[calc(100%-1.375rem)] z-20 flex h-[1.375rem] w-max items-center rounded-full border border-border bg-card text-card-foreground shadow-md',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
                 todayStatusBusy && 'ring-2 ring-amber-300/70',
               )}
               title={todayStatusLabel || t('site.profile.todayStatusLabel')}
               aria-label={t('site.profile.todayStatusLabel')}
+              aria-expanded={todayStatusLabel ? todayStatusOpen : undefined}
             >
-              <span className="font-emoji flex size-[1.125rem] shrink-0 items-center justify-center text-[11px] leading-none">
+              <span className="font-emoji flex size-5 shrink-0 items-center justify-center text-[11px] leading-none">
                 {todayStatusEmoji}
               </span>
               {todayStatusLabel ? (
-                <span
-                  className="min-w-0 truncate pr-2 text-[11px] font-medium leading-5"
-                  style={{ fontFamily: TODAY_STATUS_TEXT_FONT_FAMILY }}
-                >
-                  {todayStatusLabel}
+                <span className="grid grid-cols-[0fr] transition-[grid-template-columns] duration-200 ease-out group-hover/avatar:grid-cols-[1fr] group-focus-visible/status:grid-cols-[1fr] group-data-[open]/status:grid-cols-[1fr] motion-reduce:transition-none">
+                  <span className="overflow-hidden">
+                    <span
+                      className="block max-w-56 truncate pl-0.5 pr-2 text-[11px] font-medium leading-5"
+                      style={{ fontFamily: TODAY_STATUS_TEXT_FONT_FAMILY }}
+                    >
+                      {todayStatusLabel}
+                    </span>
+                  </span>
                 </span>
               ) : null}
               {todayStatusBusy ? (

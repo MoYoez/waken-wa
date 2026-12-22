@@ -193,7 +193,7 @@ export default async function Home() {
                 {/* Profile + current: one activity feed subscription (polling/SSE) for both */}
                 <ActivityFeedProvider initialFeed={activityInitialFeed} mode={activityUpdateMode}>
                   <div className="flex flex-col gap-4">
-                    <SiteReveal delay={0.04}>
+                    <SiteReveal delay={0.04} className="relative z-10">
                       <div
                         className={
                           showScheduleHomeColumn
@@ -204,7 +204,7 @@ export default async function Home() {
                         <div
                           className={
                             showScheduleHomeColumn
-                              ? 'min-w-0 w-full sm:flex-1 sm:basis-0 sm:overflow-hidden'
+                              ? 'min-w-0 w-full sm:flex-1 sm:basis-0'
                               : 'min-w-0 w-full'
                           }
                         >
