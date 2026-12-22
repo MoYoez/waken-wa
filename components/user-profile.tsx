@@ -61,7 +61,7 @@ export function UserProfile({
   const resolvedBio = bio?.trim() || t('site.profile.defaultBio')
   return (
     <div className="w-full min-w-0">
-      <div className="flex items-center gap-4">
+      <div className={cn('flex items-center gap-4', hasTodayStatus && 'pb-3')}>
         {/* Avatar with online indicator / today-status badge */}
         <div
           className="relative flex-shrink-0"
@@ -91,7 +91,33 @@ export function UserProfile({
               quality={70}
             />
           </div>
-          {!hasTodayStatus ? (
+          {hasTodayStatus ? (
+            <button
+              type="button"
+              className={cn(
+                'absolute left-0 top-[calc(100%-0.5rem)] z-20 flex h-5 max-w-56 items-center rounded-full border border-border bg-card text-card-foreground shadow-md',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                todayStatusBusy && 'ring-2 ring-amber-300/70',
+              )}
+              title={todayStatusLabel || t('site.profile.todayStatusLabel')}
+              aria-label={t('site.profile.todayStatusLabel')}
+            >
+              <span className="font-emoji flex size-[1.125rem] shrink-0 items-center justify-center text-[11px] leading-none">
+                {todayStatusEmoji}
+              </span>
+              {todayStatusLabel ? (
+                <span
+                  className="min-w-0 truncate pr-2 text-[11px] font-medium leading-5"
+                  style={{ fontFamily: TODAY_STATUS_TEXT_FONT_FAMILY }}
+                >
+                  {todayStatusLabel}
+                </span>
+              ) : null}
+              {todayStatusBusy ? (
+                <span className="sr-only">{t('site.profile.todayStatusBusy')}</span>
+              ) : null}
+            </button>
+          ) : (
             <div
               className={cn(
                 'absolute bottom-0 right-0 z-10 w-4 h-4 rounded-full border-[3px] border-background shadow-sm',
@@ -103,7 +129,7 @@ export function UserProfile({
               )}
               title={isOnline ? t('site.online') : t('site.offline')}
             />
-          ) : null}
+          )}
         </div>
 
         {/* Name & Bio */}
@@ -116,33 +142,6 @@ export function UserProfile({
           </p>
         </div>
       </div>
-      {hasTodayStatus ? (
-        <button
-          type="button"
-          className={cn(
-            'mt-2 flex h-5 max-w-full items-center rounded-full border border-border bg-card text-card-foreground shadow-sm',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
-            todayStatusBusy && 'ring-2 ring-amber-300/70',
-          )}
-          title={todayStatusLabel || t('site.profile.todayStatusLabel')}
-          aria-label={t('site.profile.todayStatusLabel')}
-        >
-          <span className="font-emoji flex size-[1.125rem] shrink-0 items-center justify-center text-[11px] leading-none">
-            {todayStatusEmoji}
-          </span>
-          {todayStatusLabel ? (
-            <span
-              className="min-w-0 max-w-56 truncate pr-2 text-[11px] font-medium leading-5"
-              style={{ fontFamily: TODAY_STATUS_TEXT_FONT_FAMILY }}
-            >
-              {todayStatusLabel}
-            </span>
-          ) : null}
-          {todayStatusBusy ? (
-            <span className="sr-only">{t('site.profile.todayStatusBusy')}</span>
-          ) : null}
-        </button>
-      ) : null}
     </div>
   )
 }
