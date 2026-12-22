@@ -52,12 +52,12 @@ export function renderCoverV2StatusCardSvg({
   const width = options.width
   const padding = Math.max(24, Math.min(64, Math.round(width * 0.04)))
   const innerWidth = width - padding * 2
-  const heroHeight = Math.max(150, Math.min(420, Math.round(width * 0.27)))
+  const heroHeight = Math.max(180, Math.min(520, Math.round(width * 0.39)))
   const avatarSize = options.showHeader && options.showAvatar
-    ? Math.min(180, Math.max(64, Math.round(width * 0.12)))
+    ? Math.min(180, Math.max(64, Math.round(width * 0.13)))
     : 0
   const avatarX = padding + 4
-  const avatarY = heroHeight - Math.round(avatarSize * 0.5)
+  const avatarY = avatarSize > 0 ? Math.round(heroHeight * 0.4) : 0
   const {
     steamLine,
     statusLine,
@@ -85,17 +85,22 @@ export function renderCoverV2StatusCardSvg({
   const statusText = pluginStatus?.text || statusLine || sectionTitle
   const displayStatusIcon = pluginStatus?.icon ?? statusIcon
   const mediaText = mediaLine || '暂无播放'
-  const statusBoxSize = Math.max(64, Math.min(132, Math.round(width * 0.105)))
-  const statusIconSize = Math.max(18, Math.min(36, Math.round(width * 0.024)))
+  const statusBoxSize = Math.max(64, Math.min(112, Math.round(width * 0.072)))
+  const statusIconSize = Math.max(18, Math.min(48, Math.round(width * 0.032)))
   const mediaIconSize = Math.max(18, Math.min(32, Math.round(width * 0.02)))
-  const bodyTop = heroHeight + (avatarSize > 0 ? Math.round(avatarSize * 0.5) + 20 : 24)
-  const statusRowY = bodyTop + 36
-  const statusRowHeight = deviceLine ? statusBoxSize + 20 : statusBoxSize
-  const mediaY = statusRowY + statusRowHeight + 42
+  const bodyTop = Math.round(width * 0.33) + (avatarSize > 0 ? 6 : 24)
+  const statusRowY = bodyTop + 56
+  const statusRowHeight = statusBoxSize
+  const mediaY = statusRowY + statusRowHeight + 24
   const height = Math.max(options.height, mediaY + padding + 20)
-  const headerX = avatarSize > 0 ? avatarX + avatarSize + 24 : padding
+  const headerX = avatarSize > 0
+    ? avatarX + avatarSize + Math.max(24, Math.round(width * 0.026))
+    : padding
+  const headerY = avatarSize > 0
+    ? avatarY + Math.round(avatarSize * 0.4)
+    : heroHeight - 31
   const headerMaxUnits = Math.max(80, Math.floor((width - headerX - padding) * 1.1))
-  const statusX = padding + statusBoxSize + 40
+  const statusX = padding + statusBoxSize + Math.max(24, Math.round(width * 0.025))
   const statusUnits = Math.max(24, Math.floor((width - statusX - padding) / 8.8))
   const mediaX = Math.max(padding, Math.round(width / 2 - Math.max(72, width * 0.06)))
   const mediaUnits = Math.max(24, Math.floor((width - mediaX - padding) / 7.4))
@@ -144,7 +149,6 @@ export function renderCoverV2StatusCardSvg({
   }
 
   if (options.showHeader) {
-    const headerY = heroHeight - (profile.bio && options.showBio ? 52 : 31)
     if (options.showName) {
       nodes.push(textElement({
         x: headerX,
@@ -221,12 +225,12 @@ export function renderCoverV2StatusCardSvg({
     '<svg xmlns="http://www.w3.org/2000/svg" width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '" role="img" aria-label="' + escapeAttr(ariaLabel) + '">',
     '<style>',
     'text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0}',
-    '.coverV2Name{font-size:' + Math.max(18, Math.min(44, Math.round(width * 0.029))) + 'px;font-weight:800;letter-spacing:-.02em}',
-    '.coverV2Bio{font-size:' + Math.max(13, Math.min(30, Math.round(width * 0.019))) + 'px;font-weight:560}',
-    '.coverV2Kicker{font-size:' + Math.max(12, Math.min(22, Math.round(width * 0.014))) + 'px;font-weight:700;letter-spacing:.02em}',
-    '.coverV2Status{font-size:' + Math.max(18, Math.min(40, Math.round(width * 0.027))) + 'px;font-weight:780;letter-spacing:-.02em}',
-    '.coverV2Device{font-size:' + Math.max(13, Math.min(26, Math.round(width * 0.017))) + 'px;font-weight:560}',
-    '.coverV2Media{font-size:' + Math.max(14, Math.min(28, Math.round(width * 0.018))) + 'px;font-weight:600}',
+    '.coverV2Name{font-size:' + Math.max(18, Math.min(48, Math.round(width * 0.034))) + 'px;font-weight:800;letter-spacing:-.02em}',
+    '.coverV2Bio{font-size:' + Math.max(13, Math.min(30, Math.round(width * 0.022))) + 'px;font-weight:560}',
+    '.coverV2Kicker{font-size:' + Math.max(12, Math.min(24, Math.round(width * 0.018))) + 'px;font-weight:700;letter-spacing:.02em}',
+    '.coverV2Status{font-size:' + Math.max(18, Math.min(50, Math.round(width * 0.035))) + 'px;font-weight:780;letter-spacing:-.02em}',
+    '.coverV2Device{font-size:' + Math.max(13, Math.min(30, Math.round(width * 0.022))) + 'px;font-weight:560}',
+    '.coverV2Media{font-size:' + Math.max(14, Math.min(30, Math.round(width * 0.022))) + 'px;font-weight:600}',
     '.coverV2AvatarInitials{font-size:20px;font-weight:850}',
     '</style>',
     '<defs>' + defs.join('') + '</defs>',
