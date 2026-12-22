@@ -44,6 +44,7 @@ export type StatusCardState = 'active' | 'empty' | 'locked' | 'disabled'
 export type StatusCardIcon =
   | 'app'
   | 'bookOpen'
+  | 'code'
   | 'desktop'
   | 'gamepad'
   | 'hourglass'

@@ -82,6 +82,11 @@ export function iconElement({
       '<path d="M12 7v14"/>',
       '<path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3Z"/>',
     ].join(''),
+    code: [
+      '<path d="m8 9-4 3 4 3"/>',
+      '<path d="m16 9 4 3-4 3"/>',
+      '<path d="m14 5-4 14"/>',
+    ].join(''),
     desktop: [
       '<rect x="3" y="4" width="18" height="12" rx="2"/>',
       '<path d="M8 20h8"/>',

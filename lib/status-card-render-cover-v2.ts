@@ -1,5 +1,6 @@
 import 'server-only'
 
+import { readPublicPluginCards } from '@/lib/plugin-card-display'
 import {
   getDisplayDeviceIcon,
   getDisplayStatusIcon,
@@ -9,7 +10,33 @@ import {
 } from '@/lib/status-card-render-shared'
 import { iconElement, textElement } from '@/lib/status-card-svg-elements'
 import { escapeAttr, escapeXml, truncateText, truncateTextByUnits } from '@/lib/status-card-text'
-import type { StatusCardCoverRenderParams } from '@/types/status-card'
+import type { PluginDisplayIcon } from '@/types/plugin-cards'
+import type { StatusCardCoverRenderParams, StatusCardIcon } from '@/types/status-card'
+
+function ResolvePluginStatusIcon(icon: PluginDisplayIcon | null): StatusCardIcon {
+  switch (icon) {
+    case 'code':
+      return 'code'
+    case 'gamepad-2':
+      return 'gamepad'
+    case 'music':
+      return 'music'
+    case 'phone':
+    case 'smartphone':
+      return 'mobile'
+    case 'laptop':
+    case 'monitor':
+      return 'desktop'
+    default:
+      return 'app'
+  }
+}
+
+function ResolvePluginStatus(activity: StatusCardCoverRenderParams['activity']): { text: string; icon: StatusCardIcon } | null {
+  if (!activity) return null
+  const row = readPublicPluginCards(activity.metadata).flatMap((card) => card.display.rows)[0]
+  return row ? { text: row.text, icon: ResolvePluginStatusIcon(row.icon) } : null
+}
 
 /** A spacious cover card with a clear hero, one current status, and one media row. */
 export function renderCoverV2StatusCardSvg({
@@ -45,6 +72,7 @@ export function renderCoverV2StatusCardSvg({
     inClassStatusActive,
     inClassOccurrence,
   })
+  const pluginStatus = state === 'active' ? ResolvePluginStatus(activity) : null
   const statusIcon = getDisplayStatusIcon({
     state,
     activity,
@@ -54,7 +82,8 @@ export function renderCoverV2StatusCardSvg({
     inactiveFallback: 'hourglass',
   }) ?? 'hourglass'
   const sectionTitle = getSectionTitle(state, profile.currentlyText || '当前状态')
-  const statusText = statusLine || sectionTitle
+  const statusText = pluginStatus?.text || statusLine || sectionTitle
+  const displayStatusIcon = pluginStatus?.icon ?? statusIcon
   const mediaText = mediaLine || '暂无播放'
   const statusBoxSize = Math.max(64, Math.min(132, Math.round(width * 0.105)))
   const statusIconSize = Math.max(18, Math.min(36, Math.round(width * 0.024)))
@@ -147,7 +176,7 @@ export function renderCoverV2StatusCardSvg({
     }),
     '<rect x="' + padding + '" y="' + statusRowY + '" width="' + statusBoxSize + '" height="' + statusBoxSize + '" rx="' + Math.round(statusBoxSize * 0.3) + '" fill="' + options.accent + '" opacity="0.11"/>',
     iconElement({
-      type: statusIcon,
+      type: displayStatusIcon,
       x: padding + Math.round((statusBoxSize - statusIconSize) / 2),
       y: statusRowY + Math.round((statusBoxSize - statusIconSize) / 2),
       size: statusIconSize,
