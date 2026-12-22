@@ -39,6 +39,7 @@ import {
   STATUS_CARD_BACKGROUND_CROP_ASPECT_RATIO,
   STATUS_CARD_COVER_CROP_ASPECT_RATIO,
   STATUS_CARD_COVER_CROP_OUTPUT_EDGE,
+  STATUS_CARD_COVER_V2_CROP_ASPECT_RATIO,
   STATUS_CARD_DEFAULTS,
   STATUS_CARD_PREVIEW_DEFAULT_DRAFT,
   STATUS_CARD_SIGNATURE_HEIGHT,
@@ -651,7 +652,11 @@ export function StatusCardPreviewPanel() {
         }}
         sourceUrl={coverCropSourceUrl}
         aspectMode="free"
-        aspectRatio={STATUS_CARD_COVER_CROP_ASPECT_RATIO}
+        aspectRatio={
+          form.statusCardVariant === 'cover-v2'
+            ? STATUS_CARD_COVER_V2_CROP_ASPECT_RATIO
+            : STATUS_CARD_COVER_CROP_ASPECT_RATIO
+        }
         outputSize={STATUS_CARD_COVER_CROP_OUTPUT_EDGE}
         outputFormat="webp"
         outputQuality={0.9}

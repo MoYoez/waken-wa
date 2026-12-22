@@ -15,6 +15,9 @@ export function textElement({
   className,
   text,
   anchor = 'start',
+  dominantBaseline,
+  opacity,
+  filter,
 }: {
   x: number
   y: number
@@ -22,8 +25,14 @@ export function textElement({
   className: string
   text: string
   anchor?: 'start' | 'middle' | 'end'
+  dominantBaseline?: 'central' | 'middle'
+  opacity?: number
+  filter?: string
 }): string {
-  return `<text x="${x}" y="${y}" fill="${fill}" class="${className}" text-anchor="${anchor}">${escapeXml(text)}</text>`
+  const baselineAttr = dominantBaseline ? ` dominant-baseline="${dominantBaseline}"` : ''
+  const opacityAttr = opacity !== undefined ? ` opacity="${opacity}"` : ''
+  const filterAttr = filter ? ` filter="${escapeAttr(filter)}"` : ''
+  return `<text x="${x}" y="${y}" fill="${fill}" class="${className}" text-anchor="${anchor}"${baselineAttr}${opacityAttr}${filterAttr}>${escapeXml(text)}</text>`
 }
 
 export function roundedRectElement({
